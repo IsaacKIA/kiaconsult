@@ -134,8 +134,8 @@ const organizationSchema = {
   logo: {
     "@type": "ImageObject",
     url: `${siteConfig.url}/images/kia-logo.jpg`,
-    width: 400,
-    height: 400,
+    width: 1024,
+    height: 437,
   },
   description:
     "Economic architecture platform connecting skills, enterprise, capital, technology and sustainable growth across Africa. Serving founders, DFIs, governments and institutions across 24 nations.",
