@@ -12,7 +12,7 @@ author:
   avatar: /images/aetf-ai-panel-speaker.jpg
 publishedAt: March 2026
 readingTime: 7 min read
-heroImage: /images/mentorship-consulting.jpg
+heroImage: /images/3i-africa-summit-delegate-outdoor.jpg
 heroCaption: >-
   Guiding micro-enterprise founders through financial structuring and formal
   corporate registry.

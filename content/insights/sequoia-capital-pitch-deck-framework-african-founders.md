@@ -17,7 +17,7 @@ author:
   avatar: /images/aetf-ai-panel-speaker.jpg
 publishedAt: October 2026
 readingTime: 14 min read
-heroImage: /images/advisory-consultation.jpg
+heroImage: /images/3i-africa-summit-photobooth-frame.jpg
 heroCaption: >-
   The pitch deck is not a document — it is a narrative instrument engineered to
   make investors feel the urgency of your opportunity.

@@ -6,6 +6,7 @@ import HeroCinematicBanner from "@/components/HeroCinematicBanner";
 import WhatsAppCTA from "@/components/WhatsAppCTA";
 import FAQAccordion from "@/components/FAQAccordion";
 import CapitalSimulator from "@/components/CapitalSimulator";
+import ClientEngagementsSection from "@/components/ClientEngagementsSection";
 import {
   services,
   platforms,
@@ -270,6 +271,9 @@ export default function Home() {
 
         <CapitalSimulator />
       </section>
+
+      {/* ─── 5B. REPRESENTATIVE CLIENT ENGAGEMENTS ────────────────────────── */}
+      <ClientEngagementsSection variant="light" />
 
       {/* ─── 6. LATEST PUBLICATIONS & PRACTICAL GUIDES ───────────────────── */}
       <section id="insights" className="border-t border-line bg-mist/30 py-16 md:py-24 scroll-mt-24">

@@ -9,7 +9,7 @@ author:
   avatar: /images/aetf-ai-panel-speaker.jpg
 publishedAt: November 2026
 readingTime: 10 min read
-heroImage: /images/undp-partnership-meeting.jpg
+heroImage: /images/workshop-speaker-audience.jpg
 heroCaption: "Civic formalization, social enterprise structuring, and non-profit corporate governance under the Office of the Registrar of Companies (ORC)."
 tags:
   - Company Limited by Guarantee

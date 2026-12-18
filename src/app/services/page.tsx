@@ -18,6 +18,7 @@ import {
 import WhatsAppCTA from "@/components/WhatsAppCTA";
 import StickySectionNav, { type NavSectionItem } from "@/components/StickySectionNav";
 import HashScrollHandler from "@/components/HashScrollHandler";
+import ClientEngagementsSection from "@/components/ClientEngagementsSection";
 import { services, whatsappMessages, siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -455,6 +456,9 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      {/* ─── 4B. REPRESENTATIVE CLIENT ENGAGEMENTS ────────────────────────── */}
+      <ClientEngagementsSection variant="mist" />
 
       {/* ─── 5. CTA ──────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden border-t border-gold-500/30 gold-aurora-bg py-24 text-paper md:py-32">

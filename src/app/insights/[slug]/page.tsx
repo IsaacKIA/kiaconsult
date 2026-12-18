@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, Calendar, User, Share2, MessageCircle, CheckCircle, HelpCircle, BookOpen } from "lucide-react";
 import WhatsAppCTA from "@/components/WhatsAppCTA";
+import PrintArticleButton from "@/components/PrintArticleButton";
 import ArticleContentRenderer, { renderInlineMarkdown } from "@/components/ArticleContentRenderer";
 import { whatsappMessages, siteConfig } from "@/lib/site-config";
 import {
@@ -178,10 +179,22 @@ export default async function InsightArticlePage({ params }: Props) {
       />
       <article className="py-16 md:py-24">
         <div className="container-kia max-w-4xl">
+          {/* Print-only KIA Letterhead */}
+          <div className="hidden print:flex items-center justify-between border-b-2 border-ink pb-4 mb-6">
+            <div>
+              <p className="font-display text-lg font-bold text-ink">{siteConfig.legalName}</p>
+              <p className="text-xs text-ink/70">{siteConfig.tagline} &middot; {siteConfig.address}</p>
+            </div>
+            <div className="text-right text-xs text-ink/70 font-mono">
+              <p>{siteConfig.phone}</p>
+              <p>{articleUrl}</p>
+            </div>
+          </div>
+
           {/* Back link */}
           <Link
             href="/insights"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/60 hover:text-gold-deep transition-colors mb-8"
+            className="print:hidden inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink/60 hover:text-gold-deep transition-colors mb-8"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to All Insights
@@ -245,11 +258,14 @@ export default async function InsightArticlePage({ params }: Props) {
                 </div>
               </div>
 
-              {/* Quick WhatsApp trigger referencing article */}
-              <div className="hidden sm:block">
-                <WhatsAppCTA message={waArticleMessage} size="sm">
-                  Discuss on WhatsApp
-                </WhatsAppCTA>
+              {/* Print PDF + Quick WhatsApp trigger */}
+              <div className="print:hidden flex items-center gap-2.5">
+                <PrintArticleButton />
+                <div className="hidden sm:block">
+                  <WhatsAppCTA message={waArticleMessage} size="sm">
+                    Discuss on WhatsApp
+                  </WhatsAppCTA>
+                </div>
               </div>
             </div>
           </div>

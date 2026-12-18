@@ -14,7 +14,7 @@ author:
   avatar: /images/aetf-ai-panel-speaker.jpg
 publishedAt: April 2026
 readingTime: 10 min read
-heroImage: /images/gdiw-keynote-podium.jpg
+heroImage: /images/3i-africa-summit-delegate-portrait.jpg
 heroCaption: >-
   Isaac Agya Koomson presenting at the Ghana Digital Innovation Week — where
   digital infrastructure meets enterprise formalization.

@@ -12,7 +12,7 @@ author:
   avatar: /images/aetf-ai-panel-speaker.jpg
 publishedAt: March 2026
 readingTime: 8 min read
-heroImage: /images/undp-partnership-meeting.jpg
+heroImage: /images/tv-studio-interview.jpg
 heroCaption: >-
   Isaac Agya Koomson engaging institutional partners and capital allocators on
   SME investment pipelines.

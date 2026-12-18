@@ -1357,3 +1357,47 @@ input[type="range"].range-slider-gold::-moz-range-thumb {
   cursor: pointer;
 }
 
+/* ─── Clean Editorial Print / Save-as-PDF Styles ─────────────────────────── */
+@media print {
+  header,
+  footer,
+  nav,
+  aside,
+  .print\:hidden,
+  [aria-label="Chat on WhatsApp"] {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #08090c !important;
+    font-size: 11pt !important;
+    line-height: 1.55 !important;
+  }
+
+  article {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  a {
+    color: #08090c !important;
+    text-decoration: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  table,
+  blockquote,
+  figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

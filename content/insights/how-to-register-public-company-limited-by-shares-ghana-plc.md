@@ -9,7 +9,7 @@ author:
   avatar: /images/aetf-ai-panel-speaker.jpg
 publishedAt: November 2026
 readingTime: 11 min read
-heroImage: /images/executive-briefing.jpg
+heroImage: /images/3i-africa-summit-networking-discussion.jpg
 heroCaption: "Institutional capital formation, board structuring, and corporate registration: Architecting a Public Company Limited by Shares (PLC) under Ghana's Companies Act, 2019 (Act 992)."
 tags:
   - Public Company Ghana
