@@ -19,6 +19,38 @@ export interface InsightMeta {
 
 export const insightArticlesMeta: InsightMeta[] = [
   {
+    "slug": "why-investors-navigate-multiple-government-institutions-ghana-one-stop-shop",
+    "title": "Why Must Investors Navigate Multiple Government Institutions? Ghana's One-Stop Shop Ambition Under Act 1173 (Day 5)",
+    "excerpt": "Day 5 of The Investment Environment Test: Foreign investors in Ghana must navigate ORC, GIPA, GRA, GIS, EPA, local assemblies, and sector regulators. Isaac Agya Koomson examines GIPA's statutory one-stop shop mandate under Section 4, the Technical Committee under Sections 12–13, the Section 43 Investor Grievance Mechanism, and how Ghana can replace administrative fragmentation with a coordinated digital investor journey.",
+    "category": "Policy & Economic Development",
+    "author": {
+      "name": "Isaac Agya Koomson",
+      "role": "Chief Executive Officer, KIA–Start Up Consult Ltd",
+      "avatar": "/images/aetf-ai-panel-speaker.jpg"
+    },
+    "publishedAt": "December 2026",
+    "readingTime": "11 min read",
+    "heroImage": "/images/client-meeting.jpg",
+    "heroCaption": "From fragmented bureaucracy to coordinated facilitation: Testing Ghana's one-stop investment shop mandate under Sections 4, 12, 13, and 43 of Act 1173.",
+    "tags": [
+      "The Investment Environment Test",
+      "GIPA One-Stop Shop",
+      "GIPA Act 1173",
+      "Investor Grievance Mechanism",
+      "Institutional Coordination Ghana",
+      "Ease of Doing Business Ghana",
+      "Digital Governance Ghana",
+      "Foreign Investors Ghana",
+      "Regulatory Reform"
+    ],
+    "featured": false,
+    "relatedSlugs": [
+      "ghana-expatriate-quota-protecting-local-jobs-or-facilitating-investment",
+      "registering-a-company-is-not-starting-a-business-ghana-investor-journey",
+      "ghana-open-for-business-ready-for-investors-gipa-act-1173"
+    ]
+  },
+  {
     "slug": "ghana-expatriate-quota-protecting-local-jobs-or-facilitating-investment",
     "title": "Ghana's Expatriate Quota: Protecting Local Jobs or Facilitating Investment? (Act 1173 — Day 4)",
     "excerpt": "Day 4 of The Investment Environment Test: Under Sections 48–50 of the Ghana Investment Promotion Authority Act, 2026 (Act 1173), how does Ghana balance protecting Ghanaian jobs with giving investors predictable access to specialised global talent? Isaac Agya Koomson dissects the 6-tier capital-linked quota, the 5-day GIPA recommendation rule, and the imperative for genuine skills transfer.",
