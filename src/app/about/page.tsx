@@ -23,16 +23,16 @@ import StickySectionNav, { type NavSectionItem } from "@/components/StickySectio
 import { siteConfig, whatsappMessages } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "About KIA–Start Up Consult | Economic Architecture for Africa",
+  title: "About KIA–Start Up Consult | Enterprise Advisory & Economic Policy in Ghana",
   description:
-    "KIA–Start Up Consult Ltd is an African economic development and enterprise-building institution at the intersection of policy, capital, and execution. Serving 24 nations under Founder Isaac Agya Koomson.",
+    "Founded in 2021 by Isaac Agya Koomson, KIA–Start Up Consult Ltd helps founders, SMEs, foreign investors, and institutions build compliant, bankable businesses across Ghana and West Africa.",
   alternates: {
     canonical: `${siteConfig.url}/about`,
   },
   openGraph: {
-    title: "About KIA–Start Up Consult | Economic Architecture for Africa",
+    title: "About KIA–Start Up Consult | Enterprise Advisory & Economic Policy in Ghana",
     description:
-      "An African economic development and enterprise-building institution connecting policy, capital, and execution across 24 nations.",
+      "Helping Ghanaian founders, foreign investors, and institutions turn business ideas and policy goals into compliant, lasting enterprises.",
     url: `${siteConfig.url}/about`,
     siteName: siteConfig.name,
     images: [
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About KIA–Start Up Consult | Economic Architecture for Africa",
+    title: "About KIA–Start Up Consult | Enterprise Advisory & Economic Policy in Ghana",
     description:
-      "Economic development and enterprise-building institution connecting policy, capital, and execution across 24 nations.",
+      "Helping Ghanaian founders, foreign investors, and institutions build compliant, bankable enterprises.",
     images: [`${siteConfig.url}/images/kia-og-banner.jpg`],
   },
 };
@@ -200,37 +200,37 @@ export default function AboutPage() {
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
         <div className="container-kia relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold mb-7 animate-fade-up shadow-[0_0_20px_rgba(255,215,0,0.2)]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-xs font-mono font-semibold mb-7 animate-fade-up">
             <ShieldCheck className="w-3.5 h-3.5" />
-            INSTITUTIONAL IDENTITY
+            ABOUT OUR PRACTICE
           </div>
-          <h1 className="animate-fade-up delay-100 max-w-4xl font-display text-4xl font-bold sm:text-5xl md:text-[3.8rem] lg:text-[4.5rem] text-white leading-[1.06] tracking-tight">
-            An Economic Architecture Platform for{" "}
-            <span className="shimmer-text-vibrant">Africa&rsquo;s Next Generation.</span>
+          <h1 className="animate-fade-up delay-100 max-w-4xl font-display text-4xl font-bold sm:text-5xl md:text-[3.6rem] lg:text-[4.2rem] text-white leading-[1.08] tracking-tight">
+            Built in Ghana to Help Serious Enterprises{" "}
+            <span className="text-gold-300">Formalize, Grow, and Endure.</span>
           </h1>
-          <p className="animate-fade-up delay-200 mt-7 max-w-2xl text-base sm:text-xl leading-relaxed text-white/88">
-            KIA–Start Up Consult Ltd is an African economic development and enterprise-building
-            institution positioned at the intersection of policy, capital, and execution.
-            Rather than producing theoretical reports, we design and construct practical
-            systems that translate national strategies into measurable, sovereign economic outcomes.
+          <p className="animate-fade-up delay-200 mt-7 max-w-2xl text-base sm:text-xl leading-relaxed text-white/85">
+            KIA–Start Up Consult Ltd is an enterprise advisory and economic policy firm founded by
+            Isaac Agya Koomson. Instead of leaving founders with theoretical PDF reports, we work
+            hands-on across company law, investment entry, financial discipline, and operational
+            growth.
           </p>
 
-          {/* Quick proof stats */}
-          <div className="mt-12 flex flex-wrap items-center gap-6 animate-fade-up delay-400">
+          {/* Grounded institutional credentials */}
+          <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl animate-fade-up delay-400">
             {[
-              { value: "24", label: "Nations Engaged" },
-              { value: "4,500+", label: "Founders Trained" },
-              { value: "$2.5M+", label: "Capital Mobilized" },
-              { value: "5+", label: "Years of Impact" },
+              { value: "2021", label: "Founded in Ghana" },
+              { value: "Ajumako & Accra", label: "Active Operations" },
+              { value: "9 Advisors", label: "International Board" },
+              { value: "Act 992 & 1173", label: "Regulatory Focus" },
             ].map((s) => (
               <div
                 key={s.label}
-                className="gold-glass-card stat-card-glow rounded-xl px-5 py-3.5 border border-gold-500/30 flex flex-col min-w-[100px]"
+                className="rounded-xl px-4 py-3.5 border border-white/12 bg-white/[0.04] flex flex-col"
               >
-                <span className="font-display text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 counter-animate">
+                <span className="font-display text-lg sm:text-xl font-bold text-gold-300 leading-snug">
                   {s.value}
                 </span>
-                <span className="text-xs text-white/75 font-medium mt-0.5 leading-snug">
+                <span className="text-xs text-white/70 font-medium mt-1 leading-snug">
                   {s.label}
                 </span>
               </div>
@@ -244,48 +244,49 @@ export default function AboutPage() {
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           {/* Portrait */}
           <div className="lg:col-span-5 section-reveal">
-            <div className="p-[2px] rounded-2xl bg-gradient-to-br from-gold-400/60 via-gold-500/25 to-gold-600/60 shadow-[0_0_50px_rgba(255,215,0,0.18)]">
-              <div className="img-reveal relative aspect-[4/5] overflow-hidden rounded-[14px] bg-black">
+            <div className="rounded-2xl border border-line bg-paper p-2 shadow-lg">
+              <div className="img-reveal relative aspect-[4/5] overflow-hidden rounded-xl bg-black">
                 <Image
                   src="/images/aetf-ai-panel-speaker.jpg"
-                  alt="Isaac Agya Koomson, CEO of KIA–Start Up Consult Ltd"
+                  alt="Isaac Agya Koomson, Founder and CEO of KIA–Start Up Consult Ltd"
                   fill
                   sizes="(max-width: 1024px) 100vw, 450px"
-                  className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-700 hover:scale-[1.02]"
                   priority
                 />
                 <div className="gradient-ink-up absolute inset-0" />
                 <div className="absolute bottom-5 left-5 right-5">
-                  <span className="rounded-full bg-gradient-to-r from-gold to-gold-deep px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black shadow">
-                    Chief Executive Officer
-                  </span>
-                  <p className="text-base font-bold text-white mt-2 leading-tight">Isaac Agya Koomson</p>
-                  <p className="text-xs text-gold-300 font-medium">Founder & Principal Economic Architect</p>
+                  <p className="text-base font-bold text-white leading-tight">Isaac Agya Koomson</p>
+                  <p className="text-xs text-gold-300 font-medium mt-0.5">
+                    Founder &amp; Chief Executive Officer
+                  </p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Narrative */}
-          <div className="lg:col-span-7 space-y-7 section-reveal section-reveal-delay-2">
+          <div className="lg:col-span-7 space-y-6 section-reveal section-reveal-delay-2">
             <div className="section-badge section-badge-gold">
-              CEO VISION & PHILOSOPHY
+              FOUNDER&rsquo;S PERSPECTIVE
             </div>
-            <blockquote className="font-display text-2xl sm:text-3xl font-bold leading-snug text-ink border-l-4 border-gold-500 pl-6 bg-gradient-to-r from-gold-500/[0.07] to-transparent py-4 pr-5 rounded-r-xl">
-              &ldquo;Africa is not a continent of problems to be solved. It is a continent of
-              systems waiting to be built correctly.&rdquo;
+            <blockquote className="font-display text-2xl sm:text-3xl font-bold leading-snug text-ink border-l-4 border-gold-500 pl-6 bg-gold-500/[0.04] py-4 pr-5 rounded-r-xl">
+              &ldquo;A certificate gives a company legal existence. Customers give it revenue.
+              Good governance gives it discipline. But an enabling economy gives it the chance to
+              become an institution.&rdquo;
             </blockquote>
             <p className="text-base sm:text-lg leading-relaxed text-ink/85 font-normal">
-              With the youngest median population in the world and unmatched entrepreneurial drive,
-              Africa possesses all the foundational assets required to become the primary engine of
-              inclusive global growth. Yet across our continent, talent remains uncoordinated, capital
-              is misdirected, and SMEs struggle in perpetual informality.
+              From our operational roots in Ajumako in the Central Region to national policy
+              roundtables in Accra, we see the same reality every week: talented entrepreneurs and
+              serious foreign investors rarely fail for lack of ideas. They get stalled by
+              unregistered finances, fragmented government agencies, weak governance, and unclear
+              pathways to bankable capital.
             </p>
             <p className="text-base sm:text-lg leading-relaxed text-ink/85 font-normal">
-              KIA–Start Up Consult was founded on a singular conviction: lasting prosperity requires an
-              integrated economic architecture. We connect policy to skills, skills to enterprise,
-              enterprises to capital, SMEs to digital productivity, and climate ambition to investable
-              green reality.
+              That is why KIA–Start Up Consult combines hands-on corporate advisory—guiding
+              registrations under Act 992, GIPA Act 1173 market entry, and SME financial
+              structuring—with rigorous public research like <em>The Investment Environment Test</em>{" "}
+              and <em>The Business Environment Test</em>.
             </p>
 
             {/* Media proof badges */}

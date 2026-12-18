@@ -6,81 +6,81 @@ import { CheckCircle2, ArrowRight, ShieldCheck, Sparkles, Layers } from "lucide-
 
 interface LayerMeta {
   deliverables: string[];
-  metric: string;
-  metricLabel: string;
+  anchorLabel: string;
+  anchorValue: string;
   associatedPlatform: string;
 }
 
 const LAYER_DETAILS: Record<string, LayerMeta> = {
   policy: {
     deliverables: [
-      "National Agenda 2063 program translation & localization",
-      "SME regulatory compliance & tax formalization roadmaps",
-      "AfCFTA cross-border trade readiness frameworks",
+      "Translating Act 992 & GIPA Act 1173 rules into clear operating guides",
+      "SME tax and VAT (Act 1151) compliance roadmaps",
+      "Public policy analysis through The Investment Environment Test",
     ],
-    metric: "100%",
-    metricLabel: "Policy Alignment with Continental AU Targets",
-    associatedPlatform: "Institutional Advisory & Multilateral Vehicles",
+    anchorLabel: "Statutory & Policy Anchor",
+    anchorValue: "Act 992 · Act 1173 · Act 1151",
+    associatedPlatform: "Policy & Regulatory Research",
   },
   skills: {
     deliverables: [
-      "Industry-verified vocational & digital competencies",
-      "Executive mentorship & enterprise leadership acceleration",
-      "Youth & female entrepreneur technical capacity building",
+      "Practical entrepreneurship and financial literacy clinics",
+      "University and TVET graduate-to-enterprise transition support",
+      "Leadership coaching for emerging youth and female founders",
     ],
-    metric: "4,500+",
-    metricLabel: "Entrepreneurs & Leaders Trained",
+    anchorLabel: "Human Capital Focus",
+    anchorValue: "Skills → Income Pipeline",
     associatedPlatform: "Adwuma Enterprise Pipeline™",
   },
   enterprise: {
     deliverables: [
-      "Bankable financial modeling & corporate governance structures",
-      "Statutory registration, audit & investor-ready data rooms",
-      "Operational standard operating procedures (SOPs)",
+      "ORC business name, Ltd, PLC, and Guarantee company incorporation",
+      "Board resolutions, Form 17/17A updates, and corporate secretarial filing",
+      "Separating owner finances from company accounting and SOPs",
     ],
-    metric: "320+",
-    metricLabel: "Structured & Formalized Enterprises",
-    associatedPlatform: "Adwuma Venture Incubation",
+    anchorLabel: "Legal Foundation",
+    anchorValue: "ORC & Good Standing",
+    associatedPlatform: "Business Registration & Governance",
   },
   capital: {
     deliverables: [
-      "De-risked SME underwriting & blended finance structures",
-      "Direct syndication with angels, DFIs & commercial credit",
-      "Micro-equity & performance-linked growth instruments",
+      "Cash-flow modeling and historical financial statement cleanup",
+      "Investor due diligence data rooms and pitch preparation",
+      "Structured introductions to commercial lenders and angel partners",
     ],
-    metric: "$2.5M+",
-    metricLabel: "Catalyzed Capital for African SMEs",
-    associatedPlatform: "HopeFusion Capital Platform",
+    anchorLabel: "Financing Readiness",
+    anchorValue: "Bankable Documentation",
+    associatedPlatform: "HopeFusion Africa™",
   },
   technology: {
     deliverables: [
-      "ERP, digital inventory & cross-border payment integration",
-      "Pragmatic applied AI workflows for operational efficiency",
-      "E-commerce & supply chain transparency portals",
+      "Moving SMEs from paper ledgers to digital invoicing and inventory",
+      "Practical AI adoption workflows for lean teams",
+      "E-commerce and mobile money payment integration",
     ],
-    metric: "3.4x",
-    metricLabel: "Average Productivity Multiplier",
-    associatedPlatform: "Nuru Digital & Clean Technology Facility",
+    anchorLabel: "Operational Shift",
+    anchorValue: "Manual → Auditable Systems",
+    associatedPlatform: "Nkabom Business Advance™",
   },
   markets: {
     deliverables: [
-      "AfCFTA corridor logistics & customs tariff clearing",
-      "Corporate procurement supplier integration pipelines",
-      "Standardized regional aggregation & cold-chain distribution",
+      "Qualifying domestic SMEs for corporate and FDI local supply chains",
+      "Export readiness and AfCFTA cross-border documentation",
+      "Trade-corridor market entry advisory for West Africa",
     ],
-    metric: "12 Corridors",
-    metricLabel: "Active Pan-African Trade Routes",
-    associatedPlatform: "Nkabom Market Linkage Network",
+    anchorLabel: "Commercial Reach",
+    anchorValue: "Local Supply Chains & AfCFTA",
+    associatedPlatform: "Market & Export Advisory",
   },
   growth: {
     deliverables: [
-      "Sustainable living-wage jobs & youth employment generation",
-      "Community wealth retention & local GDP expansion",
-      "Climate-resilient enterprise infrastructure & ESG compliance",
+      "Durable local employment and formal SSNIT/PAYE compliance",
+      "Climate-resilient agribusiness and clean-energy business models",
+      "Enterprises structured to outlive their founders",
     ],
-    metric: "8,500+",
-    metricLabel: "Direct & Indirect Livelihoods Supported",
-    associatedPlatform: "Asase Enterprise & Community Holdings",
+    anchorLabel: "End Goal",
+    anchorValue: "Sustainable Enterprise Survival",
+    associatedPlatform: "Asase Green Enterprise™",
   },
 };
 
@@ -96,15 +96,14 @@ export default function EconomicArchitecture() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
         <div>
           <span className="text-[11px] font-mono tracking-widest text-gold-400 font-semibold uppercase block mb-1">
-            KIA PROPRIETARY METHODOLOGY
+            OUR 7-STAGE ADVISORY FRAMEWORK
           </span>
           <h3 className="text-xl sm:text-2xl font-display font-semibold text-white">
-            The 7-Layer Systems Architecture Engine
+            How Ideas &amp; Policy Become Operating Businesses
           </h3>
         </div>
-        <div className="flex items-center gap-2 text-xs text-white/60">
-          <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse" />
-          <span>Interactive Systems Flow — Click any layer</span>
+        <div className="text-xs text-white/65 font-mono">
+          Select any stage to inspect deliverables
         </div>
       </div>
 
@@ -211,16 +210,18 @@ export default function EconomicArchitecture() {
               </div>
             </div>
 
-            {/* Verified Yield Metric */}
-            <div className="p-4 rounded-xl bg-gold-500/[0.08] border border-gold-500/30 flex items-center justify-between stat-card-glow shimmer-on-hover">
+            {/* Anchor Summary */}
+            <div className="p-4 rounded-xl bg-white/[0.04] border border-gold-500/25 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span className="text-[10px] font-mono text-white/80 uppercase tracking-widest block font-bold">
-                  Measured Continental Yield
+                <span className="text-[10px] font-mono text-white/65 uppercase tracking-widest block font-bold">
+                  {activeMeta.anchorLabel}
                 </span>
-                <span className="text-xs text-white/95 font-semibold">{activeMeta.metricLabel}</span>
+                <span className="text-sm sm:text-base font-bold text-gold-300 mt-0.5 block">
+                  {activeMeta.anchorValue}
+                </span>
               </div>
-              <span className="text-2xl sm:text-3xl font-extrabold font-mono text-gold-300 drop-shadow-[0_0_10px_rgba(255,215,0,0.4)] counter-animate">
-                {activeMeta.metric}
+              <span className="text-xs font-mono text-white/75 px-3 py-1 rounded-full border border-white/15 bg-black/40">
+                Stage {layers.findIndex((l) => l.key === activeKey) + 1} / 07
               </span>
             </div>
           </div>
@@ -228,17 +229,17 @@ export default function EconomicArchitecture() {
           {/* Action Footer */}
           <div className="pt-6 mt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
             <span className="text-xs text-white/80 font-medium">
-              Integrate Layer {layers.findIndex((l) => l.key === activeKey) + 1} into your enterprise or program pipeline
+              Need help with {activeLayer.label.toLowerCase()} for your venture?
             </span>
             <a
               href={buildWhatsAppLink(
-                `Hello Isaac & KIA Team, I would like to consult on Layer ${layers.findIndex((l) => l.key === activeKey) + 1} (${activeLayer.label}: ${activeLayer.subtitle}) for my organization.`
+                `Hello Isaac & KIA Team, I would like to discuss ${activeLayer.label} (${activeLayer.subtitle}) for my organization.`
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ffe570] via-[#ffd700] to-[#c9a227] hover:scale-[1.03] active:scale-[0.98] text-black font-extrabold text-xs transition-all shadow-[0_0_20px_rgba(255,215,0,0.4)] shrink-0 btn-magnetic pulse-gold-action"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-black font-bold text-xs transition-colors shrink-0"
             >
-              <span>Consult on This Layer</span>
+              <span>Discuss This Stage</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>

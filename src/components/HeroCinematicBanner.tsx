@@ -4,7 +4,6 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Sparkles,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
@@ -12,14 +11,9 @@ import {
   Pause,
   Maximize2,
   X,
-  Volume2,
   Calendar,
   MapPin,
-  Users,
-  ShieldCheck,
-  TrendingUp,
-  Globe2,
-  Award,
+  Calculator,
 } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
@@ -159,11 +153,27 @@ const HERO_SLIDES: HeroSlide[] = [
   },
 ];
 
-const PROOF_METRICS = [
-  { value: "$2.5M+", label: "Capital Syndication Pipeline", note: "Active Q3 2026 Facility" },
-  { value: "4,500+", label: "Founders & Leaders Trained", note: "Across 24 Nations" },
-  { value: "320+", label: "Enterprises Formalized", note: "Institutional Grade" },
-  { value: "12 Corridors", label: "AfCFTA Trade Linkages", note: "Cross-Border Ready" },
+const PRACTICE_PILLARS = [
+  {
+    value: "Act 992 & 151",
+    label: "Company & Business Setup",
+    note: "Sole Prop, Ltd, PLC, NGOs & Amendments",
+  },
+  {
+    value: "GIPA Act 1173",
+    label: "Foreign Market Entry",
+    note: "Trading, Non-Trading & Quotas",
+  },
+  {
+    value: "6 Practices",
+    label: "SME & Capital Readiness",
+    note: "Financial Records, Tax & Advisory",
+  },
+  {
+    value: "Ajumako & Accra",
+    label: "Grounded in Ghana",
+    note: "Serving Local & Diaspora Founders",
+  },
 ];
 
 const SLIDE_DURATION_MS = 6500;
@@ -278,87 +288,69 @@ export default function HeroCinematicBanner() {
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
         <div className="container-kia relative z-10">
-          {/* ─── LIVE STATUS PILL ─── */}
+          {/* ─── EDITORIAL LOCATION EYEBROW ─── */}
           <div className="flex justify-center mb-6 animate-fade-down">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-black/75 border-2 border-gold-400/60 text-gold-300 text-[11px] sm:text-xs font-mono font-bold shadow-[0_0_28px_rgba(255,215,0,0.35)] hover:shadow-[0_0_36px_rgba(255,215,0,0.6)] transition-all cursor-default">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-90"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold-400"></span>
-              </span>
-              <span className="tracking-wide">
-                ACTIVE PIPELINE: 24 NATIONS ENGAGED · Q3 2026 CAPITAL WINDOW OPEN
-              </span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-[11px] sm:text-xs font-mono font-semibold tracking-wider uppercase">
+              <span>Accra &amp; Ajumako, Ghana · Enterprise Advisory &amp; Policy Research</span>
             </div>
           </div>
 
           {/* ─── MAIN HEADLINE & NARRATIVE ─── */}
           <div className="text-center max-w-4xl mx-auto mb-10 md:mb-12">
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-[4.25rem] xl:text-[4.75rem] font-bold tracking-tight text-white leading-[1.06] animate-fade-up">
-              Building the Systems Behind{" "}
-              <span className="shimmer-text-vibrant block sm:inline">
-                Africa&rsquo;s Next Economy.
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[4rem] xl:text-[4.35rem] font-bold tracking-tight text-white leading-[1.08] animate-fade-up">
+              Practical Business Architecture &amp;{" "}
+              <span className="text-gold-300 block sm:inline">
+                Investment Advisory in Ghana.
               </span>
             </h1>
 
-            <p className="mt-5 text-sm sm:text-lg md:text-xl text-white/92 max-w-3xl mx-auto leading-relaxed font-normal animate-fade-up delay-200">
-              KIA–Start Up Consult Ltd designs, formalizes, and deploys the institutional economic
-              architecture that connects skills, enterprise engines, syndicated capital, and
-              continental markets.
+            <p className="mt-5 text-sm sm:text-lg md:text-xl text-white/85 max-w-3xl mx-auto leading-relaxed font-normal animate-fade-up delay-200">
+              Led by Isaac Agya Koomson, KIA–Start Up Consult helps Ghanaian founders build
+              bankable companies, guides foreign investors through Act 992 and GIPA Act 1173
+              market entry, and publishes original research on business readiness.
             </p>
 
-            {/* High-Impact CTAs */}
+            {/* Clear Human CTAs */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4 animate-fade-up delay-400">
               <a
-                href="https://wa.me/233241332246?text=Hello%20KIA%E2%80%93Start%20Up%20Consult%2C%20I%20would%20like%20to%20schedule%20an%20Institutional%20Briefing%20with%20Isaac%20Agya%20Koomson."
+                href="https://wa.me/233241332246?text=Hello%20Isaac%20%26%20KIA%20Team%2C%20I%20would%20like%20to%20schedule%20a%20consultation%20regarding%20business%20setup%20or%20advisory."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ripple btn-magnetic pulse-gold-action inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#fff3a8] via-[#ffd700] to-[#c9a227] text-black font-extrabold text-xs sm:text-sm md:text-base shadow-[0_0_40px_rgba(255,215,0,0.55)] hover:shadow-[0_0_65px_rgba(255,215,0,0.9)] transition-all transform hover:scale-105 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gold-400 hover:bg-gold-300 text-black font-bold text-xs sm:text-sm transition-colors shadow-md"
               >
-                <Sparkles className="w-4 h-4 text-black shrink-0" />
-                <span>Schedule Institutional Briefing</span>
+                <span>Speak With Our Advisory Desk</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </a>
+
+              <a
+                href="#simulator"
+                className="inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-black/60 hover:bg-white/10 px-6 py-3.5 text-xs sm:text-sm font-semibold text-gold-300 hover:text-white transition-colors"
+              >
+                <Calculator className="w-4 h-4 text-gold-400" />
+                <span>2026 Setup &amp; Fee Estimator</span>
               </a>
 
               <Link
-                href="/services"
-                className="btn-ripple btn-magnetic inline-flex items-center gap-2 rounded-full border-2 border-gold-400/60 bg-black/70 hover:bg-gold-500/20 px-6 sm:px-7 py-3.5 sm:py-4 text-xs sm:text-sm font-bold text-gold-300 hover:text-white transition-all duration-300 shadow-[0_0_24px_rgba(255,215,0,0.15)] hover:shadow-[0_0_36px_rgba(255,215,0,0.3)]"
+                href="/insights"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 px-5 py-3.5 text-xs sm:text-sm font-semibold text-white/90 hover:text-white transition-colors"
               >
-                <span>Explore Strategic Practices</span>
-                <ArrowRight className="h-4 w-4 text-gold-400" />
+                <span>Read The Investment Test</span>
               </Link>
-
-              <button
-                onClick={() => setLightboxOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 px-4 sm:px-5 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold text-white/90 hover:text-white transition-all backdrop-blur-md"
-                title="Inspect real conference stage photography in high definition"
-              >
-                <Maximize2 className="h-4 w-4 text-gold-400" />
-                <span className="hidden sm:inline">Inspect Stage Photography</span>
-                <span className="sm:hidden">Inspect Photo</span>
-              </button>
             </div>
           </div>
 
-          {/* ─── THE SHOWSTOPPING REAL ANIMATED HERO STAGE ─── */}
+          {/* ─── REAL FIELD & STAGE PHOTOGRAPHY ─── */}
           <div className="relative max-w-6xl mx-auto animate-fade-up delay-500">
-            {/* Outer golden aura frame */}
-            <div className="relative rounded-2xl md:rounded-3xl p-[2px] sm:p-[3px] bg-gradient-to-b from-[#ffd700] via-[#c9a227]/40 to-[#ffd700]/70 shadow-[0_0_60px_rgba(255,215,0,0.35)] transition-all duration-700">
-              {/* Light sweep gleam effect across top border */}
-              <div
-                className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl md:rounded-3xl"
-                aria-hidden="true"
-              >
-                <div className="absolute top-0 -left-full w-full h-[2px] bg-gradient-to-r from-transparent via-[#ffd700] to-transparent animate-[lightSweep_7s_ease-in-out_infinite]" />
-              </div>
-
+            <div className="relative rounded-2xl md:rounded-3xl p-[1px] bg-gold-500/35 shadow-2xl">
               {/* Main Showcase Viewport */}
               <div
-                className="relative aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/10] lg:aspect-[2/1] w-full overflow-hidden rounded-[14px] sm:rounded-[22px] bg-black select-none group cursor-pointer"
+                className="relative aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/10] lg:aspect-[2/1] w-full overflow-hidden rounded-[15px] sm:rounded-[23px] bg-black select-none group cursor-pointer"
                 onTouchStart={handleTouchStart}
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
                 onClick={() => setLightboxOpen(true)}
               >
-                {/* ── REAL STAGE PHOTOS WITH BUTTERY SMOOTH CROSSFADE & KEN BURNS ── */}
+                {/* ── REAL STAGE PHOTOS WITH SMOOTH CROSSFADE ── */}
                 {HERO_SLIDES.map((slide, idx) => {
                   const isActive = idx === currentIndex;
                   return (
@@ -376,115 +368,45 @@ export default function HeroCinematicBanner() {
                           fill
                           priority={idx === 0}
                           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1200px"
-                          className={`object-cover object-center transition-transform duration-700 ${
-                            isActive ? "animate-kenburns" : ""
-                          }`}
+                          className="object-cover object-center transition-transform duration-700"
                         />
                       </div>
                     </div>
                   );
                 })}
 
-                {/* ── CINEMATIC VIGNETTE & CONTRAST GRADIENTS ── */}
-                <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-black/80 via-transparent to-black/60 hidden sm:block" />
-                <div className="pointer-events-none absolute inset-0 z-20 shadow-[inset_0_0_80px_rgba(0,0,0,0.85)]" />
+                {/* ── CLEAN BOTTOM GRADIENT FOR CAPTION READABILITY ── */}
+                <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
 
-                {/* ── TOP OVERLAY: LIVE KEYNOTE EQUALIZER & CATEGORY BADGE ── */}
-                <div className="absolute top-3 sm:top-5 inset-x-3 sm:inset-x-6 z-30 flex items-center justify-between gap-3 pointer-events-none">
-                  {/* Left: Event category pill */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-gold-400/50 text-gold-300 text-[10px] sm:text-xs font-mono font-bold tracking-wider uppercase shadow-[0_0_20px_rgba(0,0,0,0.8)]">
-                    <span
-                      className="w-2 h-2 rounded-full animate-ping shrink-0"
-                      style={{ backgroundColor: activeSlide.accentColor }}
-                    />
-                    <span>{activeSlide.badge}</span>
-                  </div>
-
-                  {/* Right: Live stage audio wave & speaker tag */}
-                  <a
-                    href={siteConfig.ceoProfileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="View Isaac Agya Koomson's Official Executive Profile"
-                    className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-black/80 hover:bg-black/95 backdrop-blur-md border border-white/20 hover:border-gold-400/60 text-white text-[10px] sm:text-xs font-mono shadow-[0_0_20px_rgba(0,0,0,0.8)] transition-all group/speaker"
-                  >
-                    <Volume2 className="w-3.5 h-3.5 text-gold-400 shrink-0" />
-                    <span className="font-semibold hidden xs:inline text-white/90 group-hover/speaker:text-gold-300 transition-colors">
-                      Isaac Agya Koomson
-                    </span>
-                    <span className="text-white/40 hidden xs:inline">|</span>
-                    {/* Animated sound wave bars */}
-                    <div className="flex items-end gap-1 h-3.5">
-                      <span className="w-[3px] bg-gold-400 rounded-full soundwave-bar-1" />
-                      <span className="w-[3px] bg-gold-400 rounded-full soundwave-bar-2" />
-                      <span className="w-[3px] bg-gold-400 rounded-full soundwave-bar-3" />
-                      <span className="w-[3px] bg-gold-400 rounded-full soundwave-bar-4" />
-                      <span className="w-[3px] bg-gold-400 rounded-full soundwave-bar-5" />
-                    </div>
-                  </a>
-                </div>
-
-                {/* ── FLOATING CORNER BADGE: AfCFTA CORRIDOR / CONTINENTAL FOOTPRINT ── */}
-                <div className="hidden md:flex absolute top-16 right-6 z-30 items-center gap-2.5 px-3.5 py-2 rounded-xl bg-black/75 backdrop-blur-md border border-gold-500/40 text-white text-xs shadow-2xl">
-                  <Globe2 className="w-4 h-4 text-gold-400 shrink-0 animate-spin-slow" />
-                  <div>
-                    <p className="text-[10px] text-gold-300 font-mono font-bold uppercase tracking-wider">
-                      AfCFTA Corridor Linkage
-                    </p>
-                    <p className="text-xs font-semibold text-white/95">
-                      Accra · Lagos · Nairobi · Kigali
-                    </p>
+                {/* ── TOP LEFT: CLEAN PHOTO CONTEXT TAG ── */}
+                <div className="absolute top-3 sm:top-5 left-3 sm:left-6 z-30 pointer-events-none">
+                  <div className="inline-flex items-center px-3 py-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/15 text-gold-300 text-[10px] sm:text-xs font-mono font-semibold tracking-wider uppercase">
+                    {activeSlide.badge}
                   </div>
                 </div>
 
-                {/* ── BOTTOM HUD PANEL: TITLE, THEME & REAL-TIME STAT ── */}
+                {/* ── BOTTOM CAPTION BAR ── */}
                 <div className="absolute bottom-3 sm:bottom-6 inset-x-3 sm:inset-x-6 z-30 pointer-events-none">
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-end">
-                    {/* Left & Middle: Event Details */}
-                    <div className="md:col-span-8 space-y-1 sm:space-y-2">
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-mono text-gold-300 font-semibold drop-shadow-md">
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-gold-400" />
-                          {activeSlide.location}
-                        </span>
-                        <span>•</span>
-                        <span className="inline-flex items-center gap-1">
-                          <Calendar className="w-3 h-3 text-gold-400" />
-                          {activeSlide.year}
-                        </span>
-                        <span className="hidden sm:inline">•</span>
-                        <span className="hidden sm:inline-flex items-center gap-1 text-white/80">
-                          <Users className="w-3 h-3 text-gold-400" />
-                          {activeSlide.audience}
-                        </span>
-                      </div>
-
-                      <h2 className="font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-white leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-                        {activeSlide.title}
-                      </h2>
-
-                      <p className="text-xs sm:text-sm md:text-base text-white/90 line-clamp-2 drop-shadow-md max-w-2xl font-medium">
-                        &ldquo;{activeSlide.quote}&rdquo;
-                      </p>
+                  <div className="max-w-3xl space-y-1 sm:space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-mono text-gold-300 font-semibold">
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-gold-400" />
+                        {activeSlide.location}
+                      </span>
+                      <span>•</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3 h-3 text-gold-400" />
+                        {activeSlide.year}
+                      </span>
                     </div>
 
-                    {/* Right: Floating Verified Stat Pill */}
-                    <div className="md:col-span-4 flex md:justify-end">
-                      <div className="inline-flex items-center gap-3 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-black/85 backdrop-blur-md border border-gold-400/60 shadow-[0_0_30px_rgba(255,215,0,0.3)]">
-                        <div className="p-2 rounded-lg bg-gold-500/20 text-gold-300 shrink-0">
-                          <Award className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <div className="text-base sm:text-xl font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#fff3a8] via-[#ffd700] to-[#f59e0b]">
-                            {activeSlide.statHighlight.value}
-                          </div>
-                          <div className="text-[10px] sm:text-xs font-semibold text-white/80">
-                            {activeSlide.statHighlight.label}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    <h2 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-white leading-tight drop-shadow-md">
+                      {activeSlide.title}
+                    </h2>
+
+                    <p className="text-xs sm:text-sm text-white/85 line-clamp-2 max-w-2xl">
+                      {activeSlide.theme}
+                    </p>
                   </div>
                 </div>
 
@@ -602,20 +524,20 @@ export default function HeroCinematicBanner() {
               </div>
             </div>
 
-            {/* ─── INTEGRATED PROOF METRICS BAR ─── */}
-            <div className="mt-8 sm:mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-gold-500/20 text-center">
-              {PROOF_METRICS.map((stat) => (
+            {/* ─── CORE PRACTICE PILLARS STRIP ─── */}
+            <div className="mt-8 sm:mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-white/12 text-left">
+              {PRACTICE_PILLARS.map((stat) => (
                 <div
                   key={stat.label}
-                  className="gold-glass-card stat-card-glow shimmer-on-hover p-4 sm:p-5 rounded-2xl border border-gold-500/30 group"
+                  className="p-4 sm:p-5 rounded-xl border border-white/10 bg-white/[0.03]"
                 >
-                  <span className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#fff1a8] via-[#ffd700] to-[#f59e0b] group-hover:from-[#ffe566] group-hover:to-[#ffd700] transition-all duration-300 counter-animate">
+                  <span className="text-base sm:text-lg font-mono font-bold text-gold-300 block">
                     {stat.value}
                   </span>
-                  <span className="block text-xs sm:text-sm font-semibold text-white/90 mt-1 leading-snug">
+                  <span className="block text-xs sm:text-sm font-semibold text-white mt-1 leading-snug">
                     {stat.label}
                   </span>
-                  <span className="block text-[10px] sm:text-xs text-gold-300/80 mt-0.5">
+                  <span className="block text-[11px] text-white/60 mt-1 leading-snug">
                     {stat.note}
                   </span>
                 </div>

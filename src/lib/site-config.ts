@@ -5,8 +5,8 @@
 export const siteConfig = {
   name: "KIA–Start Up Consult",
   legalName: "KIA–Start Up Consult Ltd",
-  tagline: "The Future of African Business Starts Here",
-  heroHeadline: "Building the Systems Behind Africa's Next Economy.",
+  tagline: "Practical Business Architecture & Investment Advisory",
+  heroHeadline: "Practical Business Architecture & Investment Advisory for Ghana and Africa.",
   url: "https://www.kiastartupconsult.com",
   phone: "+233 24 133 2246",
   phoneIntl: "+44 7859 215186",
@@ -358,51 +358,51 @@ export interface FaqItem {
 
 export const faqItems: FaqItem[] = [
   {
-    question: "What exactly does KIA–Start Up Consult do?",
+    question: "What does KIA–Start Up Consult actually help businesses with?",
     answer:
-      "KIA–Start Up Consult Ltd is an economic architecture platform. Rather than acting as traditional report-writing consultants, we build practical, interconnected systems that connect skills, enterprise development, capital, technology, and markets to drive sustainable growth and job creation across Africa.",
+      "We help founders, SMEs, foreign investors, and institutions build compliant, bankable businesses in Ghana and across West Africa. Our day-to-day work covers company incorporation (ORC Act 992), GIPA registration and Act 1173 foreign investment setup, financial modeling, operational restructuring, digital tools, and investment-readiness preparation.",
     category: "General",
   },
   {
-    question: "Who does KIA work with?",
+    question: "Who do you typically work with?",
     answer:
-      "We operate at three interconnected levels: Enterprise Level (supporting individual founders and SMEs), Institutional Level (partnering with universities, ministries, TVET institutions, and development agencies), and Ecosystem Level (building national and regional economic systems).",
+      "We serve three practical client groups: (1) local entrepreneurs and SMEs moving from informal trading to structured, bankable governance; (2) foreign investors and diaspora founders entering Ghana under Act 992 and GIPA Act 1173; and (3) universities, ministries, and development partners designing youth employment and enterprise programs.",
     category: "General",
   },
   {
-    question: "Does KIA support early-stage startups?",
+    question: "Can KIA help register a business or foreign company in Ghana remotely?",
     answer:
-      "Yes. Through our Enterprise Creation & Venture Development practice and the Adwuma Enterprise Pipeline™, we guide aspiring entrepreneurs through idea validation, business model design, financial modeling, legal formalization, and go-to-market execution.",
+      "Yes. Through our Business Registration & Regulatory Advisory practice, we manage end-to-end ORC filings (Sole Proprietorships, Private and Public Limited Companies, Companies Limited by Guarantee, and director/secretary amendments) alongside post-incorporation GIPA, GRA tax, and local Business Operating Permit coordination—without requiring you to stand in registry queues.",
     category: "Startups",
   },
   {
-    question: "How does KIA work with established SMEs?",
+    question: "How do you help existing Ghanaian SMEs become bankable?",
     answer:
-      "Through Nkabom Business Advance™, we assist existing small and medium businesses to transition from informal operations to bankable institutions. This includes restructuring operations, improving financial reporting, implementing digital software, and unlocking access to commercial debt and equity.",
+      "Through Nkabom Business Advance™, we help established small and medium businesses separate personal finances from company accounts, clean up bookkeeping and statutory filings, adopt practical software, and strengthen governance so commercial banks and investors can actually underwrite them.",
     category: "SMEs",
   },
   {
-    question: "Does KIA provide funding directly?",
+    question: "Does KIA–Start Up Consult lend money or invest directly?",
     answer:
-      "KIA–Start Up Consult is not a direct bank or lender. Through HopeFusion Africa™, we provide investment-readiness advisory, restructure financial statements, build pitch packages, and match qualified enterprises with vetted angel investors, impact funds, commercial banks, and blended finance facilities.",
+      "No—we are not a bank or direct lender. Through HopeFusion Africa™, we handle the critical preparation work that unlocks financing: cleaning financial records, building realistic cash-flow models, preparing due diligence data rooms, and connecting qualified enterprises with commercial lenders, angel syndicates, and blended finance partners.",
     category: "Capital",
   },
   {
-    question: "What is HopeFusion Africa™?",
+    question: "What is The Investment Environment Test?",
     answer:
-      "HopeFusion Africa™ is our flagship capital and enterprise growth platform. It bridges the critical funding gap for African SMEs by mobilizing patient capital, blended finance, and technical assistance to help businesses scale sustainably beyond the survival stage.",
-    category: "Capital",
-  },
-  {
-    question: "How can development agencies, ministries, or corporations partner with KIA?",
-    answer:
-      "We partner with development organizations (such as UNDP and bilateral agencies), government bodies (such as NEIP), and private foundations to co-design and execute youth employment pipelines, women enterprise programs, and regional SME competitiveness frameworks. Reach out through our Institutional Partnership channel on WhatsApp or our Contact form.",
+      "It is our flagship public policy and investigative series examining how Ghana's corporate and investment laws—including the Companies Act, 2019 (Act 992) and the GIPA Act, 2026 (Act 1173)—actually work in practice for entrepreneurs and investors on the ground.",
     category: "Partnership",
   },
   {
-    question: "How can I start a conversation with the KIA team?",
+    question: "How can institutions or development agencies collaborate with KIA?",
     answer:
-      "The fastest and most direct channel is WhatsApp! You can click any 'Start a Conversation' button on our website, use our interactive onboarding chatbot in the bottom right corner, or submit an enquiry through our Contact page.",
+      "We partner with ministries, TVET institutions, foundations, and multilateral agencies on enterprise formalization clinics, youth-to-business pipelines, and policy research. Use our Contact page or reach out directly via WhatsApp to schedule a briefing with Isaac Agya Koomson.",
+    category: "Partnership",
+  },
+  {
+    question: "What is the fastest way to speak with the KIA advisory team?",
+    answer:
+      "Message us directly on WhatsApp using any consultation button on this site, or submit a formal enquiry on our Contact page with your business stage and objectives.",
     category: "General",
   },
 ];

@@ -1,336 +1,524 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { buildWhatsAppLink } from "@/lib/site-config";
 import {
-  TrendingUp,
-  Users,
-  Building2,
-  DollarSign,
+  Calculator,
+  FileCheck2,
+  ShieldAlert,
   ArrowRight,
-  ShieldCheck,
-  Briefcase,
-  Layers,
-  Sparkles,
+  CheckCircle2,
+  BookOpen,
+  Scale,
 } from "lucide-react";
 
-interface SectorOption {
-  id: string;
-  name: string;
-  multiplier: number;
-  jobsPerMillion: number;
-  carbonFactor: string;
-  recommendedPlatform: string;
-  description: string;
+type ProfileId =
+  | "ghanaian"
+  | "diaspora"
+  | "foreign-nontrading"
+  | "foreign-trading"
+  | "nonprofit";
+
+type EntityId = "sole-prop" | "private-ltd" | "public-plc" | "guarantee";
+
+interface ProfileOption {
+  id: ProfileId;
+  label: string;
+  shortDesc: string;
+  allowedEntities: EntityId[];
+  defaultEntity: EntityId;
 }
 
-const SECTORS: SectorOption[] = [
+const PROFILES: ProfileOption[] = [
   {
-    id: "agri",
-    name: "Agribusiness & Processing",
-    multiplier: 4.2,
-    jobsPerMillion: 380,
-    carbonFactor: "High Soil Regeneration",
-    recommendedPlatform: "Asase Agricultural Capital & Value Chains",
-    description: "Cold-chain infrastructure, grain processing hubs, and export off-taker networks.",
+    id: "ghanaian",
+    label: "Ghanaian Citizen / Local Founder",
+    shortDesc: "100% Ghanaian-owned venture or sole proprietorship",
+    allowedEntities: ["sole-prop", "private-ltd", "public-plc"],
+    defaultEntity: "private-ltd",
   },
   {
-    id: "climate",
-    name: "Climate Tech & Green Transition",
-    multiplier: 3.8,
-    jobsPerMillion: 290,
-    carbonFactor: "Direct CO2 Abatement (8.4k t/yr)",
-    recommendedPlatform: "Nuru Clean Energy Acceleration Facility",
-    description: "Distributed solar mini-grids, clean cooling, and circular waste-to-energy assets.",
+    id: "diaspora",
+    label: "Ghanaian Diaspora Founder",
+    shortDesc: "Dual citizen or Ghanaian national abroad",
+    allowedEntities: ["private-ltd", "public-plc"],
+    defaultEntity: "private-ltd",
   },
   {
-    id: "tech",
-    name: "Youth Tech, AI & Digital Ecosystem",
-    multiplier: 5.1,
-    jobsPerMillion: 460,
-    carbonFactor: "Low-Footprint High-Knowledge Yield",
-    recommendedPlatform: "Adwuma Digital Workforce & Venture Studio",
-    description: "Engineering academies, remote talent pipelines, and cross-border digital services.",
+    id: "foreign-nontrading",
+    label: "Foreign Investor — Non-Trading",
+    shortDesc: "Tech, consulting, manufacturing, agribusiness, or services",
+    allowedEntities: ["private-ltd", "public-plc"],
+    defaultEntity: "private-ltd",
   },
   {
-    id: "trade",
-    name: "AfCFTA Trade & Light Manufacturing",
-    multiplier: 3.6,
-    jobsPerMillion: 340,
-    carbonFactor: "Corridor Logistics Optimization",
-    recommendedPlatform: "Nkabom Cross-Border Trade Corridor",
-    description: "Regional aggregation centers, standardized packaging, and tariff-free transit pipelines.",
+    id: "foreign-trading",
+    label: "Foreign Investor — Trading",
+    shortDesc: "Importing, wholesale, or buying & reselling goods",
+    allowedEntities: ["private-ltd", "public-plc"],
+    defaultEntity: "private-ltd",
+  },
+  {
+    id: "nonprofit",
+    label: "NGO, Church, Foundation or Association",
+    shortDesc: "Non-profit entity without share distribution",
+    allowedEntities: ["guarantee"],
+    defaultEntity: "guarantee",
   },
 ];
 
-const ROLES = [
-  { id: "investor", label: "Institutional Investor / Sovereign Fund" },
-  { id: "enterprise", label: "Growing African Enterprise / SME" },
-  { id: "development", label: "Development Agency / Multilateral (e.g. UNDP, AfDB)" },
-  { id: "diaspora", label: "Diaspora Capital Partner" },
-];
+interface EntityInfo {
+  id: EntityId;
+  name: string;
+  form: string;
+  baseFee: number;
+  vipFee: number;
+  hasCapitalDuty: boolean;
+  annualFee: number;
+  annualLabel: string;
+  guideSlug: string;
+  guideLabel: string;
+}
+
+const ENTITIES: Record<EntityId, EntityInfo> = {
+  "sole-prop": {
+    id: "sole-prop",
+    name: "Business Name (Sole Proprietorship)",
+    form: "Form A · Act 151",
+    baseFee: 130,
+    vipFee: 650,
+    hasCapitalDuty: false,
+    annualFee: 70,
+    annualLabel: "GH₵70 annual renewal (via *222# or ORC)",
+    guideSlug: "/insights/how-to-register-sole-proprietorship-ghana-orc-guide",
+    guideLabel: "Read Sole Proprietorship Guide (Form A)",
+  },
+  "private-ltd": {
+    id: "private-ltd",
+    name: "Private Company Limited by Shares (Ltd)",
+    form: "Form 3A · Act 992",
+    baseFee: 585,
+    vipFee: 1300,
+    hasCapitalDuty: true,
+    annualFee: 175,
+    annualLabel: "GH₵175 Annual Returns + ICAG Audit (due within 18 months)",
+    guideSlug: "/insights/incorporation-company-limited-by-shares-ghana-orc-guide",
+    guideLabel: "Read Private Ltd Incorporation Guide (Form 3A)",
+  },
+  "public-plc": {
+    id: "public-plc",
+    name: "Public Company Limited by Shares (PLC)",
+    form: "Form 3C · Act 992",
+    baseFee: 585,
+    vipFee: 1885,
+    hasCapitalDuty: true,
+    annualFee: 175,
+    annualLabel: "GH₵175 Annual Returns + ICAG Audit (6-year auditor rotation)",
+    guideSlug: "/insights/how-to-register-public-company-limited-by-shares-ghana-plc",
+    guideLabel: "Read Public Company (PLC) Guide (Form 3C)",
+  },
+  guarantee: {
+    id: "guarantee",
+    name: "Company Limited by Guarantee",
+    form: "Form 3E · Act 992",
+    baseFee: 490,
+    vipFee: 1790,
+    hasCapitalDuty: false,
+    annualFee: 175,
+    annualLabel: "GH₵175 Annual Returns + ICAG Audit (non-profit)",
+    guideSlug: "/insights/how-to-register-company-limited-by-guarantee-ghana-orc-guide",
+    guideLabel: "Read Company Limited by Guarantee Guide (Form 3E)",
+  },
+};
+
+const CAPITAL_PRESETS = [5000, 20000, 50000, 100000, 500000];
 
 export default function CapitalSimulator() {
-  const [selectedRole, setSelectedRole] = useState(ROLES[0].id);
-  const [selectedSector, setSelectedSector] = useState(SECTORS[0].id);
-  const [capitalMillions, setCapitalMillions] = useState(2.5); // $2.5M default
+  const [profileId, setProfileId] = useState<ProfileId>("ghanaian");
+  const [entityId, setEntityId] = useState<EntityId>("private-ltd");
+  const [statedCapital, setStatedCapital] = useState<number>(20000);
+  const [useVip, setUseVip] = useState<boolean>(false);
+  const [ownershipSplit, setOwnershipSplit] = useState<"wholly" | "jv">("wholly");
 
-  const currentSector = SECTORS.find((s) => s.id === selectedSector) || SECTORS[0];
-  const currentRole = ROLES.find((r) => r.id === selectedRole)?.label || "Institutional Partner";
+  const activeProfile = PROFILES.find((p) => p.id === profileId) || PROFILES[0];
+  const currentEntity = ENTITIES[entityId];
 
-  // Calculations
-  const directJobs = Math.round(capitalMillions * currentSector.jobsPerMillion);
-  const indirectJobs = Math.round(directJobs * 2.8);
-  const totalGdpYield = (capitalMillions * currentSector.multiplier).toFixed(1);
-  const valueMultiplier = currentSector.multiplier.toFixed(1);
-
-  const formatCapital = (val: number) => {
-    if (val < 1) return `$${Math.round(val * 1000)}k`;
-    return `$${val.toFixed(1)}M`;
+  const handleProfileChange = (nextId: ProfileId) => {
+    setProfileId(nextId);
+    const nextProfile = PROFILES.find((p) => p.id === nextId);
+    if (nextProfile && !nextProfile.allowedEntities.includes(entityId)) {
+      setEntityId(nextProfile.defaultEntity);
+    }
   };
 
-  const waMessage = `Hello KIA–Start Up Consult, I used your African Capital & Enterprise Simulator as a ${currentRole}.
-- Sector: ${currentSector.name}
-- Target Capital Commitment: ${formatCapital(capitalMillions)}
-- Projected Total Jobs: ${(directJobs + indirectJobs).toLocaleString()}
-- Recommended Platform: ${currentSector.recommendedPlatform}
+  const capitalDuty = currentEntity.hasCapitalDuty ? Math.round(statedCapital * 0.01) : 0;
+  const vipCharge = useVip ? currentEntity.vipFee : 0;
+  const totalOrcStatFee = currentEntity.baseFee + capitalDuty + vipCharge;
 
-I would like to schedule an Executive Briefing with Isaac Agya Koomson and the advisory team.`;
+  const isForeign =
+    profileId === "foreign-nontrading" || profileId === "foreign-trading";
+
+  const gipaInitialUsd =
+    profileId === "foreign-trading"
+      ? 7000
+      : profileId === "foreign-nontrading"
+      ? ownershipSplit === "jv"
+        ? 3500
+        : 5250
+      : 0;
+
+  const gipaRenewalUsd =
+    profileId === "foreign-trading"
+      ? 2100
+      : profileId === "foreign-nontrading"
+      ? ownershipSplit === "jv"
+        ? 700
+        : 1400
+      : 0;
+
+  const waMessage = `Hello KIA–Start Up Consult, I used your 2026 Ghana Setup & Compliance Estimator:
+- Founder Profile: ${activeProfile.label}
+- Legal Structure: ${currentEntity.name} (${currentEntity.form})
+${currentEntity.hasCapitalDuty ? `- Declared Stated Capital: GH₵${statedCapital.toLocaleString()}\n- 1% Capital Duty: GH₵${capitalDuty.toLocaleString()}` : ""}
+- Processing Tier: ${useVip ? "ORC VIP / Prestige Fast-Track" : "Standard ORC Processing"}
+- Estimated Statutory ORC Fees: GH₵${totalOrcStatFee.toLocaleString()}
+${isForeign ? `- GIPA Act 1173 Category: ${profileId === "foreign-trading" ? "Foreign Trading (US$500k cash equity + 75% Ghanaian staff)" : ownershipSplit === "jv" ? "Joint Venture" : "Wholly Foreign-Owned"}` : ""}
+
+Please review my structure and advise on exact documentation and next steps.`;
 
   return (
-    <div className="w-full rounded-2xl bg-gradient-to-b from-[#0b0e15] to-[#07090d] border border-gold-500/30 overflow-hidden shadow-2xl backdrop-blur-xl">
-      {/* Top Banner */}
-      <div className="p-6 md:p-8 bg-gradient-to-r from-[#0d1017] via-[#121622] to-[#080a0e] border-b border-gold-500/20">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-mono font-bold mb-3 shadow-[0_0_15px_rgba(255,215,0,0.15)]">
-              <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-              INTERACTIVE AFRICAN ENTERPRISE &amp; CAPITAL SIMULATOR
-            </div>
-            <h3 className="text-2xl md:text-3xl font-display font-bold text-white">
-              Model Your Economic Yield &amp; Platform Architecture
-            </h3>
-            <p className="text-gold-100/85 text-sm mt-1 max-w-2xl leading-relaxed">
-              Simulate job creation multipliers, ecosystem GDP yields, and identify the optimal
-              KIA execution platform tailored to your capital scale.
-            </p>
+    <div className="w-full rounded-2xl border border-line bg-white shadow-lg overflow-hidden">
+      {/* Header Strip */}
+      <div className="bg-ink text-white px-6 py-6 sm:px-8 sm:py-7 border-b border-gold-500/30 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-gold-400">
+            <Calculator className="w-3.5 h-3.5" />
+            <span>2026 Statutory Fee &amp; Compliance Estimator</span>
           </div>
-          <div className="hidden lg:flex items-center gap-2 px-4 py-2 rounded-xl bg-black/60 border border-gold-500/30 text-xs text-gold-200">
-            <ShieldCheck className="w-4 h-4 text-gold-400" />
-            <span>AfCFTA &amp; ESG Impact Grounded Model</span>
-          </div>
+          <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+            Plan Your Ghana Registration &amp; Act 1173 Entry Budget
+          </h3>
+          <p className="text-xs sm:text-sm text-white/75 max-w-2xl">
+            Grounded in published 2026 ORC schedules, Companies Act 2019 (Act 992), and Ghana
+            Investment Promotion Authority Act 2026 (Act 1173).
+          </p>
         </div>
+        <Link
+          href="/insights/true-cost-establishing-foreign-owned-company-ghana-2026"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-gold-300 hover:text-white border border-gold-500/40 rounded-full px-4 py-2 transition-colors shrink-0"
+        >
+          <BookOpen className="w-3.5 h-3.5" />
+          <span>Full Cost Breakdown</span>
+        </Link>
       </div>
 
-      <div className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left Column: Interactive Parameters (7 Cols) */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* 1. Select Institutional Role */}
-          <div>
-            <label className="block text-xs font-mono text-gold-300 uppercase tracking-wider mb-2.5 font-bold">
-              1. Select Your Institutional Role
+      {/* Main 2-Column Workspace */}
+      <div className="grid lg:grid-cols-12">
+        {/* Left Controls */}
+        <div className="lg:col-span-7 p-6 sm:p-8 space-y-7 border-b lg:border-b-0 lg:border-r border-line bg-paper">
+          {/* 1. Founder Profile */}
+          <div className="space-y-3">
+            <label className="text-xs font-mono font-bold uppercase tracking-wider text-ink/70 block">
+              1. Who Is Establishing the Enterprise?
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {ROLES.map((role) => (
-                <button
-                  key={role.id}
-                  onClick={() => setSelectedRole(role.id)}
-                  className={`p-3 text-left rounded-xl text-xs transition-all duration-200 ${
-                    selectedRole === role.id
-                      ? "bg-gradient-to-r from-[#ffe566] via-[#ffd700] to-[#c9a227] text-black font-black shadow-[0_0_24px_rgba(255,215,0,0.55)] border border-[#ffe566]"
-                      : "bg-[#0d111a] text-gold-200 hover:text-gold-100 hover:bg-gold-500/15 hover:border-gold-400 border border-gold-500/25 font-semibold shadow-sm"
-                  }`}
-                >
-                  {role.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 2. Select Sector */}
-          <div>
-            <label className="block text-xs font-mono text-gold-300 uppercase tracking-wider mb-2.5 font-bold">
-              2. Target High-Growth Sector
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {SECTORS.map((sector) => (
-                <button
-                  key={sector.id}
-                  onClick={() => setSelectedSector(sector.id)}
-                  className={`p-3.5 text-left rounded-xl transition-all duration-200 border group ${
-                    selectedSector === sector.id
-                      ? "bg-gradient-to-br from-gold-500/25 via-[#141824] to-[#0c0f17] border-2 border-gold-400 shadow-[0_0_28px_rgba(255,215,0,0.35)]"
-                      : "bg-[#0d111a] border border-gold-500/20 hover:border-gold-400/80 hover:bg-gold-500/10 hover:shadow-[0_0_20px_rgba(255,215,0,0.2)]"
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-1">
-                    <span
-                      className={`font-bold text-xs transition-colors ${
-                        selectedSector === sector.id
-                          ? "text-gold-100"
-                          : "text-gold-200 group-hover:text-gold-100"
-                      }`}
-                    >
-                      {sector.name}
-                    </span>
-                    <span
-                      className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded transition-colors ${
-                        selectedSector === sector.id
-                          ? "text-black bg-gradient-to-r from-gold-200 to-gold shadow-[0_0_10px_rgba(255,215,0,0.4)]"
-                          : "text-gold-300 bg-gold-500/15 border border-gold-500/40 group-hover:border-gold-300"
-                      }`}
-                    >
-                      {sector.multiplier}x Multiplier
-                    </span>
-                  </div>
-                  <p
-                    className={`text-xs leading-relaxed line-clamp-2 transition-colors ${
-                      selectedSector === sector.id
-                        ? "text-gold-200 font-medium"
-                        : "text-gold-100/80 group-hover:text-gold-100"
+            <div className="grid sm:grid-cols-2 gap-2.5">
+              {PROFILES.map((p) => {
+                const selected = p.id === profileId;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => handleProfileChange(p.id)}
+                    className={`text-left p-3.5 rounded-xl border transition-all ${
+                      selected
+                        ? "border-gold-deep bg-gold-500/[0.08] ring-1 ring-gold-deep/40"
+                        : "border-line bg-white hover:border-ink/30"
                     }`}
                   >
-                    {sector.description}
-                  </p>
-                </button>
-              ))}
+                    <p className="text-xs sm:text-sm font-bold text-ink leading-snug">
+                      {p.label}
+                    </p>
+                    <p className="text-[11px] text-ink/65 mt-1 leading-snug">{p.shortDesc}</p>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* 3. Capital Scale Slider */}
-          <div className="pt-2">
-            <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-mono text-gold-300 uppercase tracking-wider font-bold">
-                3. Capital Deployment Scale
-              </label>
-              <span className="text-xl font-bold font-mono text-gold-200 bg-[#07090e] px-3.5 py-1 rounded-lg border border-gold-400/50 shadow-[0_0_18px_rgba(255,215,0,0.25)]">
-                {formatCapital(capitalMillions)}
-              </span>
+          {/* 2. Legal Structure */}
+          <div className="space-y-3">
+            <label className="text-xs font-mono font-bold uppercase tracking-wider text-ink/70 block">
+              2. Legal Entity Structure (ORC)
+            </label>
+            <div className="grid sm:grid-cols-2 gap-2.5">
+              {activeProfile.allowedEntities.map((id) => {
+                const ent = ENTITIES[id];
+                const selected = id === entityId;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setEntityId(id)}
+                    className={`text-left p-3.5 rounded-xl border transition-all ${
+                      selected
+                        ? "border-ink bg-ink text-white shadow-sm"
+                        : "border-line bg-white text-ink hover:border-ink/30"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-[10px] font-mono font-bold uppercase ${
+                          selected ? "text-gold-400" : "text-gold-deep"
+                        }`}
+                      >
+                        {ent.form}
+                      </span>
+                      <span
+                        className={`text-xs font-mono font-bold ${
+                          selected ? "text-white" : "text-ink/70"
+                        }`}
+                      >
+                        GH₵{ent.baseFee}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-semibold mt-1 leading-snug">
+                      {ent.name}
+                    </p>
+                  </button>
+                );
+              })}
             </div>
+          </div>
 
-            <input
-              type="range"
-              min="0.1"
-              max="25"
-              step="0.1"
-              value={capitalMillions}
-              onChange={(e) => setCapitalMillions(parseFloat(e.target.value))}
-              className="w-full h-2.5 bg-black/60 rounded-lg appearance-none cursor-pointer range-slider-gold border border-gold-500/30"
-            />
-
-            {/* Scale Presets */}
-            <div className="flex flex-wrap justify-between items-center gap-2 mt-3 text-xs font-mono">
-              {[
-                { val: 0.25, label: "$250k (Seed Hub)" },
-                { val: 1.0, label: "$1.0M (SME Scaling)" },
-                { val: 5.0, label: "$5.0M (Regional Corridor)" },
-                { val: 20.0, label: "$20.0M+ (Sovereign Facility)" },
-              ].map((preset) => (
+          {/* 3. Foreign Ownership Split (only for foreign-nontrading) */}
+          {profileId === "foreign-nontrading" && (
+            <div className="space-y-2.5">
+              <label className="text-xs font-mono font-bold uppercase tracking-wider text-ink/70 block">
+                3. Ownership Arrangement (GIPA Tier)
+              </label>
+              <div className="grid grid-cols-2 gap-2.5">
                 <button
-                  key={preset.val}
-                  onClick={() => setCapitalMillions(preset.val)}
-                  className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all ${
-                    capitalMillions === preset.val
-                      ? "bg-gradient-to-r from-gold-300 to-gold text-black font-bold shadow-[0_0_12px_rgba(255,215,0,0.4)]"
-                      : "bg-[#0d111a] border border-gold-500/30 text-gold-200 hover:border-gold-300 hover:text-white hover:bg-gold-500/20 hover:shadow-[0_0_12px_rgba(255,215,0,0.25)]"
+                  type="button"
+                  onClick={() => setOwnershipSplit("wholly")}
+                  className={`p-3 rounded-xl border text-left text-xs transition-all ${
+                    ownershipSplit === "wholly"
+                      ? "border-gold-deep bg-gold-500/[0.08] font-bold text-ink"
+                      : "border-line bg-white text-ink/75"
                   }`}
                 >
-                  {preset.label}
+                  Wholly Foreign-Owned (US$5,250 GIPA fee)
                 </button>
-              ))}
+                <button
+                  type="button"
+                  onClick={() => setOwnershipSplit("jv")}
+                  className={`p-3 rounded-xl border text-left text-xs transition-all ${
+                    ownershipSplit === "jv"
+                      ? "border-gold-deep bg-gold-500/[0.08] font-bold text-ink"
+                      : "border-line bg-white text-ink/75"
+                  }`}
+                >
+                  Joint Venture w/ Ghanaian Partner (US$3,500 fee)
+                </button>
+              </div>
             </div>
+          )}
+
+          {/* 4. Stated Capital (only for companies with shares) */}
+          {currentEntity.hasCapitalDuty && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-mono font-bold uppercase tracking-wider text-ink/70">
+                  Declared Stated Capital (Triggers 1% Capital Duty)
+                </label>
+                <span className="font-mono text-sm font-bold text-ink">
+                  GH₵{statedCapital.toLocaleString()}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {CAPITAL_PRESETS.map((amt) => (
+                  <button
+                    key={amt}
+                    type="button"
+                    onClick={() => setStatedCapital(amt)}
+                    className={`px-3.5 py-2 rounded-lg text-xs font-mono font-semibold border transition-all ${
+                      statedCapital === amt
+                        ? "bg-ink text-gold-400 border-ink"
+                        : "bg-mist/60 text-ink/80 border-line hover:border-ink/40"
+                    }`}
+                  >
+                    GH₵{amt.toLocaleString()}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 5. Standard vs VIP Processing */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line/70">
+            <div>
+              <p className="text-xs font-bold text-ink">ORC VIP / Prestige Fast-Track (Optional)</p>
+              <p className="text-[11px] text-ink/60">
+                Expedited examination &amp; issuance (+GH₵{currentEntity.vipFee.toLocaleString()})
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setUseVip((v) => !v)}
+              className={`px-4 py-2 rounded-full text-xs font-bold border transition-all ${
+                useVip
+                  ? "bg-gold-500 text-black border-gold-600"
+                  : "bg-mist text-ink/75 border-line hover:border-ink/30"
+              }`}
+            >
+              {useVip ? "VIP Selected ✓" : "Standard Speed"}
+            </button>
           </div>
         </div>
 
-        {/* Right Column: Dynamic Projections (5 Cols) */}
-        <div className="lg:col-span-5 flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#121622] via-[#0d1017] to-[#07090c] border border-gold-400/40 relative shadow-2xl overflow-hidden">
-          {/* Top glowing gold accent line */}
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent pointer-events-none" />
-
-          <div className="absolute top-0 right-0 transform translate-x-2 -translate-y-2">
-            <span className="px-3 py-1 rounded-full bg-gradient-to-r from-[#ffe566] via-[#ffd700] to-[#c9a227] text-black text-[10px] font-black uppercase tracking-wider font-mono shadow-[0_0_14px_rgba(255,215,0,0.6)]">
-              Live Projection
-            </span>
-          </div>
-
+        {/* Right Live Output Panel */}
+        <div className="lg:col-span-5 p-6 sm:p-8 bg-mist/40 flex flex-col justify-between space-y-6">
           <div className="space-y-5">
-            <div>
-              <span className="text-xs font-mono text-gold-300 uppercase tracking-widest block mb-1 font-bold">
-                Projected Total Employment Yield
-              </span>
-              <div className="flex items-baseline gap-2">
-                <span className="text-3xl sm:text-4xl font-display font-black text-gold-200 tracking-tight counter-animate drop-shadow-[0_0_16px_rgba(255,215,0,0.45)]">
-                  {(directJobs + indirectJobs).toLocaleString()}
+            {/* Statutory ORC Totals */}
+            <div className="rounded-xl border border-line bg-white p-5 space-y-3 shadow-xs">
+              <div className="flex items-center justify-between border-b border-line/70 pb-3">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-ink/65">
+                  Statutory ORC Charges
                 </span>
-                <span className="text-xs text-gold-300 font-mono font-bold">Verified Livelihoods</span>
-              </div>
-              <div className="flex gap-3 text-xs text-gold-300 mt-1">
-                <span>
-                  Direct:{" "}
-                  <strong className="text-gold-100 font-bold counter-animate">
-                    {directJobs.toLocaleString()}
-                  </strong>
-                </span>
-                <span className="text-gold-500">•</span>
-                <span>
-                  Indirect Supply Chain:{" "}
-                  <strong className="text-gold-100 font-bold counter-animate">
-                    {indirectJobs.toLocaleString()}
-                  </strong>
+                <span className="text-xl font-mono font-extrabold text-ink">
+                  GH₵{totalOrcStatFee.toLocaleString()}
                 </span>
               </div>
+              <div className="space-y-2 text-xs text-ink/80">
+                <div className="flex justify-between">
+                  <span>Base ORC Registration ({currentEntity.form})</span>
+                  <span className="font-mono font-semibold">
+                    GH₵{currentEntity.baseFee.toLocaleString()}
+                  </span>
+                </div>
+                {currentEntity.hasCapitalDuty && (
+                  <div className="flex justify-between">
+                    <span>1% Capital Duty (on GH₵{statedCapital.toLocaleString()})</span>
+                    <span className="font-mono font-semibold">
+                      GH₵{capitalDuty.toLocaleString()}
+                    </span>
+                  </div>
+                )}
+                {useVip && (
+                  <div className="flex justify-between text-gold-deep font-semibold">
+                    <span>Optional ORC VIP / Prestige Fee</span>
+                    <span className="font-mono">+GH₵{vipCharge.toLocaleString()}</span>
+                  </div>
+                )}
+              </div>
+              <p className="text-[11px] text-ink/55 pt-1 border-t border-line/60">
+                Note: Declared stated capital is working equity invested in your company—not a
+                government fee.
+              </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-3 border-t border-gold-500/30">
-              <div>
-                <span className="text-xs font-mono text-gold-300 uppercase tracking-widest block font-bold">
-                  Total GDP Multiplier
-                </span>
-                <span className="text-xl font-black font-mono text-gold-200 drop-shadow-[0_0_10px_rgba(255,215,0,0.4)] counter-animate">
-                  {valueMultiplier}x
-                </span>
-                <span className="text-xs text-gold-300/85 block mt-0.5 font-medium">
-                  Est. ${totalGdpYield}M Direct Impact
-                </span>
+            {/* GIPA Act 1173 & Sector Rules */}
+            <div className="rounded-xl border border-line bg-white p-5 space-y-3 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-gold-deep">
+                <Scale className="w-3.5 h-3.5" />
+                <span>Act 1173 &amp; Compliance Position</span>
               </div>
-              <div>
-                <span className="text-xs font-mono text-gold-300 uppercase tracking-widest block font-bold">
-                  ESG &amp; Climate Yield
-                </span>
-                <span className="text-xs font-bold text-gold-200 block mt-1 leading-snug">
-                  {currentSector.carbonFactor}
-                </span>
-              </div>
-            </div>
 
-            <div className="p-4 rounded-xl bg-gold-500/10 border border-gold-400/35 shimmer-on-hover stat-card-glow">
-              <span className="text-xs font-mono text-gold-300 uppercase tracking-widest block mb-1 font-black">
-                Recommended Strategic Vehicle
-              </span>
-              <p className="text-sm font-bold text-gold-100 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-gold-400 flex-shrink-0" />
-                {currentSector.recommendedPlatform}
-              </p>
-              <p className="text-xs text-gold-200/80 mt-1 leading-relaxed">
-                Structured under KIA–Start Up Consult&apos;s 7-Layer Economic Architecture.
-              </p>
+              {profileId === "foreign-nontrading" && (
+                <div className="space-y-2 text-xs text-ink/85 leading-relaxed">
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>No Blanket Capital Floor:</strong> Act 1173 removed the repealed Act
+                      865 US$200k / US$500k minimum capital walls for non-trading sectors.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <FileCheck2 className="w-4 h-4 text-gold-deep shrink-0 mt-0.5" />
+                    <span>
+                      <strong>GIPA Registration (Section 34):</strong> US${gipaInitialUsd.toLocaleString()}{" "}
+                      cedi equivalent upfront + US${gipaRenewalUsd.toLocaleString()} annual renewal.
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {profileId === "foreign-trading" && (
+                <div className="space-y-2 text-xs text-ink/85 leading-relaxed">
+                  <div className="flex items-start gap-2">
+                    <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Section 31 Trading Mandate:</strong> Minimum{" "}
+                      <strong>US$500,000 cash equity</strong> + at least{" "}
+                      <strong>75% skilled Ghanaian staff</strong>.
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <FileCheck2 className="w-4 h-4 text-gold-deep shrink-0 mt-0.5" />
+                    <span>
+                      <strong>GIPA Fee:</strong> US$7,000 cedi equivalent upfront + US$2,100 annual
+                      renewal.
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {(profileId === "ghanaian" || profileId === "diaspora") && (
+                <div className="space-y-2 text-xs text-ink/85 leading-relaxed">
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Domestic Investor Classification:</strong> Exempt from foreign equity
+                      minimums and compulsory GIPA foreign-investment fees.
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {profileId === "nonprofit" && (
+                <div className="space-y-2 text-xs text-ink/85 leading-relaxed">
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>No Share Capital:</strong> Surplus must reinvest into objects; requires
+                      ICAG auditor + Department of Social Welfare (for NGOs) &amp; GRA exemption ruling.
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {isForeign && (
+                <p className="text-[11px] text-ink/65 pt-2 border-t border-line/60">
+                  <strong>Section 32 Check:</strong> Petty trading, salons, &lt;25-car taxis,
+                  basic stationery, retail pharmacy, and sachet water remain reserved exclusively for
+                  Ghanaians.
+                </p>
+              )}
+
+              <div className="text-[11px] text-ink/70 pt-2 border-t border-line/60">
+                <strong>Recurring Compliance:</strong> {currentEntity.annualLabel}.
+              </div>
             </div>
           </div>
 
-          {/* Direct Action Link */}
-          <div className="mt-6 pt-4 border-t border-gold-500/30">
+          {/* Actions */}
+          <div className="space-y-2.5 pt-2">
             <a
               href={buildWhatsAppLink(waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#ffe566] via-[#ffd700] to-[#c9a227] hover:scale-[1.02] active:scale-[0.98] text-black font-black text-sm transition-all shadow-[0_0_25px_rgba(255,215,0,0.5)] btn-magnetic pulse-gold-action"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-ink hover:bg-gold-deep text-white hover:text-black font-bold text-xs sm:text-sm transition-colors shadow-sm"
             >
-              <span>Schedule Institutional Briefing with CEO</span>
+              <span>Send This Estimate to KIA Advisory on WhatsApp</span>
               <ArrowRight className="w-4 h-4" />
             </a>
-            <span className="block text-center text-xs text-gold-300/90 mt-2.5 font-mono">
-              Direct encrypted channel to Isaac Agya Koomson &amp; Executive Partners
-            </span>
+            <Link
+              href={currentEntity.guideSlug}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-line bg-white hover:border-gold-deep text-xs font-semibold text-ink transition-colors"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-gold-deep" />
+              <span>{currentEntity.guideLabel}</span>
+            </Link>
           </div>
         </div>
       </div>
