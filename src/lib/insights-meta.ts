@@ -19,6 +19,38 @@ export interface InsightMeta {
 
 export const insightArticlesMeta: InsightMeta[] = [
   {
+    "slug": "ghana-expatriate-quota-protecting-local-jobs-or-facilitating-investment",
+    "title": "Ghana's Expatriate Quota: Protecting Local Jobs or Facilitating Investment? (Act 1173 — Day 4)",
+    "excerpt": "Day 4 of The Investment Environment Test: Under Sections 48–50 of the Ghana Investment Promotion Authority Act, 2026 (Act 1173), how does Ghana balance protecting Ghanaian jobs with giving investors predictable access to specialised global talent? Isaac Agya Koomson dissects the 6-tier capital-linked quota, the 5-day GIPA recommendation rule, and the imperative for genuine skills transfer.",
+    "category": "Policy & Economic Development",
+    "author": {
+      "name": "Isaac Agya Koomson",
+      "role": "Chief Executive Officer, KIA–Start Up Consult Ltd",
+      "avatar": "/images/aetf-ai-panel-speaker.jpg"
+    },
+    "publishedAt": "December 2026",
+    "readingTime": "11 min read",
+    "heroImage": "/images/executive-panel-discussion.jpg",
+    "heroCaption": "Workforce sovereignty meets global expertise: Evaluating Ghana's six-tier expatriate quota, work permit routing, and skills transfer imperatives under Act 1173.",
+    "tags": [
+      "The Investment Environment Test",
+      "Expatriate Quota Ghana",
+      "GIPA Act 1173",
+      "Ghana Immigration Service",
+      "Work Permits Ghana",
+      "Local Content Ghana",
+      "Skills Transfer",
+      "Foreign Investors Ghana",
+      "Labour Policy Ghana"
+    ],
+    "featured": false,
+    "relatedSlugs": [
+      "true-cost-establishing-foreign-owned-company-ghana-2026",
+      "registering-a-company-is-not-starting-a-business-ghana-investor-journey",
+      "ghana-open-for-business-ready-for-investors-gipa-act-1173"
+    ]
+  },
+  {
     "slug": "true-cost-establishing-foreign-owned-company-ghana-2026",
     "title": "The True Cost of Establishing a Foreign-Owned Company in Ghana: Statutory Fees, Permits & Compliance Budgets (Day 3)",
     "excerpt": "Day 3 of The Investment Environment Test: Beyond the GH₵585 ORC incorporation fee, what must a foreign investor actually budget to establish and operate a company in Ghana? Isaac Agya Koomson breaks down 2026 ORC charges, GIPA registration and annual renewal fees, GIS work and residence permit schedules, local permits, professional fees, and an illustrative setup framework.",
