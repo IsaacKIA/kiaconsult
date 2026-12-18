@@ -77,32 +77,32 @@ const SERVICE_ITEMS = [
 const PLATFORM_PREVIEWS = [
   {
     name: "HopeFusion Africa™",
-    tagline: "$150M blended finance & capital syndication facility",
-    stat: "1,200 Businesses",
+    tagline: "Capital readiness & blended finance preparation for growth-stage SMEs",
+    stat: "Capital Readiness",
     href: "/platforms/hopefusion-africa",
   },
   {
     name: "Adwuma Enterprise Pipeline™",
-    tagline: "Scalable youth employment & high-growth venture engine",
-    stat: "25,000 Cohort",
+    tagline: "Structured youth enterprise formation and practical job transitions",
+    stat: "Youth Ventures",
     href: "/platforms/adwuma-enterprise-pipeline",
   },
   {
     name: "Nkabom Business Advance™",
-    tagline: "AfCFTA cross-border trade & corporate procurement corridors",
-    stat: "6,000 SMEs",
+    tagline: "SME modernization, corporate supply-chain access & regional trade",
+    stat: "SME Modernization",
     href: "/platforms/nkabom-business-advance",
   },
   {
     name: "Nuru Women Enterprise™",
-    tagline: "$25M dedicated facility for African women founders",
-    stat: "4,000 Founders",
+    tagline: "Dedicated advisory and investor readiness for women-led businesses",
+    stat: "Women Founders",
     href: "/platforms/nuru-women-enterprise",
   },
   {
     name: "Asase Green Enterprise™",
-    tagline: "Climate-smart agriculture, cold-chain & carbon monetization",
-    stat: "28,000 Green Jobs",
+    tagline: "Climate-resilient agribusiness, value-chain processing & clean energy",
+    stat: "Green Agribusiness",
     href: "/platforms/asase-green-enterprise",
   },
 ];

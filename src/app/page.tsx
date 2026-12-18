@@ -60,9 +60,12 @@ export default function Home() {
       <section id="story" className="container-kia py-16 md:py-24 scroll-mt-24">
         <div className="grid gap-12 lg:grid-cols-12 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-mono font-bold uppercase tracking-widest text-gold-deep">
-              Why We Started KIA
-            </p>
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-px w-6 bg-gold-deep" aria-hidden="true" />
+              <p className="text-xs font-mono font-bold uppercase tracking-widest text-gold-deep">
+                Why We Started KIA
+              </p>
+            </div>
 
             <h2 className="font-display text-3xl sm:text-4xl font-bold leading-[1.15] text-ink">
               Most Ghanaian businesses do not struggle for lack of hustle.{" "}
@@ -146,9 +149,12 @@ export default function Home() {
         <div className="container-kia">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              <p className="text-xs font-mono font-bold uppercase tracking-widest text-gold-deep mb-2">
-                How We Work
-              </p>
+              <div className="inline-flex items-center gap-2.5 mb-2">
+                <span className="h-px w-6 bg-gold-deep" aria-hidden="true" />
+                <p className="text-xs font-mono font-bold uppercase tracking-widest text-gold-deep">
+                  How We Work
+                </p>
+              </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
                 Advisory Services &amp; Enterprise Programs
               </h2>
@@ -178,7 +184,7 @@ export default function Home() {
             {services.map((service) => (
               <div
                 key={service.id}
-                className="group flex flex-col justify-between rounded-2xl border border-line bg-white p-7 hover:border-gold-deep/60 hover:shadow-md transition-all"
+                className="group flex flex-col justify-between rounded-2xl border border-line border-t-2 border-t-line hover:border-t-gold-deep bg-white p-7 hover:border-gold-deep/40 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-250"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -246,9 +252,12 @@ export default function Home() {
       {/* ─── 5. INTERACTIVE 2026 GHANA SETUP & ACT 1173 FEE ESTIMATOR ───────── */}
       <section id="simulator" className="container-kia py-16 md:py-24 scroll-mt-24">
         <div className="max-w-3xl mb-10">
-          <p className="text-xs font-mono font-bold uppercase tracking-widest text-gold-deep mb-2">
-            Interactive Planning Tool
-          </p>
+          <div className="inline-flex items-center gap-2.5 mb-2">
+            <span className="h-px w-6 bg-gold-deep" aria-hidden="true" />
+            <p className="text-xs font-mono font-bold uppercase tracking-widest text-gold-deep">
+              Interactive Planning Tool
+            </p>
+          </div>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
             Calculate Your 2026 Ghana Registration &amp; GIPA Costs
           </h2>
@@ -267,9 +276,12 @@ export default function Home() {
         <div className="container-kia">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
             <div>
-              <p className="text-xs font-mono font-bold uppercase tracking-widest text-gold-deep mb-2">
-                KIA Insights &amp; Field Guides
-              </p>
+              <div className="inline-flex items-center gap-2.5 mb-2">
+                <span className="h-px w-6 bg-gold-deep" aria-hidden="true" />
+                <p className="text-xs font-mono font-bold uppercase tracking-widest text-gold-deep">
+                  KIA Insights &amp; Field Guides
+                </p>
+              </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
                 Recent Publications &amp; Statutory Guides
               </h2>
@@ -287,7 +299,7 @@ export default function Home() {
             {latestArticles.map((art) => (
               <article
                 key={art.slug}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white hover:border-gold-deep/50 hover:shadow-md transition-all"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white hover:border-gold-deep/50 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-250"
               >
                 <div>
                   <div className="relative aspect-16/10 overflow-hidden bg-mist">
@@ -296,13 +308,17 @@ export default function Home() {
                       alt={art.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 400px"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="p-6">
-                    <div className="flex items-center justify-between text-xs text-ink/60 mb-2.5 font-mono">
-                      <span>{art.publishedAt}</span>
-                      <span>{art.readingTime}</span>
+                    <div className="flex items-center justify-between text-[11px] text-ink/60 mb-2.5 font-mono">
+                      <span className="font-semibold text-gold-deep uppercase tracking-wider">
+                        {art.category}
+                      </span>
+                      <span>
+                        {art.publishedAt} &middot; {art.readingTime}
+                      </span>
                     </div>
                     <h3 className="font-display text-lg font-semibold text-ink group-hover:text-gold-deep transition-colors line-clamp-2 leading-snug">
                       <Link href={`/insights/${art.slug}`}>{art.title}</Link>
@@ -387,9 +403,12 @@ export default function Home() {
         />
         <div className="container-kia">
           <div className="max-w-2xl mb-12">
-            <p className="text-xs font-mono font-bold uppercase tracking-widest text-gold-deep mb-2">
-              Common Questions
-            </p>
+            <div className="inline-flex items-center gap-2.5 mb-2">
+              <span className="h-px w-6 bg-gold-deep" aria-hidden="true" />
+              <p className="text-xs font-mono font-bold uppercase tracking-widest text-gold-deep">
+                Common Questions
+              </p>
+            </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
               Frequently Asked Questions
             </h2>

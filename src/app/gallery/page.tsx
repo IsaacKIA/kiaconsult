@@ -58,17 +58,12 @@ export default function GalleryPage() {
       <StickySectionNav title="Gallery Sections" sections={GALLERY_NAV_SECTIONS} />
 
       {/* Hero Section */}
-      <section id="overview" className="relative pt-24 pb-20 overflow-hidden border-b border-gold-500/30 gold-aurora-bg scroll-mt-28">
-        {/* Enhanced multi-layer background */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[600px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.28),_rgba(201,162,39,0.14)_45%,_transparent_72%)] pointer-events-none" />
-        <div className="absolute -left-32 top-1/3 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(245,158,11,0.18),_transparent_70%)] blur-3xl pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
-
+      <section id="overview" className="relative pt-20 pb-20 overflow-hidden border-b border-white/10 gold-aurora-bg scroll-mt-28">
         <div className="container-kia relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-xs font-mono font-semibold mb-6 animate-fade-up">
-              <Camera className="w-3.5 h-3.5" />
-              <span>MEDIA &amp; FIELD PHOTOGRAPHY</span>
+            <div className="inline-flex items-center gap-2.5 text-gold-300 text-xs font-mono font-semibold uppercase tracking-[0.16em] mb-6 animate-fade-up">
+              <span className="h-px w-6 bg-gold-400" aria-hidden="true" />
+              <span>Media &amp; Field Photography</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-[3.6rem] font-display font-bold text-white tracking-tight leading-[1.08] animate-fade-up delay-100">

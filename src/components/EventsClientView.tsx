@@ -66,10 +66,10 @@ export default function EventsClientView() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as FilterTab)}
-              className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 ${
+              className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-200 ${
                 isActive
-                  ? "bg-gradient-to-r from-[#ffe570] via-[#ffd700] to-[#c9a227] text-black shadow-[0_0_20px_rgba(255,215,0,0.45)] scale-105"
-                  : "text-white/80 hover:text-white hover:bg-gold-500/15"
+                  ? "bg-gold-400 text-black"
+                  : "text-white/75 hover:text-white hover:bg-white/10"
               }`}
             >
               <span>{tab.label}</span>
@@ -94,9 +94,9 @@ export default function EventsClientView() {
         <section id="upcoming" className="space-y-8 scroll-mt-28">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold mb-3">
-                <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" />
-                <span>OPEN REGISTRATION WINDOW</span>
+              <div className="inline-flex items-center gap-2 text-gold-300 text-xs font-mono font-semibold uppercase tracking-[0.14em] mb-3">
+                <span className="h-px w-5 bg-gold-400" aria-hidden="true" />
+                <span>Open Registration Window</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-display font-bold text-white tracking-tight">
                 Upcoming Executive Masterclasses &amp; Cohorts
@@ -111,7 +111,7 @@ export default function EventsClientView() {
             {upcomingEvents.map((evt, idx) => (
               <div
                 key={evt.id}
-                className="gold-glass-card group flex flex-col rounded-3xl border border-gold-500/30 hover:border-gold-400 overflow-hidden shadow-2xl transition-all duration-300 hover:shadow-[0_0_35px_rgba(255,215,0,0.25)]"
+                className="gold-glass-card group flex flex-col rounded-2xl overflow-hidden"
               >
                 {/* Event Image Banner */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
@@ -126,8 +126,7 @@ export default function EventsClientView() {
 
                   {/* Status Badge */}
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-gold-400/60 text-gold-300 text-[10px] font-mono font-bold uppercase tracking-wider shadow-lg">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-gold-400/50 text-gold-300 text-[10px] font-mono font-bold uppercase tracking-wider">
                       {evt.badge}
                     </span>
                     <span className="text-[10px] font-mono font-bold text-white/80 bg-black/70 px-2 py-1 rounded backdrop-blur-md">
@@ -199,7 +198,7 @@ export default function EventsClientView() {
                       href={buildWhatsAppLink(evt.whatsappPrompt)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#ffe570] via-[#ffd700] to-[#c9a227] hover:scale-[1.02] active:scale-[0.98] text-black font-extrabold text-xs sm:text-sm transition-all shadow-[0_0_20px_rgba(255,215,0,0.35)]"
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gold-400 hover:bg-gold-300 text-black font-bold text-xs sm:text-sm transition-colors"
                     >
                       <MessageSquare className="w-4 h-4" />
                       <span>Reserve Seat via WhatsApp</span>
@@ -239,10 +238,10 @@ export default function EventsClientView() {
                   <button
                     key={track.id}
                     onClick={() => setSelectedTrack(track.id)}
-                    className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 flex items-start gap-4 ${
+                    className={`w-full text-left p-5 rounded-2xl border transition-colors duration-200 flex items-start gap-4 ${
                       isSelected
-                        ? "gold-glass-card border-gold-400 shadow-[0_0_30px_rgba(255,215,0,0.25)] scale-[1.02]"
-                        : "bg-black/50 border-white/10 hover:border-gold-500/40 hover:bg-black/70 opacity-80 hover:opacity-100"
+                        ? "gold-glass-card border-gold-400/70"
+                        : "bg-black/40 border-white/10 hover:border-white/25 hover:bg-black/60 opacity-85 hover:opacity-100"
                     }`}
                   >
                     <div
@@ -353,7 +352,7 @@ export default function EventsClientView() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#ffe570] via-[#ffd700] to-[#c9a227] text-black font-extrabold text-xs sm:text-sm hover:scale-105 transition-all shadow-[0_0_20px_rgba(255,215,0,0.4)]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gold-400 hover:bg-gold-300 text-black font-bold text-xs sm:text-sm transition-colors"
                 >
                   <Briefcase className="w-4 h-4" />
                   <span>Request In-House Proposal</span>
@@ -381,7 +380,7 @@ export default function EventsClientView() {
               href="/gallery"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-300 hover:text-white transition-colors"
             >
-              <span>Explore 17-Photo Executive Gallery</span>
+              <span>Explore Photographic Archive</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -493,8 +492,10 @@ export default function EventsClientView() {
             <h3 className="text-2xl sm:text-4xl font-display font-bold text-white leading-snug">
               Invite Isaac Agya Koomson as a Keynote Speaker or Executive Moderator
             </h3>
-            <p className="text-sm sm:text-base text-white/85 leading-relaxed font-normal max-w-2xl">
-              Isaac Agya Koomson is available for high-level institutional summits, central bank forums, and corporate conferences on AfCFTA trade architecture, African sovereign enterprise growth, fintech rails, and blended capital syndication.
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed font-normal max-w-2xl">
+              Isaac Agya Koomson speaks at policy forums, central bank and fintech summits, and
+              corporate conferences on Ghana&rsquo;s investment environment, SME formalization,
+              regional trade, and practical capital readiness.
             </p>
           </div>
 
@@ -505,7 +506,7 @@ export default function EventsClientView() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-[#ffe570] via-[#ffd700] to-[#c9a227] hover:scale-[1.03] text-black font-extrabold text-sm transition-all shadow-[0_0_24px_rgba(255,215,0,0.45)]"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-black font-bold text-sm transition-colors"
             >
               <Award className="w-4 h-4" />
               <span>Book Speaking Engagement</span>
@@ -513,9 +514,9 @@ export default function EventsClientView() {
 
             <Link
               href="/gallery"
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-black/60 hover:bg-gold-500/20 text-gold-300 hover:text-white font-bold text-sm border-2 border-gold-500/40 transition-all"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/10 text-white font-semibold text-sm border border-white/20 hover:border-gold-400/60 transition-colors"
             >
-              <span>Inspect Stage Visual Archive</span>
+              <span>View Stage Photo Archive</span>
               <ArrowRight className="w-4 h-4 text-gold-400" />
             </Link>
           </div>

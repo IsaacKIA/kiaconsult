@@ -91,16 +91,12 @@ export default function PlatformsPage() {
       <HashScrollHandler />
       <StickySectionNav title="Platform Navigator" sections={PLATFORM_NAV_SECTIONS} />
 
-      {/* ─── 1. ELITE HERO SECTION ────────────────────────────────────────── */}
-      <section className="relative overflow-hidden border-b border-gold-500/30 gold-aurora-bg py-20 text-paper md:py-32">
-        {/* Glow & grid backgrounds */}
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[550px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.25),_rgba(201,162,39,0.12)_45%,_transparent_75%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-
+      {/* ─── 1. EDITORIAL HERO SECTION ────────────────────────────────────── */}
+      <section className="relative overflow-hidden border-b border-white/10 gold-aurora-bg py-20 text-paper md:py-28">
         <div className="container-kia relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-xs font-mono font-semibold mb-6 animate-fade-up">
-            <Globe2 className="w-3.5 h-3.5 text-gold-400" />
-            <span>ENTERPRISE &amp; DEVELOPMENT INITIATIVES</span>
+          <div className="inline-flex items-center gap-2.5 text-gold-300 text-xs font-mono font-semibold uppercase tracking-[0.16em] mb-6 animate-fade-up">
+            <span className="h-px w-6 bg-gold-400" aria-hidden="true" />
+            <span>Enterprise &amp; Development Initiatives</span>
           </div>
 
           <h1 className="animate-fade-up delay-100 max-w-5xl font-display text-4xl font-bold sm:text-5xl md:text-6xl text-white leading-[1.08] tracking-tight">
@@ -146,7 +142,7 @@ export default function PlatformsPage() {
                 <a
                   key={p.id}
                   href={`#${shortId}`}
-                  className="group inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-black/70 hover:bg-gold-500/20 px-4 py-2 text-xs font-mono font-bold text-gold-300 hover:text-white transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,215,0,0.3)] hover:scale-105"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-gold-400/60 hover:bg-gold-500/10 px-4 py-2 text-xs font-mono font-semibold text-white/85 hover:text-gold-300 transition-colors duration-200"
                 >
                   <IconComp className="w-3.5 h-3.5 text-gold-400 group-hover:text-white transition-colors" />
                   <span>{p.name.replace("™", "")}</span>

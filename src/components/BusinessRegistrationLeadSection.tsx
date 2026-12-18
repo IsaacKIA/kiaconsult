@@ -296,7 +296,7 @@ export default function BusinessRegistrationLeadSection() {
                           onClick={() => setSelectedProfile(p.label)}
                           className={`px-3 py-2.5 rounded-xl text-xs font-bold text-left transition-all border ${
                             active
-                              ? "bg-gold-500/20 text-gold-300 border-gold-400 shadow-[0_0_12px_rgba(255,215,0,0.2)]"
+                              ? "bg-gold-500/15 text-gold-300 border-gold-400/70"
                               : "bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white"
                           }`}
                         >
@@ -321,7 +321,7 @@ export default function BusinessRegistrationLeadSection() {
                           onClick={() => setSelectedService(opt.label)}
                           className={`px-3 py-2.5 rounded-xl text-xs font-bold text-left transition-all border ${
                             active
-                              ? "bg-gold-500/20 text-gold-300 border-gold-400 shadow-[0_0_12px_rgba(255,215,0,0.2)]"
+                              ? "bg-gold-500/15 text-gold-300 border-gold-400/70"
                               : "bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white"
                           }`}
                         >
@@ -368,7 +368,7 @@ export default function BusinessRegistrationLeadSection() {
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Sovereign Agro-Ventures Ltd (or leave blank if undecided)"
+                    placeholder="e.g. Gold Coast Agro-Processing Ltd (or leave blank if undecided)"
                     value={proposedBusinessName}
                     onChange={(e) => setProposedBusinessName(e.target.value)}
                     className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-gold-400 focus:bg-white/10 transition-all"
@@ -377,10 +377,9 @@ export default function BusinessRegistrationLeadSection() {
 
                 <button
                   type="submit"
-                  className="btn-ripple w-full flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-gold via-gold-solar to-gold-deep py-4 text-black text-sm sm:text-base font-extrabold shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:shadow-[0_0_50px_rgba(255,215,0,0.8)] transition-all transform hover:scale-[1.01]"
+                  className="w-full flex items-center justify-center gap-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 py-3.5 text-black text-sm sm:text-base font-bold transition-colors"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  <span>Launch Registration &amp; Filing Inquiry Now</span>
+                  <span>Start Registration &amp; Filing Enquiry</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 

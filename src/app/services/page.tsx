@@ -56,12 +56,12 @@ export const metadata: Metadata = {
 const SERVICE_ICONS = [Target, TrendingUp, Globe2, Cpu, Leaf, Building2];
 
 const SERVICE_COLORS = [
-  { bg: "from-amber-500/20 to-amber-600/10", accent: "text-amber-500", border: "border-amber-500/30" },
-  { bg: "from-emerald-500/20 to-emerald-600/10", accent: "text-emerald-500", border: "border-emerald-500/30" },
-  { bg: "from-blue-500/20 to-blue-600/10", accent: "text-blue-400", border: "border-blue-500/30" },
-  { bg: "from-violet-500/20 to-violet-600/10", accent: "text-violet-400", border: "border-violet-500/30" },
-  { bg: "from-rose-500/20 to-rose-600/10", accent: "text-rose-400", border: "border-rose-500/30" },
-  { bg: "from-cyan-500/20 to-cyan-600/10", accent: "text-cyan-400", border: "border-cyan-500/30" },
+  { bg: "from-gold-500/15 to-gold-600/5", accent: "text-gold-deep", border: "border-gold-deep/25" },
+  { bg: "from-gold-500/15 to-gold-600/5", accent: "text-gold-deep", border: "border-gold-deep/25" },
+  { bg: "from-gold-500/15 to-gold-600/5", accent: "text-gold-deep", border: "border-gold-deep/25" },
+  { bg: "from-gold-500/15 to-gold-600/5", accent: "text-gold-deep", border: "border-gold-deep/25" },
+  { bg: "from-gold-500/15 to-gold-600/5", accent: "text-gold-deep", border: "border-gold-deep/25" },
+  { bg: "from-gold-500/15 to-gold-600/5", accent: "text-gold-deep", border: "border-gold-deep/25" },
 ];
 
 const processSteps = [
@@ -126,16 +126,12 @@ export default function ServicesPage() {
       <HashScrollHandler />
       <StickySectionNav title="Service Pillars" sections={NAV_SECTIONS} />
 
-      {/* ─── 1. CINEMATIC HERO ──────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden border-b border-gold-500/30 gold-aurora-bg py-24 md:py-32 text-paper">
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[600px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.28),_rgba(201,162,39,0.14)_45%,_transparent_72%)]" />
-        <div className="pointer-events-none absolute -left-32 top-1/3 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(245,158,11,0.16),_transparent_70%)] blur-3xl" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-
+      {/* ─── 1. EDITORIAL HERO ──────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden border-b border-white/10 gold-aurora-bg py-20 md:py-28 text-paper">
         <div className="container-kia relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-xs font-mono font-semibold mb-7 animate-fade-up">
-            <Zap className="w-3.5 h-3.5" />
-            OUR ADVISORY PRACTICES
+          <div className="inline-flex items-center gap-2.5 text-gold-300 text-xs font-mono font-semibold uppercase tracking-[0.16em] mb-6 animate-fade-up">
+            <span className="h-px w-6 bg-gold-400" aria-hidden="true" />
+            <span>Our Advisory Practices</span>
           </div>
 
           <h1 className="animate-fade-up delay-100 max-w-4xl font-display text-4xl font-bold text-white sm:text-5xl md:text-[3.6rem] lg:text-[4.2rem] leading-[1.08] tracking-tight">
@@ -206,7 +202,7 @@ export default function ServicesPage() {
               {processSteps.map((step, i) => (
                 <div
                   key={step.step}
-                  className="section-reveal relative rounded-2xl gold-glass-card p-8 border border-gold-500/25 group hover:border-gold-400/60 stat-card-glow shimmer-on-hover transition-all duration-300"
+                  className="section-reveal relative rounded-2xl gold-glass-card p-8 group transition-all duration-250"
                   style={{ transitionDelay: `${i * 100}ms` }}
                 >
                   <div className="flex items-center justify-between mb-6">

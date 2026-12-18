@@ -67,36 +67,36 @@ const values = [
     icon: Users,
     title: "Empowerment & Inclusion",
     body: "We strengthen the capacity of youth, women, and underserved entrepreneurs to participate meaningfully in high-value economic growth.",
-    color: "from-blue-500/20 to-blue-600/10",
-    accent: "text-blue-600",
+    color: "from-gold-500/15 to-gold-600/5",
+    accent: "text-gold-deep",
   },
   {
     icon: TrendingUp,
     title: "Impact & Accountability",
     body: "We prioritize measurable, auditable outcomes supported by clear performance indicators and transparent reporting.",
-    color: "from-emerald-500/20 to-emerald-600/10",
-    accent: "text-emerald-600",
+    color: "from-gold-500/15 to-gold-600/5",
+    accent: "text-gold-deep",
   },
   {
     icon: Handshake,
     title: "Partnership & Localization",
     body: "We collaborate with governments, development agencies, private sector actors, and communities to localize global frameworks effectively.",
-    color: "from-gold-500/20 to-gold-600/10",
+    color: "from-gold-500/15 to-gold-600/5",
     accent: "text-gold-deep",
   },
   {
     icon: Layers,
     title: "Integrity & Governance",
     body: "We operate with ethical discipline, institutional accountability, and responsible financial and operational stewardship.",
-    color: "from-purple-500/20 to-purple-600/10",
-    accent: "text-purple-600",
+    color: "from-gold-500/15 to-gold-600/5",
+    accent: "text-gold-deep",
   },
   {
     icon: Globe,
     title: "Innovation & Systems Thinking",
     body: "We apply integrated, technology-enabled, and data-informed approaches to overcome complex economic bottlenecks.",
-    color: "from-orange-500/20 to-orange-600/10",
-    accent: "text-orange-600",
+    color: "from-gold-500/15 to-gold-600/5",
+    accent: "text-gold-deep",
   },
 ];
 
@@ -190,19 +190,12 @@ export default function AboutPage() {
     <>
       <StickySectionNav title="About KIA" sections={ABOUT_NAV_SECTIONS} />
 
-      {/* ─── 1. CINEMATIC HERO ─────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden border-b border-gold-500/30 gold-aurora-bg py-24 md:py-36 text-paper">
-        {/* Multi-layer radial glow */}
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[600px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.28),_rgba(201,162,39,0.14)_45%,_transparent_72%)]" />
-        <div className="pointer-events-none absolute -left-32 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(245,158,11,0.18),_transparent_70%)] blur-3xl" />
-        <div className="pointer-events-none absolute -right-32 bottom-0 w-[400px] h-[400px] bg-[radial-gradient(circle,_rgba(255,215,0,0.14),_transparent_70%)] blur-3xl" />
-        {/* Grid overlay */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-
+      {/* ─── 1. EDITORIAL HERO ─────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden border-b border-white/10 gold-aurora-bg py-20 md:py-28 text-paper">
         <div className="container-kia relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-xs font-mono font-semibold mb-7 animate-fade-up">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            ABOUT OUR PRACTICE
+          <div className="inline-flex items-center gap-2.5 text-gold-300 text-xs font-mono font-semibold uppercase tracking-[0.16em] mb-6 animate-fade-up">
+            <span className="h-px w-6 bg-gold-400" aria-hidden="true" />
+            <span>About Our Practice</span>
           </div>
           <h1 className="animate-fade-up delay-100 max-w-4xl font-display text-4xl font-bold sm:text-5xl md:text-[3.6rem] lg:text-[4.2rem] text-white leading-[1.08] tracking-tight">
             Built in Ghana to Help Serious Enterprises{" "}

@@ -115,10 +115,10 @@ export default function InsightsDirectoryClient({ articles, categories }: Props)
             <button
               key={cat}
               onClick={() => handleCategoryChange(cat)}
-              className={`rounded-full px-5 py-2 text-xs font-mono font-bold whitespace-nowrap transition-all duration-300 ${
+              className={`rounded-full px-4 py-2 text-xs font-mono font-semibold whitespace-nowrap transition-colors duration-200 ${
                 selectedCategory === cat
-                  ? "bg-gradient-to-r from-[#ffe570] via-[#ffd700] to-[#c9a227] text-black shadow-[0_0_16px_rgba(255,215,0,0.45)] scale-105"
-                  : "border border-gold-500/25 bg-white text-ink/80 hover:border-gold-400 hover:text-ink hover:bg-gold-500/10 shadow-xs"
+                  ? "bg-ink text-gold-300 border border-ink"
+                  : "border border-line bg-white text-ink/75 hover:border-ink/40 hover:text-ink"
               }`}
             >
               {cat}
@@ -136,8 +136,8 @@ export default function InsightsDirectoryClient({ articles, categories }: Props)
               <div className="h-px flex-1 bg-gradient-to-r from-gold/30 to-transparent" />
             </div>
 
-            <div className="p-[2px] rounded-2xl bg-gradient-to-br from-gold-400/50 via-gold-500/20 to-gold-600/50 shadow-2xl">
-              <div className="group grid gap-0 lg:grid-cols-12 rounded-2xl bg-white border border-gold-500/20 overflow-hidden transition-all duration-500">
+            <div className="rounded-2xl border border-line bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+              <div className="group grid gap-0 lg:grid-cols-12 overflow-hidden">
                 {/* Text side */}
                 <div className="lg:col-span-7 p-8 sm:p-12 space-y-6 flex flex-col justify-center">
                   <div className="flex items-center gap-3 text-xs text-ink/55">

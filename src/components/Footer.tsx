@@ -100,11 +100,11 @@ export default function Footer() {
               </Link>
 
               <p className="max-w-sm text-sm leading-relaxed text-paper/75">
-                An Economic Architecture Platform for Youth Employment, Entrepreneurship, and
-                Sustainable Growth in Africa.
+                Practical business advisory, regulatory compliance, and enterprise programs for
+                founders, SMEs, foreign investors, and institutions across Ghana and West Africa.
               </p>
 
-              <p className="text-xs font-bold uppercase tracking-widest text-gold shimmer-text-slow">
+              <p className="text-xs font-mono font-semibold uppercase tracking-[0.16em] text-gold-300">
                 {siteConfig.tagline}
               </p>
 
@@ -115,7 +115,7 @@ export default function Footer() {
                   href={siteConfig.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-line-dark bg-ink-soft text-paper/65 transition-all duration-300 hover:border-gold hover:text-gold hover:bg-gold/10 hover:shadow-[0_0_12px_rgba(255,215,0,0.3)]"
+                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-soft text-paper/70 transition-colors duration-200 hover:border-gold-400 hover:text-gold-300 hover:bg-gold-500/10"
                   aria-label="KIA on LinkedIn"
                   title="LinkedIn"
                 >
@@ -138,7 +138,7 @@ export default function Footer() {
                   href={siteConfig.social.x}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-line-dark bg-ink-soft text-paper/65 transition-all duration-300 hover:border-gold hover:text-gold hover:bg-gold/10 hover:shadow-[0_0_12px_rgba(255,215,0,0.3)]"
+                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-soft text-paper/70 transition-colors duration-200 hover:border-gold-400 hover:text-gold-300 hover:bg-gold-500/10"
                   aria-label="KIA on X"
                   title="X (Twitter)"
                 >
@@ -157,7 +157,7 @@ export default function Footer() {
                   href={siteConfig.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-line-dark bg-ink-soft text-paper/65 transition-all duration-300 hover:border-gold hover:text-gold hover:bg-gold/10 hover:shadow-[0_0_12px_rgba(255,215,0,0.3)]"
+                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-soft text-paper/70 transition-colors duration-200 hover:border-gold-400 hover:text-gold-300 hover:bg-gold-500/10"
                   aria-label="KIA on Instagram"
                   title="Instagram"
                 >
@@ -180,7 +180,7 @@ export default function Footer() {
                   href={siteConfig.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-line-dark bg-ink-soft text-paper/65 transition-all duration-300 hover:border-gold hover:text-gold hover:bg-gold/10 hover:shadow-[0_0_12px_rgba(255,215,0,0.3)]"
+                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-soft text-paper/70 transition-colors duration-200 hover:border-gold-400 hover:text-gold-300 hover:bg-gold-500/10"
                   aria-label="KIA on Facebook"
                   title="Facebook"
                 >
@@ -199,7 +199,7 @@ export default function Footer() {
                   href={siteConfig.ceoProfileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-ink-soft text-gold transition-all duration-300 hover:border-gold hover:text-white hover:bg-gold/20 hover:shadow-[0_0_12px_rgba(255,215,0,0.4)]"
+                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-gold-500/40 bg-ink-soft text-gold-300 transition-colors duration-200 hover:border-gold-400 hover:text-white hover:bg-gold-500/15"
                   aria-label="Isaac Agya Koomson — CEO Official Profile"
                   title="Isaac Agya Koomson — Official Executive Profile"
                 >
