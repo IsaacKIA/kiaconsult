@@ -87,56 +87,57 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Persist Enquiry to data/enquiries.json
-    const dataDir = path.join(process.cwd(), "data");
-    const filePath = path.join(dataDir, "enquiries.json");
-
+    // 3. Persist Enquiry locally when filesystem is writable (non-fatal on read-only serverless hosts)
+    const recordId = `kia-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     try {
+      const dataDir = path.join(process.cwd(), "data");
+      const filePath = path.join(dataDir, "enquiries.json");
       await fs.mkdir(dataDir, { recursive: true });
+
+      let existing: Record<string, unknown>[] = [];
+      try {
+        const fileData = await fs.readFile(filePath, "utf8");
+        existing = JSON.parse(fileData);
+      } catch {
+        existing = [];
+      }
+
+      const newRecord = {
+        id: recordId,
+        createdAt: new Date().toISOString(),
+        name,
+        email,
+        phone,
+        organization,
+        role,
+        formType,
+        businessStage,
+        industry,
+        location,
+        supportNeeded,
+        message,
+        ip: ip.slice(0, 15),
+      };
+
+      existing.unshift(newRecord);
+      await fs.writeFile(filePath, JSON.stringify(existing.slice(0, 500), null, 2), "utf8");
     } catch {
-      // directory already exists
+      // Read-only serverless environment (e.g. Vercel): continue cleanly to WhatsApp handoff
     }
-
-    let existing: Record<string, unknown>[] = [];
-    try {
-      const fileData = await fs.readFile(filePath, "utf8");
-      existing = JSON.parse(fileData);
-    } catch {
-      existing = [];
-    }
-
-    const newRecord = {
-      id: `kia-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      createdAt: new Date().toISOString(),
-      name,
-      email,
-      phone,
-      organization,
-      role,
-      formType,
-      businessStage,
-      industry,
-      location,
-      supportNeeded,
-      message,
-      ip: ip.slice(0, 15), // partially redacted
-    };
-
-    existing.unshift(newRecord);
-    await fs.writeFile(filePath, JSON.stringify(existing.slice(0, 500), null, 2), "utf8");
 
     // 4. Construct Contextual WhatsApp Message for Instant Client Transition
-    let waSummary = `Hello KIA–Start Up Consult, my name is ${name}.`;
-    if (organization) waSummary += ` Representing: ${organization}.`;
-    if (supportNeeded) waSummary += ` Focus: ${supportNeeded}.`;
-    if (message) waSummary += ` Details: ${message}`;
+    let waSummary = `Hello Isaac & KIA Team, my name is ${name}.`;
+    if (organization) waSummary += ` Business/Org: ${organization}.`;
+    if (supportNeeded) waSummary += ` Topic: ${supportNeeded}.`;
+    if (email) waSummary += ` Email: ${email}.`;
+    if (message) waSummary += ` Note: ${message}`;
 
     const waLink = buildWhatsAppLink(waSummary, siteConfig.whatsappNumber);
 
     return NextResponse.json({
       success: true,
-      id: newRecord.id,
-      message: "Thank you. Your enquiry has been received by KIA–Start Up Consult.",
+      id: recordId,
+      message: "Thank you. Your note is ready to send on WhatsApp.",
       whatsappUrl: waLink,
     });
   } catch (err) {

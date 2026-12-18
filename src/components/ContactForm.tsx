@@ -8,23 +8,23 @@ type FormType = "general" | "business-support" | "partnership" | "institutional"
 const formTabs: { id: FormType; label: string; description: string }[] = [
   {
     id: "general",
-    label: "General Enquiry",
-    description: "Connect with our advisory desk for general information or initial guidance.",
+    label: "General Question",
+    description: "Ask us anything about working together, fees, or getting started in Ghana.",
   },
   {
     id: "business-support",
-    label: "Business Support",
-    description: "For startups and SMEs seeking incubation, restructuring, or capital readiness.",
+    label: "Business & Setup",
+    description: "For founders and SMEs needing ORC/GIPA registration, restructuring, or funding prep.",
   },
   {
     id: "partnership",
     label: "Partnership",
-    description: "For mentors, co-working hubs, investors, and corporate partners.",
+    description: "For investors, mentors, co-working spaces, and private-sector partners.",
   },
   {
     id: "institutional",
-    label: "Institutional Project",
-    description: "For ministries, universities, development agencies, and multilateral bodies.",
+    label: "Institutions & NGOs",
+    description: "For ministries, universities, foundations, and development agencies.",
   },
 ];
 
@@ -32,6 +32,7 @@ export default function ContactForm() {
   const [activeTab, setActiveTab] = useState<FormType>("general");
   const [loading, setLoading] = useState(false);
   const [submittedLink, setSubmittedLink] = useState<string | null>(null);
+  const [submittedName, setSubmittedName] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
@@ -53,13 +54,13 @@ export default function ContactForm() {
       industry: String(formData.get("industry") || "").trim(),
       supportNeeded: String(formData.get("supportNeeded") || "").trim(),
       message: String(formData.get("message") || "").trim(),
-      _gotcha: String(formData.get("_gotcha") || "").trim(), // honeypot
+      _gotcha: String(formData.get("_gotcha") || "").trim(),
     };
 
     const errors: Record<string, string> = {};
-    if (!payload.name) errors.name = "Please enter your full name.";
+    if (!payload.name) errors.name = "Please share your name.";
     if (!payload.phone && !payload.email) {
-      errors.phone = "Please provide either your WhatsApp phone number or email.";
+      errors.phone = "Please add a WhatsApp number or email so we can reply.";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -79,9 +80,10 @@ export default function ContactForm() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || "Failed to submit enquiry.");
+        throw new Error(data.error || "Could not prepare your message right now.");
       }
 
+      setSubmittedName(payload.name.split(" ")[0]);
       setSubmittedLink(data.whatsappUrl);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Something went wrong.";
@@ -93,35 +95,37 @@ export default function ContactForm() {
 
   if (submittedLink) {
     return (
-      <div className="rounded-2xl border border-gold-deep/30 bg-gold/10 p-8 text-center sm:text-left space-y-4 animate-in fade-in duration-300">
+      <div className="rounded-2xl border border-gold-deep/30 bg-gold-500/[0.06] p-7 sm:p-8 space-y-4">
         <div className="flex items-center gap-3 text-gold-deep">
           <CheckCircle2 className="h-6 w-6 shrink-0" />
           <h3 className="font-display text-xl font-semibold text-ink">
-            Thank you. Your enquiry has been received.
+            Thanks{submittedName ? `, ${submittedName}` : ""} — your message is ready.
           </h3>
         </div>
-        <p className="text-sm leading-relaxed text-ink/75">
-          Your details have been securely recorded by our team. For immediate follow-up and priority scheduling, click below to continue directly on WhatsApp:
+        <p className="text-sm leading-relaxed text-ink/80">
+          Click below to send your details straight to Isaac and our team on WhatsApp so we can
+          pick up the conversation immediately.
         </p>
-        <div className="pt-2">
+        <div className="pt-1 flex flex-wrap items-center gap-4">
           <a
             href={submittedLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-paper transition-all hover:bg-gold hover:text-ink shadow-md"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-gold-deep hover:text-ink"
           >
-            <span>Continue on WhatsApp</span>
+            <span>Open &amp; Send on WhatsApp</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmittedLink(null);
+            }}
+            className="text-xs text-ink/60 underline hover:text-ink"
+          >
+            Write another message
+          </button>
         </div>
-        <button
-          onClick={() => {
-            setSubmittedLink(null);
-          }}
-          className="text-xs text-ink/50 underline block mt-4 hover:text-ink"
-        >
-          Submit another request
-        </button>
       </div>
     );
   }
@@ -129,7 +133,7 @@ export default function ContactForm() {
   return (
     <div className="space-y-6">
       {/* Tab Switcher */}
-      <div className="flex flex-wrap gap-1.5 p-1 bg-mist rounded-xl border border-line">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 bg-mist rounded-xl border border-line">
         {formTabs.map((tab) => (
           <button
             key={tab.id}
@@ -139,10 +143,10 @@ export default function ContactForm() {
               setFieldErrors({});
               setErrorMessage(null);
             }}
-            className={`flex-1 min-w-[130px] py-2 px-3 rounded-lg text-xs font-medium transition-all ${
+            className={`py-2 px-2.5 rounded-lg text-xs font-medium transition-colors ${
               activeTab === tab.id
-                ? "bg-paper text-ink shadow-xs border border-line"
-                : "text-ink/60 hover:text-ink"
+                ? "bg-paper text-ink shadow-xs border border-line font-semibold"
+                : "text-ink/65 hover:text-ink"
             }`}
           >
             {tab.label}
@@ -150,7 +154,7 @@ export default function ContactForm() {
         ))}
       </div>
 
-      <p className="text-xs text-ink/60">
+      <p className="text-xs text-ink/70">
         {formTabs.find((t) => t.id === activeTab)?.description}
       </p>
 
@@ -161,9 +165,8 @@ export default function ContactForm() {
         </div>
       )}
 
-      {/* Actual Form */}
+      {/* Form */}
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        {/* Honeypot field for bot trap */}
         <input
           type="text"
           name="_gotcha"
@@ -173,16 +176,15 @@ export default function ContactForm() {
           aria-hidden="true"
         />
 
-        {/* Common: Name */}
         <div>
-          <label htmlFor="name" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-            Full Name <span className="text-gold-deep">*</span>
+          <label htmlFor="name" className="text-xs font-semibold text-ink/80 block mb-1.5">
+            Your Name <span className="text-gold-deep">*</span>
           </label>
           <input
             id="name"
             name="name"
             type="text"
-            placeholder="e.g. Ama Serwaa"
+            placeholder="e.g. Kwame Mensah"
             required
             className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
           />
@@ -191,11 +193,10 @@ export default function ContactForm() {
           )}
         </div>
 
-        {/* Common: Contact Details */}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="phone" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-              WhatsApp Phone <span className="text-gold-deep">*</span>
+            <label htmlFor="phone" className="text-xs font-semibold text-ink/80 block mb-1.5">
+              WhatsApp or Phone Number <span className="text-gold-deep">*</span>
             </label>
             <input
               id="phone"
@@ -209,49 +210,54 @@ export default function ContactForm() {
             )}
           </div>
           <div>
-            <label htmlFor="email" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-              Email Address
+            <label htmlFor="email" className="text-xs font-semibold text-ink/80 block mb-1.5">
+              Email Address <span className="text-ink/45 font-normal">(optional)</span>
             </label>
             <input
               id="email"
               name="email"
               type="email"
-              placeholder="e.g. name@domain.com"
+              placeholder="you@company.com"
               className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
             />
           </div>
         </div>
 
-        {/* Specific Fields by Tab */}
         {activeTab === "general" && (
           <>
             <div>
-              <label htmlFor="organization" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                Organization / Company <span className="text-ink/40 font-normal">(optional)</span>
+              <label htmlFor="organization" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                Business or Organization <span className="text-ink/45 font-normal">(optional)</span>
               </label>
               <input
                 id="organization"
                 name="organization"
                 type="text"
+                placeholder="Company or project name"
                 className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
               />
             </div>
             <div>
-              <label htmlFor="supportNeeded" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                Area of Interest
+              <label htmlFor="supportNeeded" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                What Can We Help With?
               </label>
               <select
                 id="supportNeeded"
                 name="supportNeeded"
-                defaultValue="Start a Venture"
+                defaultValue="Business Registration (ORC) / Act 1173 Entry"
                 className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
               >
-                <option value="Start a Venture">Start a Venture / Business Model</option>
-                <option value="Grow & Modernize SME">Grow & Modernize SME</option>
-                <option value="Explore Capital & Funding">Explore Capital & Funding Readiness</option>
-                <option value="Digital & Technology Transformation">Digital & Technology Transformation</option>
-                <option value="Institutional Project">Institutional Project</option>
-                <option value="Other Advisory">Other Strategic Advisory</option>
+                <option value="Business Registration (ORC) / Act 1173 Entry">
+                  Business Registration (ORC) / GIPA Act 1173 Entry
+                </option>
+                <option value="SME Restructuring & Growth">SME Restructuring &amp; Growth</option>
+                <option value="Accounting & Capital Readiness">Accounting &amp; Capital Readiness</option>
+                <option value="Start a Venture">Starting a New Venture</option>
+                <option value="Digital & Software Adoption">Digital &amp; Software Adoption</option>
+                <option value="Institutional Workshop or Research">
+                  Institutional Workshop or Policy Research
+                </option>
+                <option value="Other Question">Something Else</option>
               </select>
             </div>
           </>
@@ -261,26 +267,26 @@ export default function ContactForm() {
           <>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="organization" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                  Business Name
+                <label htmlFor="organization" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                  Company / Proposed Name
                 </label>
                 <input
                   id="organization"
                   name="organization"
                   type="text"
-                  placeholder="e.g. BlueStar Logistics"
+                  placeholder="e.g. Adom Foods Ltd"
                   className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
                 />
               </div>
               <div>
-                <label htmlFor="location" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                  Business Location
+                <label htmlFor="location" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                  City / Country
                 </label>
                 <input
                   id="location"
                   name="location"
                   type="text"
-                  placeholder="e.g. Accra, Kumasi, Takoradi"
+                  placeholder="e.g. Accra, Kumasi, London"
                   className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
                 />
               </div>
@@ -288,8 +294,8 @@ export default function ContactForm() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="businessStage" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                  Business Stage
+                <label htmlFor="businessStage" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                  Current Stage
                 </label>
                 <select
                   id="businessStage"
@@ -297,21 +303,22 @@ export default function ContactForm() {
                   defaultValue="Operating SME (1-5 yrs)"
                   className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
                 >
-                  <option value="Ideation / Concept">Ideation / Concept</option>
-                  <option value="Early-Stage Startup (<1 yr)">Early-Stage Startup (&lt;1 yr)</option>
-                  <option value="Operating SME (1-5 yrs)">Operating SME (1-5 yrs)</option>
-                  <option value="Established Enterprise (5+ yrs)">Established Enterprise (5+ yrs)</option>
+                  <option value="New Registration / Market Entry">New Registration / Market Entry</option>
+                  <option value="Ideation / Pre-Launch">Pre-Launch / Idea Stage</option>
+                  <option value="Early-Stage (<1 yr)">Early-Stage (&lt;1 year)</option>
+                  <option value="Operating SME (1-5 yrs)">Operating SME (1–5 years)</option>
+                  <option value="Established Company (5+ yrs)">Established Company (5+ years)</option>
                 </select>
               </div>
               <div>
-                <label htmlFor="industry" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                  Industry / Sector
+                <label htmlFor="industry" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                  Sector
                 </label>
                 <input
                   id="industry"
                   name="industry"
                   type="text"
-                  placeholder="e.g. Agribusiness, Retail, Tech"
+                  placeholder="e.g. Agribusiness, Tech, Trading"
                   className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
                 />
               </div>
@@ -323,45 +330,45 @@ export default function ContactForm() {
           <>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="organization" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                  Organization / Entity
+                <label htmlFor="organization" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                  Organization
                 </label>
                 <input
                   id="organization"
                   name="organization"
                   type="text"
-                  placeholder="e.g. Venture Fund, Innovation Hub"
+                  placeholder="Company, hub, or fund name"
                   className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
                 />
               </div>
               <div>
-                <label htmlFor="role" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                  Your Role / Title
+                <label htmlFor="role" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                  Your Role
                 </label>
                 <input
                   id="role"
                   name="role"
                   type="text"
-                  placeholder="e.g. Managing Partner, Director"
+                  placeholder="e.g. Partner, Program Lead"
                   className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
                 />
               </div>
             </div>
             <div>
-              <label htmlFor="supportNeeded" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                Partnership Focus
+              <label htmlFor="supportNeeded" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                How Would You Like to Collaborate?
               </label>
               <select
                 id="supportNeeded"
                 name="supportNeeded"
-                defaultValue="Capital / HopeFusion Co-investment"
+                defaultValue="SME Financing & Readiness"
                 className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
               >
-                <option value="Capital / HopeFusion Co-investment">Capital / HopeFusion Co-investment</option>
-                <option value="Incubation & Acceleration Delivery">Incubation & Acceleration Delivery</option>
-                <option value="Mentorship Network Participation">Mentorship Network Participation</option>
-                <option value="Corporate Value Chain Integration">Corporate Value Chain Integration</option>
-                <option value="Other Strategic Alliance">Other Strategic Alliance</option>
+                <option value="SME Financing & Readiness">SME Financing &amp; Readiness (HopeFusion)</option>
+                <option value="Training & Incubation Delivery">Training &amp; Incubation Delivery</option>
+                <option value="Mentorship & Advisory Network">Mentorship &amp; Advisory Network</option>
+                <option value="Local Supply Chain & Procurement">Local Supply Chain &amp; Procurement</option>
+                <option value="Other Collaboration">Other Collaboration</option>
               </select>
             </div>
           </>
@@ -371,78 +378,78 @@ export default function ContactForm() {
           <>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="organization" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                  Institution Name
+                <label htmlFor="organization" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                  Institution / Ministry / School
                 </label>
                 <input
                   id="organization"
                   name="organization"
                   type="text"
-                  placeholder="e.g. Ministry, University, Agency"
+                  placeholder="Name of institution"
                   className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
                 />
               </div>
               <div>
-                <label htmlFor="location" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                  Country / Region
+                <label htmlFor="location" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                  City / Country
                 </label>
                 <input
                   id="location"
                   name="location"
                   type="text"
-                  placeholder="e.g. Ghana, West Africa, Global"
+                  placeholder="e.g. Accra, Central Region"
                   className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
                 />
               </div>
             </div>
             <div>
-              <label htmlFor="supportNeeded" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-                Project Area
+              <label htmlFor="supportNeeded" className="text-xs font-semibold text-ink/80 block mb-1.5">
+                Program Focus
               </label>
               <select
                 id="supportNeeded"
                 name="supportNeeded"
-                defaultValue="Youth Employment & Enterprise Pipeline"
+                defaultValue="Youth Employment & Enterprise"
                 className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
               >
-                <option value="Youth Employment & Enterprise Pipeline">Youth Employment & Enterprise Pipeline (Adwuma)</option>
-                <option value="SME Productivity & Competitiveness">SME Productivity & Competitiveness (Nkabom)</option>
-                <option value="Women Economic Empowerment">Women Economic Empowerment (Nuru)</option>
-                <option value="Green Economy & Climate Transition">Green Economy & Climate Transition (Asase)</option>
-                <option value="University/TVET Enterprise Commercialization">University/TVET Enterprise Commercialization</option>
+                <option value="Youth Employment & Enterprise">Youth Employment &amp; Enterprise (Adwuma)</option>
+                <option value="SME Modernization">SME Modernization (Nkabom)</option>
+                <option value="Women-Led Businesses">Women-Led Businesses (Nuru)</option>
+                <option value="Green & Agribusiness">Green &amp; Agribusiness (Asase)</option>
+                <option value="University / TVET Enterprise Clinics">
+                  University / TVET Enterprise Clinics
+                </option>
               </select>
             </div>
           </>
         )}
 
-        {/* Message */}
         <div>
-          <label htmlFor="message" className="text-xs font-semibold uppercase tracking-wider text-ink block mb-1">
-            Brief Overview of Need or Objective
+          <label htmlFor="message" className="text-xs font-semibold text-ink/80 block mb-1.5">
+            How Can We Help?
           </label>
           <textarea
             id="message"
             name="message"
-            rows={3}
-            placeholder="Tell us what you are looking to build or solve..."
+            rows={4}
+            placeholder="Share a quick note on what you're working on, your location, or any deadline..."
             className="w-full rounded-xl border border-line px-4 py-2.5 text-sm text-ink outline-none focus:border-gold-deep bg-paper"
           />
         </div>
 
-        {/* Submit */}
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-ink px-7 py-3 text-sm font-semibold text-paper transition-all hover:bg-gold-deep hover:text-ink disabled:opacity-50"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-gold-deep hover:text-ink disabled:opacity-50"
         >
           {loading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              <span>Processing...</span>
+              <span>Preparing message...</span>
             </>
           ) : (
             <>
-              <span>Submit & Open WhatsApp</span>
+              <span>Continue to WhatsApp</span>
               <ArrowRight className="h-4 w-4" />
             </>
           )}
