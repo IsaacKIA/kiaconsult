@@ -19,6 +19,38 @@ export interface InsightMeta {
 
 export const insightArticlesMeta: InsightMeta[] = [
   {
+    "slug": "foreign-investment-must-create-local-economic-value-ghana-act-1173",
+    "title": "Foreign Investment Must Create Local Economic Value: Measuring Jobs, Skills, Suppliers & Technology Transfer (Day 6)",
+    "excerpt": "Day 6 of The Investment Environment Test: Ghana recorded US$2.62 billion in FDI and US$816.05 million in wholly Ghanaian-owned investments in 2025—yet capital inflows alone do not guarantee economic transformation. Isaac Agya Koomson examines Sections 3, 45, 46, and 52 of Act 1173, local supply chains, Technology Transfer Agreements, and how Ghana must measure lasting domestic value.",
+    "category": "Policy & Economic Development",
+    "author": {
+      "name": "Isaac Agya Koomson",
+      "role": "Chief Executive Officer, KIA–Start Up Consult Ltd",
+      "avatar": "/images/aetf-ai-panel-speaker.jpg"
+    },
+    "publishedAt": "December 2026",
+    "readingTime": "12 min read",
+    "heroImage": "/images/3i-africa-summit-executive-delegation.jpg",
+    "heroCaption": "From headline FDI announcements to lasting productive capacity: Measuring jobs, local supplier integration, skills transfer, and technology mastery under Act 1173.",
+    "tags": [
+      "The Investment Environment Test",
+      "Local Content Ghana",
+      "Technology Transfer Agreements",
+      "GIPA Act 1173",
+      "Foreign Direct Investment Ghana",
+      "Domestic Enterprise Growth",
+      "Supply Chain Development",
+      "Skills Transfer Ghana",
+      "Economic Transformation"
+    ],
+    "featured": false,
+    "relatedSlugs": [
+      "why-investors-navigate-multiple-government-institutions-ghana-one-stop-shop",
+      "ghana-expatriate-quota-protecting-local-jobs-or-facilitating-investment",
+      "ghana-open-for-business-ready-for-investors-gipa-act-1173"
+    ]
+  },
+  {
     "slug": "why-investors-navigate-multiple-government-institutions-ghana-one-stop-shop",
     "title": "Why Must Investors Navigate Multiple Government Institutions? Ghana's One-Stop Shop Ambition Under Act 1173 (Day 5)",
     "excerpt": "Day 5 of The Investment Environment Test: Foreign investors in Ghana must navigate ORC, GIPA, GRA, GIS, EPA, local assemblies, and sector regulators. Isaac Agya Koomson examines GIPA's statutory one-stop shop mandate under Section 4, the Technical Committee under Sections 12–13, the Section 43 Investor Grievance Mechanism, and how Ghana can replace administrative fragmentation with a coordinated digital investor journey.",
