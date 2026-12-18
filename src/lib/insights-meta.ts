@@ -19,6 +19,38 @@ export interface InsightMeta {
 
 export const insightArticlesMeta: InsightMeta[] = [
   {
+    "slug": "registering-a-company-is-not-starting-a-business-ghana-investor-journey",
+    "title": "Registering a Company Is Not the Same as Starting a Business: The Hidden Regulatory Journey for Investors in Ghana (Day 2)",
+    "excerpt": "Day 2 of The Investment Environment Test: A company can be legally incorporated in Ghana and still not be ready to operate. Isaac Agya Koomson exposes the six-stage regulatory journey between receiving an ORC Certificate of Incorporation and achieving operational readiness—examining GIPA Act 1173, GRA 2026 VAT reforms, local permits, sector licensing, SSNIT, and immigration.",
+    "category": "Policy & Economic Development",
+    "author": {
+      "name": "Isaac Agya Koomson",
+      "role": "Chief Executive Officer, KIA–Start Up Consult Ltd",
+      "avatar": "/images/aetf-ai-panel-speaker.jpg"
+    },
+    "publishedAt": "December 2026",
+    "readingTime": "11 min read",
+    "heroImage": "/images/advisory-consultation.jpg",
+    "heroCaption": "Bridging the gap between legal incorporation and operational readiness: Navigating Ghana's multi-agency regulatory sequence for foreign and domestic investors.",
+    "tags": [
+      "The Investment Environment Test",
+      "Business Registration Ghana",
+      "GIPA Act 1173",
+      "ORC Ghana",
+      "GRA VAT 2026",
+      "Ghana Immigration Service",
+      "Foreign Investors Ghana",
+      "Regulatory Compliance Ghana",
+      "Ease of Doing Business"
+    ],
+    "featured": false,
+    "relatedSlugs": [
+      "ghana-open-for-business-ready-for-investors-gipa-act-1173",
+      "incorporation-company-limited-by-shares-ghana-orc-guide",
+      "the-323-company-question-ghana-orc-dissolution"
+    ]
+  },
+  {
     "slug": "ghana-open-for-business-ready-for-investors-gipa-act-1173",
     "title": "Ghana Is Open for Business. But Is Ghana Ready for Investors? (The Investment Environment Test — Act 1173)",
     "excerpt": "Day 1 of The Investment Environment Test: Ghana has enacted the Ghana Investment Promotion Authority Act, 2026 (Act 1173), abolishing general minimum foreign-capital thresholds for non-trading enterprises. Isaac Agya Koomson examines what Act 1173 actually changes, what it retains under Sections 31, 32, 34, and 49, and why legislative reform alone cannot substitute for institutional readiness.",
