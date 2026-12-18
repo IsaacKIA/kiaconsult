@@ -50,46 +50,42 @@ export default function InsightsDirectoryClient({ articles, categories }: Props)
 
   return (
     <>
-      {/* ─── 1. CINEMATIC HERO ──────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden gold-aurora-bg text-paper pt-16 pb-20 md:pt-24 md:pb-28 border-b border-gold-500/30">
-        {/* Radial glow layers */}
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[500px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.22),_rgba(201,162,39,0.10)_45%,_transparent_75%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-
+      {/* ─── 1. EDITORIAL HEADER ────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden bg-ink text-paper pt-14 pb-16 md:pt-20 md:pb-22 border-b border-gold-500/25">
         <div className="container-kia relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-xs font-mono font-bold mb-5">
-              <Sparkles className="w-3.5 h-3.5" />
-              EDITORIAL THOUGHT LEADERSHIP
-            </div>
+            <p className="text-xs font-mono font-bold uppercase tracking-widest text-gold-400 mb-4">
+              Field Notes, Statutory Guides &amp; Policy
+            </p>
 
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.04] tracking-tight animate-fade-up">
-              KIA{" "}
-              <span className="shimmer-text-vibrant">Insights</span>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-[1.08] tracking-tight">
+              KIA <span className="text-gold-300">Insights</span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base sm:text-xl leading-relaxed text-white/80 animate-fade-up delay-200">
-              Practical thinking on economic transformation, enterprise architecture, capital access,
-              digital modernization, and sustainable growth grounded in African realities.
+            <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80">
+              Plain-English analysis on Ghanaian company law, Act 1173 investment policy, SME
+              operations, and building businesses that last in West Africa.
             </p>
 
             {/* Quick stats */}
-            <div className="mt-8 flex flex-wrap items-center gap-6 animate-fade-up delay-300">
+            <div className="mt-7 flex flex-wrap items-center gap-6">
               {[
-                { value: `${articles.length}+`, label: "Publications" },
-                { value: `${categories.length - 1}`, label: "Categories" },
-                { value: "Weekly", label: "New Insights" },
+                { value: `${articles.length}`, label: "Published Guides" },
+                { value: `${categories.length - 1}`, label: "Topic Areas" },
+                { value: "Act 992 & 1173", label: "Statutory Coverage" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
-                  <span className="font-display text-2xl font-bold text-gold-400">{s.value}</span>
+                  <span className="font-display text-xl sm:text-2xl font-bold text-gold-400">
+                    {s.value}
+                  </span>
                   <span className="text-xs text-white/60 font-medium mt-0.5">{s.label}</span>
                 </div>
               ))}
             </div>
 
             {/* Search bar */}
-            <div className="mt-8 max-w-lg animate-fade-up delay-400">
-              <div className="relative flex items-center rounded-2xl border border-gold-500/40 bg-white/8 backdrop-blur-sm px-4 py-3 shadow-[0_0_20px_rgba(255,215,0,0.1)] focus-within:border-gold-400/70 focus-within:shadow-[0_0_28px_rgba(255,215,0,0.2)] transition-all duration-300">
+            <div className="mt-7 max-w-lg">
+              <div className="relative flex items-center rounded-xl border border-white/20 bg-white/8 px-4 py-3 focus-within:border-gold-400 transition-colors">
                 <Search className="h-4 w-4 text-gold-400 shrink-0" />
                 <input
                   type="text"

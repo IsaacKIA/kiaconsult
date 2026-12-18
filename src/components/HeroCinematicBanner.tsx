@@ -153,29 +153,6 @@ const HERO_SLIDES: HeroSlide[] = [
   },
 ];
 
-const PRACTICE_PILLARS = [
-  {
-    value: "Act 992 & 151",
-    label: "Company & Business Setup",
-    note: "Sole Prop, Ltd, PLC, NGOs & Amendments",
-  },
-  {
-    value: "GIPA Act 1173",
-    label: "Foreign Market Entry",
-    note: "Trading, Non-Trading & Quotas",
-  },
-  {
-    value: "6 Practices",
-    label: "SME & Capital Readiness",
-    note: "Financial Records, Tax & Advisory",
-  },
-  {
-    value: "Ajumako & Accra",
-    label: "Grounded in Ghana",
-    note: "Serving Local & Diaspora Founders",
-  },
-];
-
 const SLIDE_DURATION_MS = 6500;
 
 export default function HeroCinematicBanner() {
@@ -267,25 +244,11 @@ export default function HeroCinematicBanner() {
   return (
     <>
       <section
-        className="relative overflow-hidden border-b border-gold-500/30 gold-aurora-bg text-paper pt-10 pb-16 md:pt-16 md:pb-24"
+        className="relative overflow-hidden border-b border-gold-500/25 bg-ink text-paper pt-12 pb-14 md:pt-16 md:pb-20"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        aria-label="Continental Leadership & Flagship Banner"
+        aria-label="KIA Leadership and Field Photography"
       >
-        {/* Dynamic ambient color radiance tuned to active slide */}
-        <div
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[750px] transition-all duration-1000 blur-3xl opacity-75"
-          style={{
-            background: `radial-gradient(ellipse at top, ${activeSlide.accentColor}33, rgba(201,162,39,0.14) 40%, transparent 75%)`,
-          }}
-        />
-
-        {/* Ambient floating flares */}
-        <div className="pointer-events-none absolute -left-48 top-1/4 w-[520px] h-[520px] bg-[radial-gradient(circle,_rgba(245,158,11,0.22),_transparent_70%)] blur-3xl" />
-        <div className="pointer-events-none absolute -right-48 top-1/3 w-[520px] h-[520px] bg-[radial-gradient(circle,_rgba(255,215,0,0.24),_transparent_70%)] blur-3xl" />
-
-        {/* Architectural grid overlay */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
         <div className="container-kia relative z-10">
           {/* ─── EDITORIAL LOCATION EYEBROW ─── */}
@@ -522,26 +485,6 @@ export default function HeroCinematicBanner() {
                   );
                 })}
               </div>
-            </div>
-
-            {/* ─── CORE PRACTICE PILLARS STRIP ─── */}
-            <div className="mt-8 sm:mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-white/12 text-left">
-              {PRACTICE_PILLARS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="p-4 sm:p-5 rounded-xl border border-white/10 bg-white/[0.03]"
-                >
-                  <span className="text-base sm:text-lg font-mono font-bold text-gold-300 block">
-                    {stat.value}
-                  </span>
-                  <span className="block text-xs sm:text-sm font-semibold text-white mt-1 leading-snug">
-                    {stat.label}
-                  </span>
-                  <span className="block text-[11px] text-white/60 mt-1 leading-snug">
-                    {stat.note}
-                  </span>
-                </div>
-              ))}
             </div>
           </div>
         </div>
