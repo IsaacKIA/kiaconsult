@@ -19,6 +19,38 @@ export interface InsightMeta {
 
 export const insightArticlesMeta: InsightMeta[] = [
   {
+    "slug": "true-cost-establishing-foreign-owned-company-ghana-2026",
+    "title": "The True Cost of Establishing a Foreign-Owned Company in Ghana: Statutory Fees, Permits & Compliance Budgets (Day 3)",
+    "excerpt": "Day 3 of The Investment Environment Test: Beyond the GH₵585 ORC incorporation fee, what must a foreign investor actually budget to establish and operate a company in Ghana? Isaac Agya Koomson breaks down 2026 ORC charges, GIPA registration and annual renewal fees, GIS work and residence permit schedules, local permits, professional fees, and an illustrative setup framework.",
+    "category": "Capital & Investment",
+    "author": {
+      "name": "Isaac Agya Koomson",
+      "role": "Chief Executive Officer, KIA–Start Up Consult Ltd",
+      "avatar": "/images/aetf-ai-panel-speaker.jpg"
+    },
+    "publishedAt": "December 2026",
+    "readingTime": "12 min read",
+    "heroImage": "/images/consulting-session.jpg",
+    "heroCaption": "Budgeting for market entry with precision: Separating share capital from statutory government charges, investment registration fees, permits, and recurring compliance costs in Ghana.",
+    "tags": [
+      "The Investment Environment Test",
+      "Cost of Doing Business Ghana",
+      "Foreign Company Registration Ghana",
+      "GIPA Fees 2026",
+      "ORC Fees 2026",
+      "Ghana Immigration Service Fees",
+      "Act 1173",
+      "Capital Duty Ghana",
+      "Market Entry Budget Ghana"
+    ],
+    "featured": false,
+    "relatedSlugs": [
+      "registering-a-company-is-not-starting-a-business-ghana-investor-journey",
+      "ghana-open-for-business-ready-for-investors-gipa-act-1173",
+      "incorporation-company-limited-by-shares-ghana-orc-guide"
+    ]
+  },
+  {
     "slug": "registering-a-company-is-not-starting-a-business-ghana-investor-journey",
     "title": "Registering a Company Is Not the Same as Starting a Business: The Hidden Regulatory Journey for Investors in Ghana (Day 2)",
     "excerpt": "Day 2 of The Investment Environment Test: A company can be legally incorporated in Ghana and still not be ready to operate. Isaac Agya Koomson exposes the six-stage regulatory journey between receiving an ORC Certificate of Incorporation and achieving operational readiness—examining GIPA Act 1173, GRA 2026 VAT reforms, local permits, sector licensing, SSNIT, and immigration.",
