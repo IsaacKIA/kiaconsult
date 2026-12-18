@@ -102,7 +102,8 @@ export const metadata: Metadata = {
     title: `${siteConfig.legalName} — ${siteConfig.tagline}`,
     description:
       "Building the systems behind Africa's next economy. Enterprise, capital, and growth architecture for founders, DFIs and governments.",
-    creator: "@kiastartupconsult",
+    creator: "@kiastartup",
+    site: "@kiastartup",
     images: [`${siteConfig.url}/images/kia-og-banner.jpg`],
   },
   alternates: {
@@ -186,8 +187,10 @@ const organizationSchema = {
     },
   ],
   sameAs: [
+    siteConfig.social.linkedin,
+    siteConfig.social.x,
     siteConfig.social.instagram,
-    "https://www.linkedin.com/company/kia-start-up-consult",
+    siteConfig.social.facebook,
     "https://wa.me/233241332246",
   ],
   founder: {

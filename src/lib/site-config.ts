@@ -16,8 +16,10 @@ export const siteConfig = {
   logoImage: "/images/kia-logo.jpg",
   ceoProfileUrl: "https://isaac.kiastartupconsult.com/",
   social: {
-    instagram: "https://instagram.com/kiastartupconsult",
-    linkedin: "https://linkedin.com/company/kiastartupconsult",
+    linkedin: "https://www.linkedin.com/company/kia-startup/",
+    x: "https://x.com/kiastartup",
+    instagram: "https://www.instagram.com/kia_consult/",
+    facebook: "https://web.facebook.com/kiastartupconsult/",
     ceoProfile: "https://isaac.kiastartupconsult.com/",
   },
 };
