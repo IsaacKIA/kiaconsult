@@ -19,6 +19,38 @@ export interface InsightMeta {
 
 export const insightArticlesMeta: InsightMeta[] = [
   {
+    "slug": "ghana-open-for-business-ready-for-investors-gipa-act-1173",
+    "title": "Ghana Is Open for Business. But Is Ghana Ready for Investors? (The Investment Environment Test — Act 1173)",
+    "excerpt": "Day 1 of The Investment Environment Test: Ghana has enacted the Ghana Investment Promotion Authority Act, 2026 (Act 1173), abolishing general minimum foreign-capital thresholds for non-trading enterprises. Isaac Agya Koomson examines what Act 1173 actually changes, what it retains under Sections 31, 32, 34, and 49, and why legislative reform alone cannot substitute for institutional readiness.",
+    "category": "Policy & Economic Development",
+    "author": {
+      "name": "Isaac Agya Koomson",
+      "role": "Chief Executive Officer, KIA–Start Up Consult Ltd",
+      "avatar": "/images/aetf-ai-panel-speaker.jpg"
+    },
+    "publishedAt": "December 2026",
+    "readingTime": "12 min read",
+    "heroImage": "/images/ghana-investment-environment-test-mahama.jpg",
+    "heroCaption": "The Investment Environment Test: Moving Ghana beyond investment promotion slogans toward institutional readiness under the Ghana Investment Promotion Authority Act, 2026 (Act 1173).",
+    "tags": [
+      "GIPA Act 1173",
+      "Ghana Investment Promotion Authority",
+      "Foreign Direct Investment Ghana",
+      "The Investment Environment Test",
+      "Expatriate Quotas Ghana",
+      "Reserved Sectors Ghana",
+      "Business Environment Ghana",
+      "Act 1173",
+      "Policy Reform"
+    ],
+    "featured": true,
+    "relatedSlugs": [
+      "the-323-company-question-ghana-orc-dissolution",
+      "incorporation-company-limited-by-shares-ghana-orc-guide",
+      "gipc-gipa-ghana-investment-registration-guide-2026"
+    ]
+  },
+  {
     "slug": "how-to-change-company-director-secretary-ghana-orc-form-17",
     "title": "Company Amendments in Ghana: The Official Guide to Changing Directors and Secretaries Under Act 992 (Form 17 & 17A)",
     "excerpt": "A definitive corporate governance walkthrough on filing changes of company directors and secretaries with the Office of the Registrar of Companies (ORC). Explore the four statutory grounds under Act 992—resignation, death, expiration of tenure, and abandonment of office—alongside Form 17/17A filing procedures, documentary proofs, and official fee schedules.",
