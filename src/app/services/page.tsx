@@ -89,20 +89,20 @@ const processSteps = [
 ];
 
 const HERO_STATS = [
-  { value: "6", label: "Strategic Pillars", sub: "Coordinated Solutions" },
-  { value: "24", label: "Nations Served", sub: "Pan-African Reach" },
-  { value: "4,500+", label: "Enterprises Built", sub: "Verified Impact" },
-  { value: "$2.5M+", label: "Capital Mobilized", sub: "Direct Facilitation" },
+  { value: "6", label: "Advisory Practices", sub: "Structured Support" },
+  { value: "Ghana", label: "Ajumako & Accra", sub: "Local & Remote Delivery" },
+  { value: "3 Phases", label: "Discovery to Execution", sub: "Hands-On Follow-Through" },
+  { value: "Act 992 & 1173", label: "Statutory Compliance", sub: "ORC, GIPA & GRA" },
 ];
 
 const NAV_SECTIONS: NavSectionItem[] = [
-  { id: "methodology", label: "Methodology", shortLabel: "Method" },
+  { id: "methodology", label: "How We Work", shortLabel: "Method" },
   { id: "enterprise-creation", label: "Enterprise Creation", shortLabel: "01 Enterprise" },
   { id: "sme-growth", label: "SME Growth", shortLabel: "02 SME" },
   { id: "capital-advisory", label: "Capital Advisory", shortLabel: "03 Capital" },
   { id: "digital-transformation", label: "Digital Transformation", shortLabel: "04 Digital" },
   { id: "sector-advisory", label: "Sector Advisory", shortLabel: "05 Sector" },
-  { id: "ecosystem-development", label: "Ecosystem Dev", shortLabel: "06 Ecosystem" },
+  { id: "ecosystem-development", label: "Institutional Programs", shortLabel: "06 Programs" },
 ];
 
 const MATRIX_ROWS = [
@@ -111,13 +111,13 @@ const MATRIX_ROWS = [
   { title: "Capital & Financial Advisory", checks: [true, true, false, true] },
   { title: "Digital Transformation", checks: [true, true, true, false] },
   { title: "Sector-Specific Advisory", checks: [false, true, true, false] },
-  { title: "Ecosystem Development", checks: [false, false, true, true] },
+  { title: "Ecosystem & Program Support", checks: [false, false, true, true] },
 ];
 
 const GUARANTEE_PILLARS = [
-  { label: "Bespoke to Your Stage", body: "No one-size solution. We match interventions to your exact enterprise context." },
-  { label: "Measurable KPIs Throughout", body: "Every engagement has defined, auditable milestones." },
-  { label: "Pan-African Execution", body: "Field presence across 24 nations — not just advisory." },
+  { label: "Matched to Your Stage", body: "No generic templates. We adapt our scope to your business size, industry, and cash flow." },
+  { label: "Clear Milestones", body: "Every engagement sets practical deliverables with transparent timelines and fees." },
+  { label: "Rooted in Ghana", body: "Operating from Ajumako & Accra with direct knowledge of Ghanaian institutions." },
 ];
 
 export default function ServicesPage() {
@@ -133,28 +133,28 @@ export default function ServicesPage() {
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
         <div className="container-kia relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold mb-7 animate-fade-up shadow-[0_0_20px_rgba(255,215,0,0.2)]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-xs font-mono font-semibold mb-7 animate-fade-up">
             <Zap className="w-3.5 h-3.5" />
-            STRATEGIC SERVICE PORTFOLIO
+            OUR ADVISORY PRACTICES
           </div>
 
-          <h1 className="animate-fade-up delay-100 max-w-4xl font-display text-4xl font-bold text-white sm:text-5xl md:text-[3.8rem] lg:text-[4.5rem] leading-[1.06] tracking-tight">
-            Integrated Enterprise &amp;{" "}
-            <span className="shimmer-text-vibrant">Economic Systems Solutions.</span>
+          <h1 className="animate-fade-up delay-100 max-w-4xl font-display text-4xl font-bold text-white sm:text-5xl md:text-[3.6rem] lg:text-[4.2rem] leading-[1.08] tracking-tight">
+            Practical Advisory Services{" "}
+            <span className="text-gold-300">Built for Real Businesses.</span>
           </h1>
 
-          <p className="animate-fade-up delay-200 mt-7 max-w-2xl text-base sm:text-xl leading-relaxed text-white/88">
-            KIA–Start Up Consult delivers structured, end-to-end services that support
-            enterprise creation, growth, capital access, digital transformation, and
-            ecosystem development — organized into six coordinated strategic pillars.
+          <p className="animate-fade-up delay-200 mt-7 max-w-2xl text-base sm:text-xl leading-relaxed text-white/85">
+            From registering a company and separating accounts to preparing financial models,
+            adopting digital tools, and structuring growth capital—explore our six core practice
+            areas.
           </p>
 
-          <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 animate-fade-up delay-300">
+          <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 animate-fade-up delay-300">
             {HERO_STATS.map((s) => (
-              <div key={s.label} className="gold-glass-card stat-card-glow rounded-2xl p-5 border border-gold-500/30 flex flex-col">
-                <span className="font-display text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 counter-animate">{s.value}</span>
+              <div key={s.label} className="rounded-xl p-5 border border-white/12 bg-white/[0.04] flex flex-col">
+                <span className="font-display text-xl sm:text-2xl font-bold text-gold-300">{s.value}</span>
                 <span className="text-xs text-white/85 font-semibold mt-1.5 leading-snug">{s.label}</span>
-                <span className="text-[10px] text-white/50 font-mono mt-0.5">{s.sub}</span>
+                <span className="text-[11px] text-white/55 font-mono mt-0.5">{s.sub}</span>
               </div>
             ))}
           </div>
@@ -192,7 +192,7 @@ export default function ServicesPage() {
           </div>
           <div className="grid gap-4 lg:grid-cols-12 mb-14 section-reveal">
             <h2 className="lg:col-span-6 font-display text-3xl font-bold text-white sm:text-4xl leading-snug">
-              How we architect progress with you.
+              How we work with clients step by step.
             </h2>
             <p className="lg:col-span-6 lg:self-end text-base text-white/70 leading-relaxed">
               Every KIA engagement follows a disciplined three-phase process — ensuring your resources
@@ -377,13 +377,13 @@ export default function ServicesPage() {
                         </div>
                         <div className="h-8 w-px bg-line" />
                         <div className="text-center flex-1">
-                          <p className="text-xs font-bold text-ink">Pan-African</p>
-                          <p className="text-[10px] font-mono text-ink/50 uppercase tracking-wider">Delivery</p>
+                          <p className="text-xs font-bold text-ink">Ghana &amp; West Africa</p>
+                          <p className="text-[10px] font-mono text-ink/50 uppercase tracking-wider">Focus</p>
                         </div>
                         <div className="h-8 w-px bg-line" />
                         <div className="text-center flex-1">
-                          <p className="text-xs font-bold text-ink">24 Nations</p>
-                          <p className="text-[10px] font-mono text-ink/50 uppercase tracking-wider">Coverage</p>
+                          <p className="text-xs font-bold text-ink">Hands-On</p>
+                          <p className="text-[10px] font-mono text-ink/50 uppercase tracking-wider">Execution</p>
                         </div>
                       </div>
                     </div>
@@ -468,24 +468,24 @@ export default function ServicesPage() {
           aria-hidden="true"
         />
         <div className="container-kia relative z-10 flex flex-col items-start gap-6 section-reveal">
-          <div className="section-badge section-badge-gold-dark">CUSTOM ARCHITECTURE</div>
+          <div className="section-badge section-badge-gold-dark">DIRECT CONSULTATION</div>
           <h2 className="max-w-2xl font-display text-3xl font-bold md:text-5xl leading-tight text-white">
-            Need a tailored enterprise or institutional solution?
+            Need help choosing the right starting point?
           </h2>
-          <p className="max-w-xl text-base sm:text-lg leading-relaxed text-white/90">
-            Our advisory team can assess your organization&rsquo;s current stage and design an
-            integrated roadmap across these six pillars — at no obligation to you.
+          <p className="max-w-xl text-base sm:text-lg leading-relaxed text-white/85">
+            Tell us where your business currently stands and what bottleneck you are trying to
+            clear—whether registration, accounting cleanup, or funding preparation.
           </p>
           <div className="flex flex-wrap gap-4">
-            <WhatsAppCTA message={whatsappMessages.general} size="lg" className="btn-magnetic pulse-gold-action">
-              Schedule a Discovery Session on WhatsApp
+            <WhatsAppCTA message={whatsappMessages.general} size="lg">
+              Chat With Our Team on WhatsApp
             </WhatsAppCTA>
             <a
               href="/contact"
-              className="btn-ripple inline-flex items-center gap-2.5 rounded-full border-2 border-gold-400/60 bg-black/60 hover:bg-gold-500/18 px-7 py-4 text-sm font-bold text-gold-300 hover:text-white transition-all duration-300"
+              className="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-black/50 hover:border-gold-400 px-7 py-4 text-sm font-semibold text-white transition-colors"
             >
               Submit a Formal Enquiry
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 text-gold-400" />
             </a>
           </div>
         </div>

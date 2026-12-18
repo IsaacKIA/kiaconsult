@@ -213,9 +213,9 @@ export default async function PlatformDetailPage({ params }: PlatformPageProps) 
                   href={buildWhatsAppLink(platform.ctaMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-magnetic inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold via-gold-solar to-gold-deep text-black font-extrabold text-sm shadow-[0_0_24px_rgba(255,215,0,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all pulse-gold-action"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-black font-bold text-sm transition-colors shadow-sm"
                 >
-                  <span>Book Executive Briefing with CEO</span>
+                  <span>Discuss With Isaac &amp; Team</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
 

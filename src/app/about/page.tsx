@@ -557,13 +557,13 @@ export default function AboutPage() {
           <div className="section-badge section-badge-gold-dark">
             INSTITUTIONAL COLLABORATION
           </div>
-          <h2 className="max-w-3xl font-display text-3xl sm:text-5xl font-bold text-white leading-[1.06]">
-            Let&rsquo;s build scalable economic systems{" "}
-            <span className="shimmer-text-vibrant">together.</span>
+          <h2 className="max-w-3xl font-display text-3xl sm:text-5xl font-bold text-white leading-[1.08]">
+            Let&rsquo;s build lasting enterprises{" "}
+            <span className="text-gold-300">together.</span>
           </h2>
-          <p className="max-w-xl text-base sm:text-lg leading-relaxed text-white/88">
-            Partner with KIA–Start Up Consult to deploy impactful enterprise pipelines, blended
-            capital facilities, or youth employment programs in your jurisdiction.
+          <p className="max-w-xl text-base sm:text-lg leading-relaxed text-white/85">
+            Speak directly with Isaac Agya Koomson and the KIA team about SME structuring, Ghana
+            market entry, or institutional enterprise programs.
           </p>
           <div className="flex flex-wrap gap-4 pt-2">
             <WhatsAppCTA message={whatsappMessages.partnership} size="lg">

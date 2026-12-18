@@ -77,8 +77,8 @@ const channels = [
   },
   {
     icon: Globe,
-    title: "Continental Coverage",
-    detail: "Serving 24 nations across Africa",
+    title: "Advisory Reach",
+    detail: "Ajumako & Accra, Ghana · West Africa & Diaspora",
     highlight: false,
   },
 ];
@@ -86,26 +86,21 @@ const channels = [
 export default function ContactPage() {
   return (
     <>
-      {/* ─── 1. CINEMATIC HERO ─────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden border-b border-gold-500/30 gold-aurora-bg py-24 md:py-36 text-paper">
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[600px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.28),_rgba(201,162,39,0.14)_45%,_transparent_72%)]" />
-        <div className="pointer-events-none absolute -left-40 top-1/3 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(245,158,11,0.18),_transparent_70%)] blur-3xl" />
-        <div className="pointer-events-none absolute -right-40 bottom-0 w-[400px] h-[400px] bg-[radial-gradient(circle,_rgba(255,215,0,0.14),_transparent_70%)] blur-3xl" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-
+      {/* ─── 1. CLEAN EDITORIAL HEADER ─────────────────────────────────────── */}
+      <section className="relative overflow-hidden border-b border-gold-500/25 bg-ink py-20 md:py-28 text-paper">
         <div className="container-kia relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold mb-7 animate-fade-up shadow-[0_0_20px_rgba(255,215,0,0.2)]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-xs font-mono font-semibold mb-6 animate-fade-up">
             <Sparkles className="w-3.5 h-3.5" />
-            ENGAGEMENT CONCIERGE
+            CONTACT OUR ADVISORY TEAM
           </div>
-          <h1 className="animate-fade-up delay-100 max-w-4xl font-display text-4xl font-bold sm:text-5xl md:text-[3.8rem] lg:text-[4.5rem] text-white leading-[1.06] tracking-tight">
+          <h1 className="animate-fade-up delay-100 max-w-4xl font-display text-4xl font-bold sm:text-5xl md:text-[3.8rem] text-white leading-[1.08] tracking-tight">
             What Would You Like to{" "}
-            <span className="shimmer-text-vibrant">Build With KIA?</span>
+            <span className="text-gold-300">Work On Together?</span>
           </h1>
-          <p className="animate-fade-up delay-200 mt-7 max-w-2xl text-base sm:text-xl leading-relaxed text-white/88">
-            Tell us where you are and what you aim to achieve. Whether you are scaling an SME,
-            incubating a startup, structuring capital, or developing a regional institutional
-            pipeline, our advisory team will guide you to the right solution.
+          <p className="animate-fade-up delay-200 mt-6 max-w-2xl text-base sm:text-xl leading-relaxed text-white/85">
+            Tell us where your business stands and what you need to sort out next—whether SME
+            structuring, financial cleanup, Act 992 registration, Act 1173 foreign entry, or an
+            institutional workshop.
           </p>
         </div>
       </section>

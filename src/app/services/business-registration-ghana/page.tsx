@@ -193,37 +193,34 @@ export default function BusinessRegistrationLandingPage() {
           <div className="container-kia relative z-10">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold shadow-[0_0_20px_rgba(255,215,0,0.2)] animate-fade-up">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-xs font-mono font-semibold animate-fade-up">
                   <FileCheck2 className="w-4 h-4 text-gold-400" />
-                  <span>PREMIER CORPORATE REGISTRY DESK · ACCRA, GHANA</span>
+                  <span>CORPORATE REGISTRATION DESK · AJUMAKO &amp; ACCRA, GHANA</span>
                 </div>
 
-                <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-white leading-[1.08] tracking-tight animate-fade-up delay-100">
+                <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold text-white leading-[1.08] tracking-tight animate-fade-up delay-100">
                   Business Registration in Ghana &amp;{" "}
-                  <span className="shimmer-text-vibrant">Annual Filing</span>
+                  <span className="text-gold-300">Annual Compliance</span>
                 </h1>
 
-                <p className="text-base sm:text-xl text-white/90 leading-relaxed max-w-2xl font-normal animate-fade-up delay-200">
-                  Launch your business in Ghana hassle-free with KIA–Start Up Consult’s{" "}
-                  <strong className="text-gold-300 font-semibold">
-                    Business Registration &amp; Annual Filing
-                  </strong>{" "}
-                  service. Expert guidance, fast registration, stress-free compliance. Get started
-                  today!
+                <p className="text-base sm:text-xl text-white/85 leading-relaxed max-w-2xl font-normal animate-fade-up delay-200">
+                  Register your sole proprietorship, private or public limited company, or NGO with
+                  the Office of the Registrar of Companies (ORC)—and stay compliant with annual
+                  renewals, GRA filings, and GIPA Act 1173 requirements.
                 </p>
 
                 {/* Key value chips */}
                 <div className="flex flex-wrap gap-2.5 pt-2 animate-fade-up delay-300">
                   {[
-                    "✦ Business Registration",
-                    "✦ Yearly Renewals",
-                    "✦ Annual Filings",
-                    "✦ 100% Remote Incorporation",
-                    "✦ Foreign & Diaspora Specialists",
+                    "ORC Form A, 3A, 3C & 3E",
+                    "Annual Business Renewals",
+                    "Form 17/17A Board Changes",
+                    "100% Remote Filing",
+                    "Diaspora & Foreign Entry",
                   ].map((chip) => (
                     <span
                       key={chip}
-                      className="px-3 py-1 rounded-full bg-white/10 border border-gold-500/25 text-xs font-mono font-semibold text-gold-300"
+                      className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono font-semibold text-gold-300"
                     >
                       {chip}
                     </span>
@@ -234,9 +231,9 @@ export default function BusinessRegistrationLandingPage() {
                 <div className="flex flex-wrap items-center gap-4 pt-4 animate-fade-up delay-400">
                   <a
                     href="#registration-filing"
-                    className="btn-ripple btn-pulse inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-gold via-gold-solar to-gold-deep text-black font-extrabold text-sm shadow-[0_0_30px_rgba(255,215,0,0.5)] hover:scale-105 transition-all"
+                    className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gold-400 hover:bg-gold-300 text-black font-bold text-sm transition-colors shadow-md"
                   >
-                    <span>Get Instant Formation Proposal</span>
+                    <span>Get an Itemised Setup Quote</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
 
@@ -493,7 +490,7 @@ export default function BusinessRegistrationLandingPage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ripple btn-pulse inline-flex items-center gap-2 px-9 py-4 rounded-full bg-gradient-to-r from-gold via-gold-solar to-gold-deep text-black font-extrabold text-sm sm:text-base shadow-[0_0_40px_rgba(255,215,0,0.6)] hover:scale-105 transition-all"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gold-400 hover:bg-gold-300 text-black font-bold text-sm sm:text-base transition-colors shadow-md"
               >
                 <span>Chat with Advisory Desk on WhatsApp</span>
                 <ArrowRight className="w-4 h-4" />

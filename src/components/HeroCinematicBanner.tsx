@@ -254,51 +254,51 @@ export default function HeroCinematicBanner() {
           {/* ─── EDITORIAL LOCATION EYEBROW ─── */}
           <div className="flex justify-center mb-6 animate-fade-down">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-[11px] sm:text-xs font-mono font-semibold tracking-wider uppercase">
-              <span>Accra &amp; Ajumako, Ghana · Enterprise Advisory &amp; Policy Research</span>
+              <span>Accra &amp; Ajumako, Ghana · SME Advisory, Market Entry &amp; Policy</span>
             </div>
           </div>
 
           {/* ─── MAIN HEADLINE & NARRATIVE ─── */}
           <div className="text-center max-w-4xl mx-auto mb-10 md:mb-12">
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-[4rem] xl:text-[4.35rem] font-bold tracking-tight text-white leading-[1.08] animate-fade-up">
-              Practical Business Architecture &amp;{" "}
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[4rem] xl:text-[4.25rem] font-bold tracking-tight text-white leading-[1.08] animate-fade-up">
+              Helping Businesses Formalize,{" "}
               <span className="text-gold-300 block sm:inline">
-                Investment Advisory in Ghana.
+                Become Bankable, and Grow.
               </span>
             </h1>
 
             <p className="mt-5 text-sm sm:text-lg md:text-xl text-white/85 max-w-3xl mx-auto leading-relaxed font-normal animate-fade-up delay-200">
-              Led by Isaac Agya Koomson, KIA–Start Up Consult helps Ghanaian founders build
-              bankable companies, guides foreign investors through Act 992 and GIPA Act 1173
-              market entry, and publishes original research on business readiness.
+              Led by Isaac Agya Koomson, KIA–Start Up Consult works with Ghanaian SMEs on financial
+              systems and growth readiness, guides foreign investors through Act 992 and GIPA Act
+              1173 entry, and publishes independent business-environment research.
             </p>
 
-            {/* Clear Human CTAs */}
+            {/* Balanced CTAs */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4 animate-fade-up delay-400">
-              <a
-                href="https://wa.me/233241332246?text=Hello%20Isaac%20%26%20KIA%20Team%2C%20I%20would%20like%20to%20schedule%20a%20consultation%20regarding%20business%20setup%20or%20advisory."
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/services"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gold-400 hover:bg-gold-300 text-black font-bold text-xs sm:text-sm transition-colors shadow-md"
               >
-                <span>Speak With Our Advisory Desk</span>
+                <span>Explore Advisory Practices</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
-              </a>
+              </Link>
 
               <a
                 href="#simulator"
                 className="inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-black/60 hover:bg-white/10 px-6 py-3.5 text-xs sm:text-sm font-semibold text-gold-300 hover:text-white transition-colors"
               >
                 <Calculator className="w-4 h-4 text-gold-400" />
-                <span>2026 Setup &amp; Fee Estimator</span>
+                <span>2026 Ghana Setup Estimator</span>
               </a>
 
-              <Link
-                href="/insights"
+              <a
+                href="https://wa.me/233241332246?text=Hello%20Isaac%20%26%20KIA%20Team%2C%20I%20would%20like%20to%20discuss%20SME%20advisory%2C%20funding%20readiness%2C%20or%20Ghana%20market%20entry."
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 px-5 py-3.5 text-xs sm:text-sm font-semibold text-white/90 hover:text-white transition-colors"
               >
-                <span>Read The Investment Test</span>
-              </Link>
+                <span>Speak With Our Team</span>
+              </a>
             </div>
           </div>
 

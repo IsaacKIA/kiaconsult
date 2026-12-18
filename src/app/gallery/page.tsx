@@ -39,10 +39,10 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
-  { label: "High-Level Keynotes Delivered", value: "50+" },
-  { label: "Institutional & Multilateral Delegations", value: "32+" },
-  { label: "National Broadcast Features", value: "18+" },
-  { label: "Youth & Founders Convened", value: "14,000+" },
+  { label: "Archived Field & Stage Photos", value: "29" },
+  { label: "National & Regional Summits", value: "6" },
+  { label: "Television & Radio Features", value: "Business Tech Guide" },
+  { label: "Founded", value: "2021" },
 ];
 
 const GALLERY_NAV_SECTIONS: NavSectionItem[] = [
@@ -66,31 +66,30 @@ export default function GalleryPage() {
 
         <div className="container-kia relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold mb-6 shadow-[0_0_20px_rgba(255,215,0,0.2)] animate-fade-up">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-xs font-mono font-semibold mb-6 animate-fade-up">
               <Camera className="w-3.5 h-3.5" />
-              <span>EXECUTIVE MEDIA &amp; DIPLOMATIC ARCHIVE</span>
+              <span>MEDIA &amp; FIELD PHOTOGRAPHY</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.8rem] font-display font-bold text-white tracking-tight leading-[1.06] animate-fade-up delay-100">
-              Ground-Level Leadership. <br />
-              <span className="shimmer-text-vibrant">Continental Institutional Reach.</span>
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.6rem] font-display font-bold text-white tracking-tight leading-[1.08] animate-fade-up delay-100">
+              In the Room. On the Stage.{" "}
+              <span className="text-gold-300">Working With Founders.</span>
             </h1>
 
-            <p className="mt-7 text-base sm:text-xl text-white/88 leading-relaxed max-w-2xl font-normal animate-fade-up delay-200">
-              Photographic documentation of CEO Isaac Agya Koomson and KIA–Start Up Consult Ltd
-              convening leaders across the 3i Africa Summit (Bank of Ghana, GhIPSS &amp; GFTN),
-              African Economic Transformation Forums, UNDP multilateral dialogues, national television
-              studios, and grassroots venture hubs.
+            <p className="mt-6 text-base sm:text-xl text-white/85 leading-relaxed max-w-2xl font-normal animate-fade-up delay-200">
+              Field photography of Isaac Agya Koomson and the KIA–Start Up Consult team across the
+              3i Africa Summit, AETF.Ai, Ghana Digital Innovation Week, UNDP dialogues, television
+              broadcasts, and local founder workshops.
             </p>
 
             {/* Quick stats strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 pt-8 border-t border-gold-500/20 animate-fade-up delay-400">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 pt-8 border-t border-white/15 animate-fade-up delay-400">
               {STATS.map((s, idx) => (
-                <div key={idx} className="gold-glass-card stat-card-glow shimmer-on-hover p-5 rounded-2xl border border-gold-500/30">
-                  <div className="text-2xl sm:text-3xl font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-solar to-gold-400 counter-animate">
+                <div key={idx} className="p-4 sm:p-5 rounded-xl border border-white/12 bg-white/[0.04]">
+                  <div className="text-lg sm:text-xl font-display font-bold text-gold-300">
                     {s.value}
                   </div>
-                  <div className="text-xs font-semibold text-white/82 mt-1.5 leading-tight">{s.label}</div>
+                  <div className="text-xs font-semibold text-white/80 mt-1.5 leading-tight">{s.label}</div>
                 </div>
               ))}
             </div>

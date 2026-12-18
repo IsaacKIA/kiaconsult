@@ -423,7 +423,7 @@ export default async function InsightArticlePage({ params }: Props) {
                 Our partners and sector specialists are available for direct discussion on WhatsApp. Every conversation is tailored to your business or institutional context.
               </p>
               <div className="relative z-10 pt-2">
-                <WhatsAppCTA message={waArticleMessage} size="md" className="btn-magnetic pulse-gold-action">
+                <WhatsAppCTA message={waArticleMessage} size="md">
                   Discuss This Topic With KIA on WhatsApp
                 </WhatsAppCTA>
               </div>

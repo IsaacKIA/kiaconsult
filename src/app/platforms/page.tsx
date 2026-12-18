@@ -54,10 +54,10 @@ export const metadata: Metadata = {
 };
 
 const CONTINENTAL_SUMMARY_STATS = [
-  { value: "5", label: "Sovereign Impact Platforms", sub: "Active Architecture" },
-  { value: "$255M+", label: "Capital Mobilization Target", sub: "Blended Facilities" },
-  { value: "50,000+", label: "Enterprises Scaled & Supported", sub: "Pan-African Pipeline" },
-  { value: "112,000+", label: "Dignified Jobs Created", sub: "Target by 2030" },
+  { value: "5", label: "Dedicated Program Vehicles", sub: "Youth, Women, SME & Green" },
+  { value: "$255M+", label: "Long-Term Capital Target", sub: "2026–2041 Program Goal" },
+  { value: "50,000+", label: "Long-Term Enterprise Target", sub: "Multi-Partner Ambition" },
+  { value: "112,000+", label: "Long-Term Jobs Target", sub: "2026–2041 Roadmap" },
 ];
 
 const PLATFORM_ICONS: Record<string, React.ElementType> = {
@@ -69,9 +69,9 @@ const PLATFORM_ICONS: Record<string, React.ElementType> = {
 };
 
 const PLATFORM_PHASES = [
-  { step: "01", title: "Ingestion & Audit", desc: "Rigorous diagnostic screening and formal compliance structuring." },
-  { step: "02", title: "Capital & Tech Infusion", desc: "Deployment of catalytic blended funding and digital systems." },
-  { step: "03", title: "Pan-African Scaling", desc: "Integration into corporate supply chains and AfCFTA corridors." },
+  { step: "01", title: "Diagnostic & Formalization", desc: "Assessing business records, legal standing, and immediate operational gaps." },
+  { step: "02", title: "Systems & Funding Prep", desc: "Accounting cleanup, practical digital tools, and investor readiness preparation." },
+  { step: "03", title: "Market & Supply Linkages", desc: "Connecting verified SMEs to corporate buyers and regional trade opportunities." },
 ];
 
 const PLATFORM_NAV_SECTIONS: NavSectionItem[] = [
@@ -98,36 +98,36 @@ export default function PlatformsPage() {
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
         <div className="container-kia relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold mb-6 animate-fade-up">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-xs font-mono font-semibold mb-6 animate-fade-up">
             <Globe2 className="w-3.5 h-3.5 text-gold-400" />
-            <span>SOVEREIGN ARCHITECTURAL VEHICLES</span>
+            <span>ENTERPRISE &amp; DEVELOPMENT INITIATIVES</span>
           </div>
 
-          <h1 className="animate-fade-up delay-100 max-w-5xl font-display text-4xl font-extrabold sm:text-5xl md:text-6xl lg:text-[4rem] text-white leading-[1.08] tracking-tight">
-            Strategic Platforms —{" "}
-            <span className="shimmer-text-vibrant">Not Ordinary Projects.</span>
+          <h1 className="animate-fade-up delay-100 max-w-5xl font-display text-4xl font-bold sm:text-5xl md:text-6xl text-white leading-[1.08] tracking-tight">
+            Structured Programs for{" "}
+            <span className="text-gold-300">SMEs, Youth &amp; Women.</span>
           </h1>
 
-          <p className="animate-fade-up delay-200 mt-6 max-w-3xl text-base sm:text-lg md:text-xl leading-relaxed text-white/92 font-normal">
-            Five institutional vehicles engineered to overcome the systemic bottlenecks of African
-            markets: de-risking private capital, structuring youth employment pipelines, modernizing
-            informal SMEs, advancing women enterprise, and accelerating climate resilience across 24 nations.
+          <p className="animate-fade-up delay-200 mt-6 max-w-3xl text-base sm:text-lg md:text-xl leading-relaxed text-white/85 font-normal">
+            Five focused initiatives designed to help businesses move past survival mode—improving
+            capital readiness, youth employment transitions, SME modernization, female founder
+            financing, and climate-resilient agribusiness.
           </p>
 
-          {/* Master Continental Target Strip */}
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-8 border-t border-gold-500/25 animate-fade-up delay-300">
+          {/* Long-Term Program Ambition Strip */}
+          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-8 border-t border-white/15 animate-fade-up delay-300">
             {CONTINENTAL_SUMMARY_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="gold-glass-card stat-card-glow shimmer-on-hover p-4 sm:p-5 rounded-2xl border border-gold-500/30 text-center"
+                className="p-4 sm:p-5 rounded-xl border border-white/12 bg-white/[0.04] text-left"
               >
-                <span className="block text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#fff1a8] via-[#ffd700] to-[#f59e0b] whitespace-nowrap counter-animate">
-                  <AnimatedCounter value={stat.value} duration={1600} />
+                <span className="block text-2xl sm:text-3xl font-display font-bold text-gold-300 whitespace-nowrap">
+                  <AnimatedCounter value={stat.value} duration={1400} />
                 </span>
                 <span className="block text-xs sm:text-sm font-semibold text-white/95 mt-1 leading-tight">
                   {stat.label}
                 </span>
-                <span className="block text-[10px] font-mono text-gold-300/80 mt-1 uppercase tracking-wider">
+                <span className="block text-[10px] font-mono text-gold-300/75 mt-1 uppercase tracking-wider">
                   {stat.sub}
                 </span>
               </div>
@@ -362,11 +362,12 @@ export default function PlatformsPage() {
               INSTITUTIONAL PORTFOLIO MATRIX
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
-              Five Coordinated Engines for African Growth
+              Five Initiatives Across Key Bottlenecks
             </h2>
             <div className="section-divider-gold mt-4 mb-4" />
-            <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-              How KIA's platforms connect at the macro and micro levels to deliver end-to-end sovereign transformation.
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+              How KIA&rsquo;s five program vehicles support founders, youth, women-led ventures, and
+              partner organizations.
             </p>
           </div>
 
@@ -426,29 +427,27 @@ export default function PlatformsPage() {
         />
         <div className="container-kia relative z-10 flex flex-col items-start gap-6 section-reveal">
           <div className="section-badge section-badge-gold-dark">
-            INSTITUTIONAL CO-DESIGN &amp; DEPLOYMENT
+            PARTNER WITH US
           </div>
-          <h2 className="max-w-3xl font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight">
-            Partner with KIA to architect or co-fund continental platforms.
+          <h2 className="max-w-3xl font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
+            Collaborate with KIA on youth, SME, or sector programs.
           </h2>
-          <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-white/92 font-normal">
-            We collaborate with development finance institutions (DFIs), national ministries,
-            impact investors, and bilateral partners to deploy these vehicles with rigorous
-            monitoring, local governance, and auditable outcomes across 24 African nations.
+          <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-white/85 font-normal">
+            We partner with development organizations, foundations, universities, and institutions
+            to design and run practical enterprise support programs with clear local accountability.
           </p>
           <div className="flex flex-wrap gap-4 pt-3">
             <WhatsAppCTA
               message={whatsappMessages.institutional}
               size="lg"
-              className="btn-magnetic pulse-gold-action"
             >
-              Discuss Institutional Deployment
+              Discuss a Partnership
             </WhatsAppCTA>
             <Link
               href="/contact"
-              className="btn-magnetic inline-flex items-center gap-2 rounded-full border-2 border-gold-400/60 bg-black/60 px-7 py-3.5 text-sm font-bold text-gold-300 hover:text-white hover:bg-gold-500/20 transition-all duration-300 shadow-[0_0_20px_rgba(255,215,0,0.15)]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/50 px-7 py-3.5 text-sm font-semibold text-white hover:border-gold-400 transition-colors"
             >
-              <span>Submit a Structured Enquiry</span>
+              <span>Send a Partnership Enquiry</span>
               <ArrowRight className="h-4 w-4 text-gold-400" />
             </Link>
           </div>

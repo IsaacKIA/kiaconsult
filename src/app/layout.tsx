@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: `%s — ${siteConfig.name}`,
   },
   description:
-    "KIA–Start Up Consult designs and implements the practical systems that connect skills, enterprise, capital, technology, and sustainable growth across Africa. Serving founders, DFIs, governments, and institutions across 24 nations.",
+    "KIA–Start Up Consult Ltd helps founders, SMEs, foreign investors, and institutions build compliant, bankable businesses across Ghana and West Africa.",
   keywords: [
     "African startup consulting",
     "business consultant Ghana",
@@ -138,7 +138,7 @@ const organizationSchema = {
     height: 437,
   },
   description:
-    "Economic architecture platform connecting skills, enterprise, capital, technology and sustainable growth across Africa. Serving founders, DFIs, governments and institutions across 24 nations.",
+    "Enterprise advisory and economic policy firm in Ghana helping founders, SMEs, foreign investors, and institutions bridge legal setup, financial discipline, capital readiness, and sustainable growth.",
   foundingDate: "2020",
   areaServed: [
     "Ghana",

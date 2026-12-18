@@ -37,10 +37,10 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
-  { label: "Founders & Leaders Trained", value: "14,000+" },
-  { label: "High-Level Summits & Keynotes", value: "50+" },
-  { label: "Modular Institutional Tracks", value: "4" },
-  { label: "Executive Program Satisfaction", value: "98%" },
+  { label: "Training & Advisory Tracks", value: "4" },
+  { label: "Documented Summits & Forums", value: "6" },
+  { label: "Key Locations", value: "Accra & Ajumako" },
+  { label: "Delivery Formats", value: "In-Person & Virtual" },
 ];
 
 const EVENTS_NAV_SECTIONS: NavSectionItem[] = [
@@ -69,34 +69,33 @@ export default function EventsPage() {
 
         <div className="container-kia relative z-10">
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold mb-6 shadow-[0_0_20px_rgba(255,215,0,0.2)] animate-fade-up">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/8 border border-gold-500/35 text-gold-300 text-xs font-mono font-semibold mb-6 animate-fade-up">
               <GraduationCap className="w-3.5 h-3.5" />
-              <span>EXECUTIVE CONVENINGS &amp; CAPACITY BUILDING</span>
+              <span>WORKSHOPS, MASTERCLASSES &amp; FORUMS</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[4rem] font-display font-bold text-white tracking-tight leading-[1.06] animate-fade-up delay-100">
-              Where Sovereign Policy Meets{" "}
-              <span className="shimmer-text-vibrant block sm:inline">Execution Rigor.</span>
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.8rem] font-display font-bold text-white tracking-tight leading-[1.08] animate-fade-up delay-100">
+              Practical Training,{" "}
+              <span className="text-gold-300 block sm:inline">Summits &amp; Clinics.</span>
             </h1>
 
-            <p className="mt-7 text-base sm:text-xl text-white/88 leading-relaxed max-w-3xl font-normal animate-fade-up delay-200">
-              KIA–Start Up Consult convenes high-stakes economic masterclasses, founder accelerators,
-              and institutional capacity-building programs across Ghana and continental AfCFTA corridors.
-              Explore upcoming cohorts, commission custom in-house corporate workshops, or review verified
-              summit proceedings.
+            <p className="mt-6 text-base sm:text-xl text-white/85 leading-relaxed max-w-3xl font-normal animate-fade-up delay-200">
+              KIA–Start Up Consult delivers hands-on SME formalization clinics, founder training
+              tracks, and policy roundtables across Ghana. Browse upcoming sessions, request a
+              custom workshop for your organization, or explore past summit highlights.
             </p>
 
-            {/* Quick stats strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 pt-8 border-t border-gold-500/20 animate-fade-up delay-400">
+            {/* Grounded highlights strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 pt-8 border-t border-white/15 animate-fade-up delay-400">
               {STATS.map((s, idx) => (
                 <div
                   key={idx}
-                  className="gold-glass-card stat-card-glow shimmer-on-hover p-5 rounded-2xl border border-gold-500/30"
+                  className="p-4 sm:p-5 rounded-xl border border-white/12 bg-white/[0.04]"
                 >
-                  <div className="text-2xl sm:text-3xl font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-solar to-gold-400 counter-animate">
+                  <div className="text-xl sm:text-2xl font-display font-bold text-gold-300">
                     {s.value}
                   </div>
-                  <div className="text-xs font-semibold text-white/82 mt-1.5 leading-tight">
+                  <div className="text-xs font-semibold text-white/80 mt-1.5 leading-tight">
                     {s.label}
                   </div>
                 </div>
