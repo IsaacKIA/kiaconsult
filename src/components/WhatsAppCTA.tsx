@@ -11,7 +11,7 @@ interface WhatsAppCTAProps {
 
 const variantClasses: Record<NonNullable<WhatsAppCTAProps["variant"]>, string> = {
   solid:
-    "bg-gradient-to-r from-[#fff3a8] via-[#ffd700] to-[#c9a227] text-black font-extrabold shadow-[0_0_28px_rgba(255,215,0,0.4)] hover:shadow-[0_0_44px_rgba(255,215,0,0.7)] hover:scale-[1.04] active:scale-[0.98] border border-[#fff4a3]/60",
+    "bg-gradient-to-r from-[#fbe080] via-[#edaa0a] to-[#b57d06] text-black font-extrabold shadow-[0_0_28px_rgba(237, 170, 10,0.4)] hover:shadow-[0_0_44px_rgba(237, 170, 10,0.7)] hover:scale-[1.04] active:scale-[0.98] border border-[#fff4a3]/60",
   outline:
     "border-2 border-gold-deep/50 text-ink bg-transparent hover:bg-ink hover:text-gold hover:border-ink font-bold shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98]",
   ghost:

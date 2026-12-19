@@ -187,7 +187,7 @@ export default function BusinessRegistrationLandingPage() {
       <main className="min-h-screen bg-[#07080a] text-white">
         {/* ─── 1. HERO SECTION ─────────────────────────────────────────────── */}
         <section className="relative pt-24 pb-20 md:pt-32 md:pb-28 overflow-hidden border-b border-gold-500/30 gold-aurora-bg">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[650px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.26),_rgba(201,162,39,0.12)_45%,_transparent_72%)] pointer-events-none" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[650px] bg-[radial-gradient(ellipse_at_top,_rgba(237, 170, 10,0.26),_rgba(181, 125, 6,0.12)_45%,_transparent_72%)] pointer-events-none" />
           <div className="absolute -left-32 top-1/3 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(245,158,11,0.15),_transparent_70%)] blur-3xl pointer-events-none" />
 
           <div className="container-kia relative z-10">
@@ -256,7 +256,7 @@ export default function BusinessRegistrationLandingPage() {
 
               {/* Right: Visual Proof & Official Flyer */}
               <div className="lg:col-span-5 animate-fade-up delay-300">
-                <div className="relative rounded-3xl overflow-hidden border-2 border-gold-500/40 p-[2px] bg-gradient-to-b from-gold-400/60 via-gold-500/20 to-gold-600/60 shadow-[0_20px_60px_rgba(0,0,0,0.9),_0_0_40px_rgba(255,215,0,0.25)]">
+                <div className="relative rounded-3xl overflow-hidden border-2 border-gold-500/40 p-[2px] bg-gradient-to-b from-gold-400/60 via-gold-500/20 to-gold-600/60 shadow-[0_20px_60px_rgba(0,0,0,0.9),_0_0_40px_rgba(237, 170, 10,0.25)]">
                   <div className="relative aspect-4/3 rounded-[22px] overflow-hidden bg-black">
                     <Image
                       src="/images/business-registration-ghana.jpg"

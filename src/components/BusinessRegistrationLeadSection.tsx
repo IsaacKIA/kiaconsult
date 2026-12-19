@@ -116,14 +116,14 @@ export default function BusinessRegistrationLeadSection() {
       className="relative overflow-hidden py-20 md:py-28 bg-[#08090c] text-white border-y border-gold-500/30 scroll-mt-28"
     >
       {/* Background radial glow */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[600px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.22),_rgba(201,162,39,0.1)_45%,_transparent_72%)]" />
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[600px] bg-[radial-gradient(ellipse_at_top,_rgba(237, 170, 10,0.22),_rgba(181, 125, 6,0.1)_45%,_transparent_72%)]" />
       <div className="pointer-events-none absolute -left-40 top-1/2 w-96 h-96 bg-[radial-gradient(circle,_rgba(245,158,11,0.12),_transparent_70%)] blur-3xl" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
       <div className="container-kia relative z-10">
         {/* Top Header Badge & Narrative */}
         <div className="max-w-4xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold mb-6 shadow-[0_0_20px_rgba(255,215,0,0.2)] animate-fade-up">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold mb-6 shadow-[0_0_20px_rgba(237, 170, 10,0.2)] animate-fade-up">
             <FileCheck2 className="w-4 h-4 text-gold-400" />
             <span>ORC STATUTORY COMPLIANCE &amp; FORMATION DESK</span>
           </div>
@@ -205,7 +205,7 @@ export default function BusinessRegistrationLeadSection() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full btn-ripple inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold via-gold-solar to-gold-deep text-black font-extrabold text-xs py-3 hover:shadow-[0_0_20px_rgba(255,215,0,0.5)] transition-all"
+                    className="w-full btn-ripple inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold via-gold-solar to-gold-deep text-black font-extrabold text-xs py-3 hover:shadow-[0_0_20px_rgba(237, 170, 10,0.5)] transition-all"
                   >
                     <span>Start {pkg.title}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -217,7 +217,7 @@ export default function BusinessRegistrationLeadSection() {
         </div>
 
         {/* ─── LEAD CAPTURE INTAKE CONCIERGE ─── */}
-        <div className="rounded-3xl border-2 border-gold-500/40 bg-gradient-to-br from-[#12141c] via-[#0d0f15] to-[#141209] p-7 sm:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.8),_0_0_35px_rgba(255,215,0,0.18)]">
+        <div className="rounded-3xl border-2 border-gold-500/40 bg-gradient-to-br from-[#12141c] via-[#0d0f15] to-[#141209] p-7 sm:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.8),_0_0_35px_rgba(237, 170, 10,0.18)]">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             {/* Left: Certificate Graphic & Value Prop */}
             <div className="lg:col-span-5 space-y-6">

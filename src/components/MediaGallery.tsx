@@ -158,7 +158,7 @@ export default function MediaGallery() {
             onClick={() => setActiveCategory(cat)}
             className={`rounded-full px-5 py-2 text-xs font-mono font-bold transition-all duration-300 ${
               activeCategory === cat
-                ? "bg-gradient-to-r from-[#ffe570] via-[#ffd700] to-[#c9a227] text-black shadow-[0_0_20px_rgba(255,215,0,0.45)] scale-105"
+                ? "bg-gradient-to-r from-[#f5c842] via-[#edaa0a] to-[#b57d06] text-black shadow-[0_0_20px_rgba(237, 170, 10,0.45)] scale-105"
                 : "border border-gold-500/30 bg-black/60 text-white/85 hover:border-gold-400 hover:text-white hover:bg-gold-500/15"
             }`}
           >
@@ -175,7 +175,7 @@ export default function MediaGallery() {
             className="masonry-item"
           >
             <button
-              className="group relative w-full overflow-hidden rounded-2xl border-2 border-gold-500/25 hover:border-gold-400/80 shadow-lg hover:shadow-[0_0_28px_rgba(255,215,0,0.25)] card-lift section-reveal cursor-zoom-in block"
+              className="group relative w-full overflow-hidden rounded-2xl border-2 border-gold-500/25 hover:border-gold-400/80 shadow-lg hover:shadow-[0_0_28px_rgba(237, 170, 10,0.25)] card-lift section-reveal cursor-zoom-in block"
               onClick={() => setLightboxIndex(i)}
               aria-label={`View: ${img.caption}`}
               style={{ transitionDelay: `${i * 60}ms` }}

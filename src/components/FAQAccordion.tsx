@@ -32,7 +32,7 @@ export default function FAQAccordion() {
             }}
             className={`rounded-full px-4 py-2 text-xs font-mono font-bold transition-all duration-300 ${
               filter === cat
-                ? "bg-gradient-to-r from-[#ffe570] via-[#ffd700] to-[#c9a227] text-black shadow-[0_0_16px_rgba(255,215,0,0.4)] scale-105"
+                ? "bg-gradient-to-r from-[#f5c842] via-[#edaa0a] to-[#b57d06] text-black shadow-[0_0_16px_rgba(237, 170, 10,0.4)] scale-105"
                 : "border border-gold-500/25 bg-white text-ink/80 hover:border-gold-400 hover:text-ink hover:bg-gold-500/10 shadow-xs"
             }`}
           >

@@ -159,7 +159,7 @@ export default async function PlatformDetailPage({ params }: PlatformPageProps) 
 
       {/* ─── 1. BREADCRUMBS & ELITE HERO SECTION ───────────────────────────── */}
       <section className="relative overflow-hidden border-b border-gold-500/30 bg-gradient-to-b from-[#06080b] via-[#0d1017] to-[#07090d] pt-28 pb-16 md:pt-36 md:pb-24 text-white">
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[600px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.22),_rgba(201,162,39,0.1)_45%,_transparent_75%)]" />
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[600px] bg-[radial-gradient(ellipse_at_top,_rgba(237, 170, 10,0.22),_rgba(181, 125, 6,0.1)_45%,_transparent_75%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
         <div className="container-kia relative z-10">
@@ -180,7 +180,7 @@ export default async function PlatformDetailPage({ params }: PlatformPageProps) 
 
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-mono font-bold shadow-[0_0_15px_rgba(255,215,0,0.18)]">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-mono font-bold shadow-[0_0_15px_rgba(237, 170, 10,0.18)]">
                 <Globe2 className="w-3.5 h-3.5 text-gold-400" />
                 <span>{platform.badge}</span>
               </div>
@@ -231,7 +231,7 @@ export default async function PlatformDetailPage({ params }: PlatformPageProps) 
 
             {/* Right Column: Hero Visual Graphic */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden border-2 border-gold-500/40 shadow-[0_20px_50px_rgba(0,0,0,0.8),_0_0_35px_rgba(255,215,0,0.2)] aspect-[4/3] bg-black group">
+              <div className="relative rounded-2xl overflow-hidden border-2 border-gold-500/40 shadow-[0_20px_50px_rgba(0,0,0,0.8),_0_0_35px_rgba(237, 170, 10,0.2)] aspect-[4/3] bg-black group">
                 <Image
                   src={platform.heroImage}
                   alt={platform.name}
@@ -266,7 +266,7 @@ export default async function PlatformDetailPage({ params }: PlatformPageProps) 
                 key={tgt.label}
                 className="p-5 rounded-2xl bg-black/50 border border-gold-500/25 hover:border-gold-400/60 transition-colors shadow-inner"
               >
-                <span className="block font-mono text-2xl sm:text-3xl font-black text-gold-300 drop-shadow-[0_0_12px_rgba(255,215,0,0.4)]">
+                <span className="block font-mono text-2xl sm:text-3xl font-black text-gold-300 drop-shadow-[0_0_12px_rgba(237, 170, 10,0.4)]">
                   {tgt.value}
                 </span>
                 <span className="block text-xs font-bold text-white mt-1 uppercase tracking-wider font-mono">
@@ -314,7 +314,7 @@ export default async function PlatformDetailPage({ params }: PlatformPageProps) 
 
       {/* ─── 3. THREE-PHASE ARCHITECTURAL ENGINE ───────────────────────────── */}
       <section className="bg-gradient-to-b from-[#080a0e] via-[#10141f] to-[#080a0e] py-20 text-white relative overflow-hidden">
-        <div className="pointer-events-none absolute top-1/3 left-0 w-96 h-96 bg-[radial-gradient(circle,_rgba(255,215,0,0.1),_transparent_70%)]" />
+        <div className="pointer-events-none absolute top-1/3 left-0 w-96 h-96 bg-[radial-gradient(circle,_rgba(237, 170, 10,0.1),_transparent_70%)]" />
 
         <div className="container-kia relative z-10">
           <div className="max-w-3xl mb-14">

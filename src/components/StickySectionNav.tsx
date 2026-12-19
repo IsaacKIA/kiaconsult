@@ -91,7 +91,7 @@ export default function StickySectionNav({
                   onClick={() => scrollToSection(item.id)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold transition-all duration-200 shrink-0 ${
                     isActive
-                      ? "bg-gradient-to-r from-gold via-gold-solar to-gold-400 text-black shadow-[0_0_15px_rgba(255,215,0,0.4)] scale-105"
+                      ? "bg-gradient-to-r from-gold via-gold-solar to-gold-400 text-black shadow-[0_0_15px_rgba(237, 170, 10,0.4)] scale-105"
                       : "text-white/80 hover:text-white hover:bg-white/10"
                   }`}
                 >

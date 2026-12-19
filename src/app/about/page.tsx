@@ -322,7 +322,7 @@ export default function AboutPage() {
 
       {/* ─── 3. PREMIUM MILESTONES TIMELINE ───────────────────────────────── */}
       <section id="timeline" className="scroll-mt-28 border-y border-gold-500/30 gold-aurora-bg py-20 text-paper md:py-28 overflow-hidden relative">
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full h-[400px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.2),_transparent_60%)]" />
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full h-[400px] bg-[radial-gradient(ellipse_at_top,_rgba(237, 170, 10,0.2),_transparent_60%)]" />
         <div className="container-kia relative z-10">
           <div className="section-reveal max-w-xl mb-14">
             <div className="section-badge section-badge-gold-dark mb-4">
@@ -438,7 +438,7 @@ export default function AboutPage() {
 
       {/* ─── 6. STRATEGIC ALIGNMENT ───────────────────────────────────────── */}
       <section id="alignment" className="scroll-mt-28 border-y border-gold-500/30 gold-aurora-bg py-20 text-paper md:py-28 overflow-hidden relative">
-        <div className="pointer-events-none absolute right-0 top-0 w-80 h-80 bg-[radial-gradient(circle,_rgba(255,215,0,0.15),_transparent_70%)]" />
+        <div className="pointer-events-none absolute right-0 top-0 w-80 h-80 bg-[radial-gradient(circle,_rgba(237, 170, 10,0.15),_transparent_70%)]" />
         <div className="pointer-events-none absolute left-0 bottom-0 w-72 h-72 bg-[radial-gradient(circle,_rgba(245,158,11,0.12),_transparent_70%)]" />
         <div className="container-kia relative z-10">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -544,8 +544,8 @@ export default function AboutPage() {
 
       {/* ─── 8. PARTNERSHIP CTA — GOLD AURORA ────────────────────────────── */}
       <section className="relative overflow-hidden border-t border-gold-500/30 gold-aurora-bg py-28 text-paper md:py-36">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[900px] bg-[radial-gradient(circle,_rgba(255,215,0,0.25)_0%,_rgba(201,162,39,0.12)_50%,_transparent_75%)]" />
-        <div className="pointer-events-none absolute left-0 bottom-0 w-80 h-80 bg-[radial-gradient(circle,_rgba(255,215,0,0.1),_transparent_70%)]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[900px] bg-[radial-gradient(circle,_rgba(237, 170, 10,0.25)_0%,_rgba(181, 125, 6,0.12)_50%,_transparent_75%)]" />
+        <div className="pointer-events-none absolute left-0 bottom-0 w-80 h-80 bg-[radial-gradient(circle,_rgba(237, 170, 10,0.1),_transparent_70%)]" />
         <div className="container-kia relative z-10 flex flex-col items-start gap-8 section-reveal">
           <div className="section-badge section-badge-gold-dark">
             INSTITUTIONAL COLLABORATION

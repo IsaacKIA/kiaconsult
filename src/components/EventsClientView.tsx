@@ -482,7 +482,7 @@ export default function EventsClientView() {
 
       {/* ─── SECTION 4: BOOK ISAAC AGYA KOOMSON AS KEYNOTE SPEAKER ─── */}
       <section className="rounded-3xl gold-glass-card border border-gold-500/40 p-8 sm:p-12 relative overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle,_rgba(255,215,0,0.15),_transparent_70%)] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle,_rgba(237, 170, 10,0.15),_transparent_70%)] pointer-events-none" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div className="lg:col-span-8 space-y-4">

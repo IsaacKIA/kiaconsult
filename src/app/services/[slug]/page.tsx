@@ -170,7 +170,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       {/* ─── 1. BREADCRUMBS & HERO SECTION ─────────────────────────────────── */}
       <section className="relative overflow-hidden border-b border-gold-500/30 bg-gradient-to-b from-[#08090c] via-[#0f1218] to-[#08090c] pt-28 pb-16 md:pt-36 md:pb-24 text-white">
         {/* Subtle Ambient Radial Gradients */}
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[550px] bg-[radial-gradient(ellipse_at_top,_rgba(255,215,0,0.2),_rgba(201,162,39,0.08)_45%,_transparent_75%)]" />
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[550px] bg-[radial-gradient(ellipse_at_top,_rgba(237, 170, 10,0.2),_rgba(181, 125, 6,0.08)_45%,_transparent_75%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
         <div className="container-kia relative z-10">
@@ -191,7 +191,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-mono font-bold shadow-[0_0_15px_rgba(255,215,0,0.18)]">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-mono font-bold shadow-[0_0_15px_rgba(237, 170, 10,0.18)]">
                 <Sparkles className="w-3.5 h-3.5 text-gold-400" />
                 <span>PRACTICE PILLAR {service.number} · STRATEGIC ADVISORY</span>
               </div>
@@ -233,7 +233,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <div className="grid grid-cols-3 gap-3 pt-6 border-t border-gold-500/20 max-w-xl">
                 {service.impactStats.map((stat) => (
                   <div key={stat.label}>
-                    <span className="block font-mono text-2xl sm:text-3xl font-black text-gold-300 drop-shadow-[0_0_12px_rgba(255,215,0,0.4)]">
+                    <span className="block font-mono text-2xl sm:text-3xl font-black text-gold-300 drop-shadow-[0_0_12px_rgba(237, 170, 10,0.4)]">
                       {stat.value}
                     </span>
                     <span className="block text-xs font-bold text-white mt-0.5">{stat.label}</span>
@@ -245,7 +245,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
             {/* Right Column: Hero Graphic Card */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden border-2 border-gold-500/40 shadow-[0_20px_50px_rgba(0,0,0,0.8),_0_0_35px_rgba(255,215,0,0.2)] aspect-[4/3] bg-black group">
+              <div className="relative rounded-2xl overflow-hidden border-2 border-gold-500/40 shadow-[0_20px_50px_rgba(0,0,0,0.8),_0_0_35px_rgba(237, 170, 10,0.2)] aspect-[4/3] bg-black group">
                 <Image
                   src={service.heroImage}
                   alt={service.title}
@@ -310,7 +310,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
       {/* ─── 3. CORE INTERVENTION PILLARS ──────────────────────────────────── */}
       <section className="bg-gradient-to-b from-[#090b10] via-[#10141e] to-[#090b10] py-20 text-white relative overflow-hidden">
-        <div className="pointer-events-none absolute top-1/4 right-0 w-96 h-96 bg-[radial-gradient(circle,_rgba(255,215,0,0.1),_transparent_70%)]" />
+        <div className="pointer-events-none absolute top-1/4 right-0 w-96 h-96 bg-[radial-gradient(circle,_rgba(237, 170, 10,0.1),_transparent_70%)]" />
 
         <div className="container-kia relative z-10">
           <div className="max-w-3xl mb-14">
@@ -462,7 +462,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 href={buildWhatsAppLink(service.ctaMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-magnetic inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-gold via-gold-solar to-gold-deep text-black font-black text-xs shadow-[0_0_20px_rgba(255,215,0,0.45)] hover:scale-105 transition-all"
+                className="btn-magnetic inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-gold via-gold-solar to-gold-deep text-black font-black text-xs shadow-[0_0_20px_rgba(237, 170, 10,0.45)] hover:scale-105 transition-all"
               >
                 <span>Schedule WhatsApp Briefing</span>
                 <ArrowRight className="w-4 h-4" />
@@ -525,7 +525,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="md:col-span-4 md:text-right">
               <Link
                 href={service.relatedPlatform.href}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold via-gold-solar to-gold-deep text-black font-extrabold text-xs shadow-[0_0_20px_rgba(255,215,0,0.4)] hover:scale-105 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold via-gold-solar to-gold-deep text-black font-extrabold text-xs shadow-[0_0_20px_rgba(237, 170, 10,0.4)] hover:scale-105 transition-all"
               >
                 <span>View Platform Prospectus</span>
                 <ArrowRight className="w-4 h-4" />

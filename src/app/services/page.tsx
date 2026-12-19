@@ -181,7 +181,7 @@ export default function ServicesPage() {
         id="methodology"
         className="scroll-mt-24 border-b border-gold-500/20 bg-gradient-to-b from-[#0a0c10] to-[#12151c] py-24 text-paper md:py-28 relative overflow-hidden"
       >
-        <div className="pointer-events-none absolute right-0 top-0 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(255,215,0,0.07),_transparent_70%)]" />
+        <div className="pointer-events-none absolute right-0 top-0 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(237, 170, 10,0.07),_transparent_70%)]" />
         <div className="container-kia relative z-10">
           <div className="flex items-center gap-4 mb-3 section-reveal">
             <div className="section-badge section-badge-gold-dark">OUR METHODOLOGY</div>
@@ -254,7 +254,7 @@ export default function ServicesPage() {
               isEven ? "bg-paper" : "bg-gradient-to-b from-[#f8f8f5] to-[#f4f4ef]"
             }`}
           >
-            <div className="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle,_rgba(201,162,39,0.04),_transparent_70%)]" />
+            <div className="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle,_rgba(181, 125, 6,0.04),_transparent_70%)]" />
             <div className="container-kia py-20 md:py-28 relative z-10">
 
               {/* Pillar header */}
@@ -332,7 +332,7 @@ export default function ServicesPage() {
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <Link
                       href={`/services/${service.id}`}
-                      className="btn-magnetic inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-gold via-gold-solar to-gold-deep text-black font-extrabold text-xs shadow-[0_0_18px_rgba(255,215,0,0.35)] hover:scale-105 transition-all"
+                      className="btn-magnetic inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-gold via-gold-solar to-gold-deep text-black font-extrabold text-xs shadow-[0_0_18px_rgba(237, 170, 10,0.35)] hover:scale-105 transition-all"
                     >
                       <span>Explore Dedicated Practice &amp; Deliverables</span>
                       <ArrowRight className="w-4 h-4" />
@@ -404,7 +404,7 @@ export default function ServicesPage() {
 
       {/* ─── 4. SERVICES COMPARISON MATRIX ────────────────────────────────── */}
       <section className="border-b border-gold-500/20 bg-gradient-to-b from-[#0a0c10] to-[#0d1018] py-20 text-paper md:py-24 relative overflow-hidden">
-        <div className="pointer-events-none absolute left-0 top-0 w-full h-full bg-[radial-gradient(ellipse_at_center,_rgba(255,215,0,0.06),_transparent_70%)]" />
+        <div className="pointer-events-none absolute left-0 top-0 w-full h-full bg-[radial-gradient(ellipse_at_center,_rgba(237, 170, 10,0.06),_transparent_70%)]" />
         <div className="container-kia relative z-10">
           <div className="section-reveal max-w-xl mb-14">
             <div className="section-badge section-badge-gold-dark mb-4">SERVICE MATRIX</div>
@@ -464,7 +464,7 @@ export default function ServicesPage() {
       <section className="relative overflow-hidden border-t border-gold-500/30 gold-aurora-bg py-24 text-paper md:py-32">
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-80 w-[700px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(255,215,0,0.22) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(237, 170, 10,0.22) 0%, transparent 70%)" }}
           aria-hidden="true"
         />
         <div className="container-kia relative z-10 flex flex-col items-start gap-6 section-reveal">

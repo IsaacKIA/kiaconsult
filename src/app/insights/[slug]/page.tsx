@@ -425,7 +425,7 @@ export default async function InsightArticlePage({ params }: Props) {
 
             {/* In-Article Contextual Conversion Box (Per Directive §26) */}
             <div className="my-12 rounded-2xl border border-gold-500/35 gold-aurora-bg p-8 md:p-10 text-paper space-y-4 relative overflow-hidden shadow-2xl">
-              <div className="pointer-events-none absolute top-0 right-0 w-80 h-80 bg-[radial-gradient(circle,_rgba(255,215,0,0.18),_transparent_70%)] rounded-full blur-2xl" />
+              <div className="pointer-events-none absolute top-0 right-0 w-80 h-80 bg-[radial-gradient(circle,_rgba(237, 170, 10,0.18),_transparent_70%)] rounded-full blur-2xl" />
               <div className="relative z-10 flex items-center gap-3 text-gold-300">
                 <MessageCircle className="h-6 w-6 text-gold-400" />
                 <span className="text-xs font-mono font-bold uppercase tracking-widest text-gold-300">

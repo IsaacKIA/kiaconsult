@@ -463,7 +463,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       aria-label="Universal Site Search & Section Locator"
     >
       <div
-        className="w-full max-w-3xl overflow-hidden rounded-2xl sm:rounded-3xl border border-gold-500/40 bg-[#0c0d11] text-white shadow-[0_24px_80px_rgba(0,0,0,0.85),_0_0_35px_rgba(255,215,0,0.22)] transition-all animate-fade-down"
+        className="w-full max-w-3xl overflow-hidden rounded-2xl sm:rounded-3xl border border-gold-500/40 bg-[#0c0d11] text-white shadow-[0_24px_80px_rgba(0,0,0,0.85),_0_0_35px_rgba(237, 170, 10,0.22)] transition-all animate-fade-down"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Search Input Bar */}
@@ -513,7 +513,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 onClick={() => setActiveTab(tab.key)}
                 className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all shrink-0 ${
                   isActive
-                    ? "bg-gradient-to-r from-gold-400 to-amber-500 text-black shadow-[0_0_12px_rgba(255,215,0,0.3)]"
+                    ? "bg-gradient-to-r from-gold-400 to-amber-500 text-black shadow-[0_0_12px_rgba(237, 170, 10,0.3)]"
                     : "text-white/70 hover:text-white hover:bg-white/10"
                 }`}
               >
@@ -549,7 +549,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   onMouseEnter={() => setSelectedIndex(index)}
                   className={`group flex items-start justify-between gap-3 p-3.5 rounded-xl cursor-pointer transition-all duration-150 ${
                     isSelected
-                      ? "bg-gold-500/15 border border-gold-500/50 shadow-[0_0_16px_rgba(255,215,0,0.12)] translate-x-1"
+                      ? "bg-gold-500/15 border border-gold-500/50 shadow-[0_0_16px_rgba(237, 170, 10,0.12)] translate-x-1"
                       : "hover:bg-white/5 border border-transparent"
                   }`}
                 >

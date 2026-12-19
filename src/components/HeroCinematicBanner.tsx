@@ -442,7 +442,7 @@ export default function HeroCinematicBanner() {
                       onClick={() => handleSelectSlide(idx)}
                       className={`relative text-left p-2 sm:p-2.5 rounded-xl border transition-all duration-300 group overflow-hidden ${
                         isActive
-                          ? "bg-black/90 border-gold-400 shadow-[0_0_20px_rgba(255,215,0,0.35)] scale-[1.02]"
+                          ? "bg-black/90 border-gold-400 shadow-[0_0_20px_rgba(237, 170, 10,0.35)] scale-[1.02]"
                           : "bg-black/50 border-white/10 hover:border-gold-500/40 hover:bg-black/70 opacity-70 hover:opacity-100"
                       }`}
                       aria-label={`Jump to slide ${idx + 1}: ${slide.title}`}
@@ -450,7 +450,7 @@ export default function HeroCinematicBanner() {
                       {/* Active Progress Bar Strip */}
                       {isActive && (
                         <div
-                          className="absolute bottom-0 left-0 h-[3px] bg-gradient-to-r from-gold-400 to-[#fff3a8] transition-all duration-100 ease-linear rounded-full"
+                          className="absolute bottom-0 left-0 h-[3px] bg-gradient-to-r from-gold-400 to-[#fbe080] transition-all duration-100 ease-linear rounded-full"
                           style={{ width: `${progress}%` }}
                         />
                       )}
@@ -527,7 +527,7 @@ export default function HeroCinematicBanner() {
 
           {/* Lightbox Content Container */}
           <div className="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center">
-            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[70vh] rounded-2xl overflow-hidden border-2 border-gold-400/60 shadow-[0_0_80px_rgba(255,215,0,0.3)]">
+            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[70vh] rounded-2xl overflow-hidden border-2 border-gold-400/60 shadow-[0_0_80px_rgba(237, 170, 10,0.3)]">
               <Image
                 src={activeSlide.image}
                 alt={activeSlide.title}

@@ -64,7 +64,7 @@ export default function ImpactDashboard({
             {/* Gold top accent hairline */}
             <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-gold-300 via-gold-500 to-gold-300" />
             
-            <div className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-[#d4af37] via-[#ffd700] to-[#b38600] whitespace-nowrap counter-animate">
+            <div className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-[#edaa0a] via-[#edaa0a] to-[#b38600] whitespace-nowrap counter-animate">
               <AnimatedCounter value={item.value} duration={1600} />
             </div>
 

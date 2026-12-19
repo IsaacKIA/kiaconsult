@@ -105,7 +105,7 @@ export default function AfricanNetworkCanvas() {
       pulseAngle += 0.035;
 
       // Draw faint geometric grid
-      ctx.strokeStyle = "rgba(255, 215, 0, 0.04)";
+      ctx.strokeStyle = "rgba(237, 170, 10, 0.04)";
       ctx.lineWidth = 1;
       const gridSize = 45;
       for (let x = 0; x < width; x += gridSize) {
@@ -137,14 +137,14 @@ export default function AfricanNetworkCanvas() {
 
         const grad = ctx.createLinearGradient(x1, y1, x2, y2);
         if (isSelected) {
-          grad.addColorStop(0, "rgba(255, 215, 0, 0.7)");
+          grad.addColorStop(0, "rgba(237, 170, 10, 0.7)");
           grad.addColorStop(0.5, "rgba(255, 240, 150, 0.95)");
-          grad.addColorStop(1, "rgba(255, 215, 0, 0.7)");
+          grad.addColorStop(1, "rgba(237, 170, 10, 0.7)");
           ctx.lineWidth = 2.5;
         } else {
-          grad.addColorStop(0, "rgba(255, 215, 0, 0.12)");
-          grad.addColorStop(0.5, "rgba(201, 162, 39, 0.28)");
-          grad.addColorStop(1, "rgba(255, 215, 0, 0.12)");
+          grad.addColorStop(0, "rgba(237, 170, 10, 0.12)");
+          grad.addColorStop(0.5, "rgba(181, 125, 6, 0.28)");
+          grad.addColorStop(1, "rgba(237, 170, 10, 0.12)");
           ctx.lineWidth = 1.2;
         }
 
@@ -186,8 +186,8 @@ export default function AfricanNetworkCanvas() {
         // Concentric pulse waves
         const pulseSize = 14 + Math.sin(pulseAngle + hub.x) * 5;
         ctx.strokeStyle = isSelected
-          ? "rgba(255, 215, 0, 0.85)"
-          : "rgba(212, 175, 55, 0.3)";
+          ? "rgba(237, 170, 10, 0.85)"
+          : "rgba(237, 170, 10, 0.3)";
         ctx.lineWidth = isSelected ? 2.5 : 1.2;
         ctx.beginPath();
         ctx.arc(x, y, pulseSize, 0, Math.PI * 2);
@@ -195,7 +195,7 @@ export default function AfricanNetworkCanvas() {
 
         if (isSelected) {
           // Extra outer glowing halo for active node
-          ctx.strokeStyle = "rgba(255, 215, 0, 0.35)";
+          ctx.strokeStyle = "rgba(237, 170, 10, 0.35)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.arc(x, y, pulseSize + 8, 0, Math.PI * 2);
@@ -203,7 +203,7 @@ export default function AfricanNetworkCanvas() {
         }
 
         // Node center
-        ctx.fillStyle = isSelected ? "#fff2a1" : "#d4af37";
+        ctx.fillStyle = isSelected ? "#fbe080" : "#edaa0a";
         ctx.shadowColor = "#edaa0a";
         ctx.shadowBlur = isSelected ? 18 : 8;
         ctx.beginPath();
@@ -285,7 +285,7 @@ export default function AfricanNetworkCanvas() {
               onClick={() => setActiveHub(h)}
               className={`px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
                 activeHub?.id === h.id
-                  ? "bg-gold-500 text-ink font-bold shadow-[0_0_12px_rgba(255,215,0,0.5)] scale-105"
+                  ? "bg-gold-500 text-ink font-bold shadow-[0_0_12px_rgba(237, 170, 10,0.5)] scale-105"
                   : "bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10"
               }`}
             >

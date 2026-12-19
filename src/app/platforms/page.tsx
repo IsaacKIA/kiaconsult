@@ -260,7 +260,7 @@ export default function PlatformsPage() {
                     <div className="pt-2 flex flex-wrap items-center gap-3">
                       <Link
                         href={`/platforms/${platform.id}`}
-                        className="btn-magnetic inline-flex items-center gap-1.5 text-xs font-black text-black bg-gradient-to-r from-gold via-gold-solar to-gold-deep px-5 py-2.5 rounded-full shadow-[0_0_18px_rgba(255,215,0,0.35)] hover:scale-105 transition-all"
+                        className="btn-magnetic inline-flex items-center gap-1.5 text-xs font-black text-black bg-gradient-to-r from-gold via-gold-solar to-gold-deep px-5 py-2.5 rounded-full shadow-[0_0_18px_rgba(237, 170, 10,0.35)] hover:scale-105 transition-all"
                       >
                         <span>Access Dedicated Prospectus</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -418,7 +418,7 @@ export default function PlatformsPage() {
       <section id="deployment" className="scroll-mt-28 relative overflow-hidden border-t border-gold-500/30 gold-aurora-bg py-24 text-paper md:py-32">
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[800px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(255,215,0,0.25) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(237, 170, 10,0.25) 0%, transparent 70%)" }}
           aria-hidden="true"
         />
         <div className="container-kia relative z-10 flex flex-col items-start gap-6 section-reveal">

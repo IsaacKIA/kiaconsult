@@ -172,12 +172,12 @@ export default function EconomicArchitecture() {
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent pointer-events-none" />
 
           {/* Subtle gold radial backdrop */}
-          <div className="absolute top-0 right-0 w-72 h-72 bg-[radial-gradient(circle,_rgba(255,215,0,0.14),_transparent_70%)] rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-72 h-72 bg-[radial-gradient(circle,_rgba(237, 170, 10,0.14),_transparent_70%)] rounded-full blur-2xl pointer-events-none" />
 
           <div className="space-y-6 relative z-10">
             {/* Layer Tag */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold shadow-[0_0_12px_rgba(255,215,0,0.2)]">
+              <span className="px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-xs font-mono font-bold shadow-[0_0_12px_rgba(237, 170, 10,0.2)]">
                 LAYER {layers.findIndex((l) => l.key === activeKey) + 1} OF 07: {activeLayer.label.toUpperCase()}
               </span>
               <span className="text-xs text-white/80 font-mono">
