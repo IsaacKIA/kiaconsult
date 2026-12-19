@@ -52,7 +52,7 @@ const HERO_SLIDES: HeroSlide[] = [
       value: "3i Framework",
       label: "Innovation · Investment · Impact",
     },
-    accentColor: "#d9b552",
+    accentColor: "#edaa0a",
     quote:
       "Unlocking Africa's fintech future requires interconnecting payment architecture, regulatory foresight, and sovereign enterprise capital.",
   },
@@ -71,7 +71,7 @@ const HERO_SLIDES: HeroSlide[] = [
       value: "14 Nations",
       label: "Multilateral Delegation",
     },
-    accentColor: "#c49b35", // Champagne Brass
+    accentColor: "#d49608", // KIA Deep Gold
     quote:
       "Transforming African potential into sovereign economic value requires deep institutional architecture, not isolated pilot projects.",
   },
@@ -90,7 +90,7 @@ const HERO_SLIDES: HeroSlide[] = [
       value: "320+ SMEs",
       label: "Targeted for Capital Linkage",
     },
-    accentColor: "#e5cc7e", // Soft Champagne Gold
+    accentColor: "#f5c842", // KIA Bright Gold Tint
     quote:
       "When we formalize high-growth enterprises and syndicate cross-border capital, Africa becomes an economic powerhouse.",
   },
@@ -147,7 +147,7 @@ const HERO_SLIDES: HeroSlide[] = [
       value: "4,500+",
       label: "Founders & Leaders Mobilized",
     },
-    accentColor: "#d4a63f", // Warm Burnished Brass
+    accentColor: "#edaa0a", // KIA Logo Gold
     quote:
       "Empowering African founders with institutional discipline transforms grassroots passion into continental scale.",
   },

@@ -140,7 +140,7 @@ export default function GalleryPage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#ffe570] via-[#ffd700] to-[#c9a227] hover:scale-[1.03] active:scale-[0.98] text-black font-extrabold text-sm transition-all shadow-[0_0_24px_rgba(255,215,0,0.45)]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-black font-bold text-sm transition-colors"
               >
                 <Mic className="w-4 h-4" />
                 <span>Request Speaking Engagement</span>

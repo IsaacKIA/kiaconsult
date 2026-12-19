@@ -122,7 +122,7 @@ export default function EconomicArchitecture() {
                 onClick={() => setActiveKey(layer.key)}
                 className={`relative group flex items-center gap-4 p-3.5 sm:p-4 rounded-xl text-left transition-all duration-300 w-full shimmer-on-hover ${
                   isSelected
-                    ? "bg-gradient-to-r from-[#ffd700] via-[#e5a910] to-[#c9a227] text-black shadow-[0_0_24px_rgba(255,215,0,0.4)] scale-[1.02] z-10 font-bold"
+                    ? "bg-gold-400 text-black font-bold"
                     : "bg-black/60 hover:bg-gold-500/15 text-white/90 hover:text-white border border-white/10 hover:border-gold-400/80 shadow-sm"
                 }`}
               >

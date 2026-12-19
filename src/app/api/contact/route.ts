@@ -194,8 +194,8 @@ export async function POST(req: NextRequest) {
 
       const adminHtml = `
         <div style="font-family:Inter,Arial,sans-serif;max-width:620px;margin:0 auto;color:#111;">
-          <div style="background:#08090c;padding:20px 24px;border-bottom:3px solid #c9a227;">
-            <p style="margin:0;color:#ffd700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;">KIA–Start Up Consult Ltd</p>
+          <div style="background:#08090c;padding:20px 24px;border-bottom:3px solid #edaa0a;">
+            <p style="margin:0;color:#edaa0a;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;">KIA–Start Up Consult Ltd</p>
             <h2 style="margin:6px 0 0;color:#fff;font-size:18px;">New Website Advisory Enquiry</h2>
           </div>
           <div style="padding:20px 24px;background:#ffffff;border:1px solid #e5e5e0;border-top:none;">
@@ -217,8 +217,8 @@ export async function POST(req: NextRequest) {
       if (emailDelivered && email) {
         const clientHtml = `
           <div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;color:#111;">
-            <div style="background:#08090c;padding:20px 24px;border-bottom:3px solid #c9a227;">
-              <p style="margin:0;color:#ffd700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;">KIA–Start Up Consult Ltd</p>
+            <div style="background:#08090c;padding:20px 24px;border-bottom:3px solid #edaa0a;">
+              <p style="margin:0;color:#edaa0a;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;">KIA–Start Up Consult Ltd</p>
               <h2 style="margin:6px 0 0;color:#fff;font-size:18px;">We have received your enquiry</h2>
             </div>
             <div style="padding:24px;background:#ffffff;border:1px solid #e5e5e0;border-top:none;font-size:14px;line-height:1.65;color:#222;">

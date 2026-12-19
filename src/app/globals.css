@@ -11,24 +11,24 @@
   --color-obsidian-card: #14120e;
   --color-obsidian-elevated: #1c1914;
 
-  /* Multi-tonal Champagne Brass & Burnished Bronze System */
-  --color-gold: #d9b552;
-  --color-gold-50: #fcfaf2;
-  --color-gold-100: #f7f0d9;
-  --color-gold-200: #efe1b4;
-  --color-gold-300: #e5cc7e;
-  --color-gold-400: #d9b552;
-  --color-gold-500: #c49b35;
-  --color-gold-600: #a67d1d;
-  --color-gold-700: #855f06;
-  --color-gold-800: #6b4c08;
-  --color-gold-900: #523a08;
-  --color-gold-solar: #d4a63f;
-  --color-gold-deep: #855f06; /* Crisp high-contrast burnished bronze for light backgrounds */
-  --color-gold-light: #e5cc7e;
-  --color-gold-champagne: #f4e6be;
-  --color-gold-imperial: #cfa94b;
-  --color-gold-burnished: #785505; /* Deep readable bronze for light mode */
+  /* KIA Logo Amber-Gold Spectrum (anchored to #edaa0a) */
+  --color-gold: #edaa0a;
+  --color-gold-50: #fef9e6;
+  --color-gold-100: #fdf0be;
+  --color-gold-200: #fbe080;
+  --color-gold-300: #f5c842;
+  --color-gold-400: #edaa0a;
+  --color-gold-500: #d49608;
+  --color-gold-600: #b57d06;
+  --color-gold-700: #8f6104;
+  --color-gold-800: #6e4904;
+  --color-gold-900: #4f3404;
+  --color-gold-solar: #e09f0a;
+  --color-gold-deep: #8f6104; /* High-contrast readable shade of #edaa0a for light backgrounds */
+  --color-gold-light: #f5c842;
+  --color-gold-champagne: #f8e4a0;
+  --color-gold-imperial: #edaa0a;
+  --color-gold-burnished: #7d5403; /* Deep readable amber-bronze for light mode */
 
   --color-paper: #faf8f4;
   --color-mist: #f1ede4;
@@ -427,7 +427,7 @@ body > * {
 
 /* ─── Gradient & Glass Utilities ─────────────────────────────────────────── */
 .text-gradient-gold {
-  background: linear-gradient(135deg, #ffd700 0%, #c9a227 50%, #ffe566 100%);
+  background: linear-gradient(135deg, #edaa0a 0%, #c9a227 50%, #f5c842 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -502,7 +502,7 @@ body > * {
   right: 0;
   height: 3px;
   z-index: 9999;
-  background: linear-gradient(90deg, #c9a227, #ffd700, #ffe566, #ffd700, #c9a227);
+  background: linear-gradient(90deg, #c9a227, #edaa0a, #f5c842, #edaa0a, #c9a227);
   background-size: 200% 100%;
   transform-origin: left;
   transform: scaleX(0);
@@ -697,7 +697,7 @@ body > * {
   background: #ffffff;
   border: 1px solid rgba(228, 228, 224, 0.8);
   border-top: 3px solid transparent;
-  border-image: linear-gradient(90deg, #ffd700, #c9a227) 1;
+  border-image: linear-gradient(90deg, #edaa0a, #c9a227) 1;
   box-shadow: 0 4px 20px rgba(0,0,0,0.04);
   transition: all 0.35s var(--ease-out-expo);
 }
@@ -756,7 +756,7 @@ body > * {
 /* ─── Progress Bar ───────────────────────────────────────────────────────── */
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #c9a227, #ffd700);
+  background: linear-gradient(90deg, #c9a227, #edaa0a);
   border-radius: 999px;
   transition: width 1.2s var(--ease-out-expo);
   width: 0;
@@ -794,7 +794,7 @@ body > * {
   border-radius: inherit;
   background: linear-gradient(
     90deg,
-    #ffd700, #c9a227, #ffe566, #c9a227, #ffd700
+    #edaa0a, #c9a227, #f5c842, #c9a227, #edaa0a
   );
   background-size: 300% 300%;
   animation: gradientShift 4s ease infinite;
@@ -869,30 +869,30 @@ h1, h2, h3 {
   margin-bottom: 1.25rem;
 }
 
-/* ─── Warm Editorial Obsidian & Champagne Brass Surfaces ─────────────────── */
+/* ─── Warm Editorial Obsidian & KIA Logo Gold (#edaa0a) Surfaces ─────────── */
 .gold-aurora-bg {
   background:
-    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(217, 181, 82, 0.16) 0%, rgba(196, 155, 53, 0.05) 48%, transparent 75%),
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(237, 170, 10, 0.16) 0%, rgba(212, 150, 8, 0.05) 48%, transparent 75%),
     radial-gradient(circle at 85% 95%, rgba(17, 33, 28, 0.55) 0%, transparent 55%),
     linear-gradient(180deg, #0b0a08 0%, #15130f 100%);
 }
 
 .gold-aurora-mesh {
   background-image:
-    radial-gradient(at 92% 8%, rgba(217, 181, 82, 0.1) 0px, transparent 50%),
-    radial-gradient(at 8% 92%, rgba(196, 155, 53, 0.07) 0px, transparent 50%);
+    radial-gradient(at 92% 8%, rgba(237, 170, 10, 0.1) 0px, transparent 50%),
+    radial-gradient(at 8% 92%, rgba(212, 150, 8, 0.07) 0px, transparent 50%);
 }
 
 .gold-glass-card {
   background: linear-gradient(160deg, rgba(24, 22, 17, 0.95) 0%, rgba(15, 14, 11, 0.98) 100%);
-  border: 1px solid rgba(229, 204, 126, 0.14);
-  box-shadow: 0 10px 30px rgba(8, 7, 5, 0.4), inset 0 1px 0 rgba(244, 230, 190, 0.06);
+  border: 1px solid rgba(245, 200, 66, 0.14);
+  box-shadow: 0 10px 30px rgba(8, 7, 5, 0.4), inset 0 1px 0 rgba(248, 228, 160, 0.06);
   transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .gold-glass-card:hover {
-  border-color: rgba(217, 181, 82, 0.5);
-  box-shadow: 0 18px 42px rgba(8, 7, 5, 0.5), inset 0 1px 0 rgba(229, 204, 126, 0.16);
+  border-color: rgba(237, 170, 10, 0.55);
+  box-shadow: 0 18px 42px rgba(8, 7, 5, 0.5), inset 0 1px 0 rgba(245, 200, 66, 0.18);
   transform: translateY(-2px);
 }
 
@@ -904,7 +904,7 @@ h1, h2, h3 {
 }
 
 .gold-card-light:hover {
-  border-color: rgba(166, 125, 29, 0.5);
+  border-color: rgba(237, 170, 10, 0.6);
   box-shadow: 0 14px 36px -10px rgba(13, 12, 10, 0.1), 0 2px 6px rgba(13, 12, 10, 0.04);
   transform: translateY(-2px);
 }
@@ -932,24 +932,24 @@ h1, h2, h3 {
 }
 
 .gold-gradient-fill {
-  background: linear-gradient(135deg, #fff3a8 0%, #ffd700 40%, #f59e0b 80%, #c9a227 100%);
+  background: linear-gradient(135deg, #fbe080 0%, #f5c842 35%, #edaa0a 75%, #c98e06 100%);
 }
 
 .gold-border-gradient {
-  border-image: linear-gradient(135deg, #ffd700, #f59e0b, #c9a227) 1;
+  border-image: linear-gradient(135deg, #f5c842, #edaa0a, #b57d06) 1;
 }
 
 .text-gold-burnished {
-  color: #8c6200;
+  color: #7d5403;
 }
 
 .text-gold-glow {
-  color: #ffd700;
-  text-shadow: 0 0 18px rgba(255, 215, 0, 0.55);
+  color: #edaa0a;
+  text-shadow: 0 0 18px rgba(237, 170, 10, 0.45);
 }
 
 .shimmer-text {
-  background: linear-gradient(90deg, #c9a227 0%, #ffd700 25%, #fff1a8 50%, #ffd700 75%, #c9a227 100%);
+  background: linear-gradient(90deg, #c9a227 0%, #edaa0a 25%, #f8e4a0 50%, #edaa0a 75%, #c9a227 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -958,7 +958,7 @@ h1, h2, h3 {
 }
 
 .shimmer-text-vibrant {
-  background: linear-gradient(90deg, #ffffff 0%, #fff7b8 20%, #ffd700 45%, #ffb300 70%, #ffffff 100%);
+  background: linear-gradient(90deg, #ffffff 0%, #fbe080 20%, #edaa0a 45%, #d49608 70%, #ffffff 100%);
   background-size: 200% auto;
   color: transparent;
   -webkit-background-clip: text;
@@ -967,7 +967,7 @@ h1, h2, h3 {
 }
 
 .shimmer-text-slow {
-  background: linear-gradient(90deg, #c9a227 0%, #ffd700 25%, #ffe566 50%, #ffd700 75%, #c9a227 100%);
+  background: linear-gradient(90deg, #c9a227 0%, #edaa0a 25%, #f5c842 50%, #edaa0a 75%, #c9a227 100%);
   background-size: 300% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1021,7 +1021,7 @@ h1, h2, h3 {
 
 /* ─── Simulator & Interactive Elements ───────────────────────────────────── */
 .range-slider-gold {
-  accent-color: #ffd700;
+  accent-color: #edaa0a;
 }
 
 /* ─── Particle System ─────────────────────────────────────────────────────── */
@@ -1085,7 +1085,7 @@ h1, h2, h3 {
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ffd700;
+  background: #edaa0a;
 }
 
 /* ─── Selection styling ───────────────────────────────────────────────────── */
@@ -1107,7 +1107,7 @@ h1, h2, h3 {
   content: '';
   display: block;
   height: 3px;
-  background: linear-gradient(90deg, #ffd700 0%, #c9a227 50%, #ffe566 100%);
+  background: linear-gradient(90deg, #edaa0a 0%, #c9a227 50%, #f5c842 100%);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
@@ -1162,13 +1162,13 @@ h1, h2, h3 {
 .section-badge-gold-dark {
   background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(201, 162, 39, 0.12) 100%);
   border: 1.5px solid rgba(255, 215, 0, 0.65);
-  color: #ffd700;
+  color: #edaa0a;
   box-shadow: 0 0 22px rgba(255, 215, 0, 0.28);
 }
 
 .section-badge-gold-dark:hover {
   background: linear-gradient(135deg, rgba(255, 215, 0, 0.3) 0%, rgba(201, 162, 39, 0.2) 100%);
-  border-color: #ffd700;
+  border-color: #edaa0a;
   box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
   transform: translateY(-1px);
 }
@@ -1241,7 +1241,7 @@ h1, h2, h3 {
   bottom: -6px;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, #ffd700, #c9a227);
+  background: linear-gradient(90deg, #edaa0a, #c9a227);
   border-radius: 999px;
   transform: scaleX(0);
   transform-origin: left;
@@ -1310,7 +1310,7 @@ h1, h2, h3 {
 
 .social-icon-gold:hover {
   border-color: rgba(255, 215, 0, 0.65);
-  color: #ffd700;
+  color: #edaa0a;
   background: rgba(255, 215, 0, 0.12);
   box-shadow: 0 0 16px rgba(255, 215, 0, 0.3);
   transform: translateY(-3px) scale(1.06);
@@ -1330,7 +1330,7 @@ h1, h2, h3 {
 input[type="range"].range-slider-gold {
   -webkit-appearance: none;
   appearance: none;
-  background: linear-gradient(90deg, #ffd700 0%, #c9a227 60%, rgba(255, 255, 255, 0.15) 100%);
+  background: linear-gradient(90deg, #edaa0a 0%, #c9a227 60%, rgba(255, 255, 255, 0.15) 100%);
   height: 8px;
   border-radius: 9999px;
   outline: none;
@@ -1342,7 +1342,7 @@ input[type="range"].range-slider-gold::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff08a 10%, #ffd700 65%, #c9a227 100%);
+  background: radial-gradient(circle, #fbe080 10%, #edaa0a 65%, #c9a227 100%);
   border: 2px solid #ffffff;
   box-shadow: 0 0 16px rgba(255, 215, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.6);
   cursor: pointer;
@@ -1358,7 +1358,7 @@ input[type="range"].range-slider-gold::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff08a 10%, #ffd700 65%, #c9a227 100%);
+  background: radial-gradient(circle, #fbe080 10%, #edaa0a 65%, #c9a227 100%);
   border: 2px solid #ffffff;
   box-shadow: 0 0 16px rgba(255, 215, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.6);
   cursor: pointer;

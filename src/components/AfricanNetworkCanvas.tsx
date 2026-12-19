@@ -169,7 +169,7 @@ export default function AfricanNetworkCanvas() {
         const currentY = y1 + (y2 - y1) * p.progress;
 
         ctx.fillStyle = "rgba(255, 235, 120, 0.95)";
-        ctx.shadowColor = "#ffd700";
+        ctx.shadowColor = "#edaa0a";
         ctx.shadowBlur = 10;
         ctx.beginPath();
         ctx.arc(currentX, currentY, p.size, 0, Math.PI * 2);
@@ -204,7 +204,7 @@ export default function AfricanNetworkCanvas() {
 
         // Node center
         ctx.fillStyle = isSelected ? "#fff2a1" : "#d4af37";
-        ctx.shadowColor = "#ffd700";
+        ctx.shadowColor = "#edaa0a";
         ctx.shadowBlur = isSelected ? 18 : 8;
         ctx.beginPath();
         ctx.arc(x, y, isSelected ? 7 : 5, 0, Math.PI * 2);

@@ -127,7 +127,7 @@ export default function EventsPage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#ffe570] via-[#ffd700] to-[#c9a227] text-black font-extrabold text-sm hover:scale-105 transition-all shadow-[0_0_25px_rgba(255,215,0,0.45)]"
+                className="px-8 py-4 rounded-xl bg-gold-400 hover:bg-gold-300 text-black font-bold text-sm transition-colors"
               >
                 Schedule Consultation via WhatsApp
               </a>
