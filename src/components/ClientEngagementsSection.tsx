@@ -106,7 +106,7 @@ export default function ClientEngagementsSection({
           {CLIENT_MANDATES.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-line bg-white p-7 hover:border-gold-deep/50 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-250"
+              className="flex flex-col justify-between rounded-2xl border border-line bg-[#fdfcf9] p-7 hover:border-gold-deep/50 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-250"
             >
               <div className="space-y-4">
                 <div className="space-y-1">

@@ -121,7 +121,7 @@ export default function Home() {
           </div>
 
           <div className="lg:col-span-6 space-y-3">
-            <div className="rounded-2xl overflow-hidden border border-line bg-paper p-2 shadow-sm">
+            <div className="rounded-2xl overflow-hidden border border-line bg-[#fdfcf9] p-2 shadow-sm">
               <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-black">
                 <Image
                   src="/images/gdiw-keynote-speaking.jpg"
@@ -185,7 +185,7 @@ export default function Home() {
             {services.map((service) => (
               <div
                 key={service.id}
-                className="group flex flex-col justify-between rounded-2xl border border-line border-t-2 border-t-line hover:border-t-gold-deep bg-white p-7 hover:border-gold-deep/40 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-250"
+                className="group flex flex-col justify-between rounded-2xl border border-line border-t-2 border-t-line hover:border-t-gold-deep bg-[#fdfcf9] p-7 hover:border-gold-deep/40 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-250"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -216,7 +216,7 @@ export default function Home() {
           </div>
 
           {/* Dedicated Initiatives Strip */}
-          <div className="mt-10 rounded-2xl border border-line bg-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="mt-10 rounded-2xl border border-line bg-[#fdfcf9] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-2xl">
               <p className="text-xs font-mono font-bold uppercase tracking-wider text-gold-deep">
                 Dedicated Initiatives
@@ -303,7 +303,7 @@ export default function Home() {
             {latestArticles.map((art) => (
               <article
                 key={art.slug}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white hover:border-gold-deep/50 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-250"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-[#fdfcf9] hover:border-gold-deep/50 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-250"
               >
                 <div>
                   <div className="relative aspect-16/10 overflow-hidden bg-mist">
@@ -387,7 +387,7 @@ export default function Home() {
       </section>
 
       {/* ─── 7. COMMON QUESTIONS & DIRECT HUMAN CONTACT ───────────────────── */}
-      <section id="faq" className="border-t border-line bg-white py-16 md:py-24 scroll-mt-24">
+      <section id="faq" className="border-t border-line bg-paper py-16 md:py-24 scroll-mt-24">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -421,7 +421,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact-cta" className="border-t border-gold-500/25 bg-ink py-20 text-paper md:py-24">
+      <section id="contact-cta" className="border-t border-gold-500/20 gold-aurora-bg py-20 text-paper md:py-24">
         <div className="container-kia flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="max-w-2xl space-y-4">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">

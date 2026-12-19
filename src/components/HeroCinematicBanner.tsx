@@ -52,7 +52,7 @@ const HERO_SLIDES: HeroSlide[] = [
       value: "3i Framework",
       label: "Innovation · Investment · Impact",
     },
-    accentColor: "#f59e0b",
+    accentColor: "#d9b552",
     quote:
       "Unlocking Africa's fintech future requires interconnecting payment architecture, regulatory foresight, and sovereign enterprise capital.",
   },
@@ -71,7 +71,7 @@ const HERO_SLIDES: HeroSlide[] = [
       value: "14 Nations",
       label: "Multilateral Delegation",
     },
-    accentColor: "#38bdf8", // Cyan / AI tech glow
+    accentColor: "#c49b35", // Champagne Brass
     quote:
       "Transforming African potential into sovereign economic value requires deep institutional architecture, not isolated pilot projects.",
   },
@@ -90,7 +90,7 @@ const HERO_SLIDES: HeroSlide[] = [
       value: "320+ SMEs",
       label: "Targeted for Capital Linkage",
     },
-    accentColor: "#ffd700", // Imperial Gold
+    accentColor: "#e5cc7e", // Soft Champagne Gold
     quote:
       "When we formalize high-growth enterprises and syndicate cross-border capital, Africa becomes an economic powerhouse.",
   },
@@ -109,7 +109,7 @@ const HERO_SLIDES: HeroSlide[] = [
       value: "350K+ Reach",
       label: "Pan-African Viewership",
     },
-    accentColor: "#f43f5e", // Rose / Broadcast Live
+    accentColor: "#c28c5c", // Warm Antique Copper
     quote:
       "Bridging the disconnect between raw talent and institutional balance sheets is the defining mission of our generation.",
   },
@@ -128,7 +128,7 @@ const HERO_SLIDES: HeroSlide[] = [
       value: "$2.5M+",
       label: "Syndicated Pipeline Focus",
     },
-    accentColor: "#10b981", // Emerald Capital
+    accentColor: "#5e8c78", // Muted Heritage Sage
     quote:
       "Capital without institutional governance dissipates; governance with syndicated capital creates enduring sovereign equity.",
   },
@@ -147,7 +147,7 @@ const HERO_SLIDES: HeroSlide[] = [
       value: "4,500+",
       label: "Founders & Leaders Mobilized",
     },
-    accentColor: "#f59e0b", // Solar Amber
+    accentColor: "#d4a63f", // Warm Burnished Brass
     quote:
       "Empowering African founders with institutional discipline transforms grassroots passion into continental scale.",
   },
